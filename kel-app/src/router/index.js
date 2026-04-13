@@ -686,7 +686,7 @@ const router = createRouter({
     {
       path: '/test',
       name: 'test',
-      // component: () => import('../views/test.vue'),
+      component: () => import('../views/test.vue'),
     },
     {
       /** 进度管理 **/
@@ -749,17 +749,32 @@ const router = createRouter({
       ],
     },
     {
-      /** 施工日志 **/
+      /** 通知公告 **/
       path: '/notice',
       name: 'notice',
-      meta: { title: '施工日志', isBack: false },
-      component: () => import('../views/log/log-index.vue'),
+      meta: { title: '通知公告', isBack: false },
       children: [
         {
           path: 'index',
           name: 'notice-index',
-          meta: { title: '施工日志', isBack: false },
+          meta: { title: '通知公告', isBack: false },
           component: () => import('../views/notice/index.vue'),
+        },
+      ],
+    },
+
+    {
+      /** 物资报验 **/
+      path: '/material',
+      name: 'material',
+      meta: { title: '物资报验', isBack: false },
+      // component: () => import('../views/material/index.vue'),
+      children: [
+        {
+          path: 'index',
+          name: 'material-index',
+          meta: { title: '物资报验', isBack: false },
+          component: () => import('../views/material/index.vue'),
         },
       ],
     },
