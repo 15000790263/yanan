@@ -148,6 +148,7 @@
                 fit="cover"
                 :src="url"
                 radius="6"
+                @click="previewImage(p.attachmentUrls, idx)"
               />
             </div>
           </div>
@@ -199,7 +200,7 @@
 <script setup>
 import { ref, reactive, computed } from 'vue';
 import { useRouter } from 'vue-router';
-import { showToast } from 'vant';
+import { showToast, showImagePreview } from 'vant';
 import { getLogList, getLogDetail } from '@/api/construction-log';
 import { getFileInfo, getUserPermissionsInfo } from '@/api/system';
 import dayjs from 'dayjs';
@@ -572,6 +573,14 @@ function formatMonth(date) {
   if (!date) return '-';
   const month = date.split('-')[1];
   return `${month}月`;
+}
+
+// 预览图片
+function previewImage(urls, startIndex) {
+  showImagePreview({
+    images: urls,
+    startPosition: startIndex,
+  });
 }
 </script>
 

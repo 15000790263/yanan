@@ -286,8 +286,8 @@ const weatherCodeMap = {
 
 // 日志数据
 const logData = reactive({
-  projectCode: '',
-  projectName: '',
+  projectCode: '1',
+  projectName: '杏子川采油厂郝家坪联合站迁建工程',
   section: '',
   weather: '',
   onsiteLeader: '',
@@ -353,7 +353,7 @@ onMounted(async () => {
   logData.section = userStore.deptName;
 
   // 获取项目信息（projectCode和projectName）
-  await fetchProjectInfo();
+  // await fetchProjectInfo();
 
   fetchWeather();
 
