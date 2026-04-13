@@ -6,6 +6,7 @@
         :title="titleStoreData.title"
         @click-left="returnBack"
       />
+      <!-- <button @click="$router.push('/test')">按钮</button> -->
       <div class="index-view-content" :class="{ 'has-menu': menu.length }">
         <RouterView></RouterView>
       </div>

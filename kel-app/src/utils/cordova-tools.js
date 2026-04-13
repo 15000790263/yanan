@@ -321,7 +321,7 @@ export async function getPhoto(option = { maxSize: 8 }) {
           resolve(false);
         },
         {
-          quality: 20,
+          quality: 40,
           destinationType: Camera.DestinationType.FILE_URI,
         }
       );
