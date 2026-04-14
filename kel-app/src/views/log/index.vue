@@ -1090,7 +1090,7 @@ async function handleSubmit() {
           // 保存明日施工计划
           if (logData.plans.length > 0) {
             const tomorrowData = logData.plans
-              .filter(p => p.content || p.progress)
+              .filter(p => p.content)
               .map(p => ({
                 processNo: p.processNo,
                 processName: p.processName,
