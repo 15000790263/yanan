@@ -97,7 +97,7 @@
                 :max="100"
                 @blur="
                   () => {
-                    if (process?.cumulativeProgress < process?.completionRate ?? 0)
+                    if (process?.cumulativeProgress <= process?.completionRate ?? 0)
                       process.cumulativeProgress = process?.completionRate ?? 0;
                     if (process?.cumulativeProgress > 100) process.cumulativeProgress = 100;
                   }
@@ -204,7 +204,8 @@
                 :max="100"
                 @blur="
                   () => {
-                    if (plan?.progress < 0) plan.progress = 0;
+                    if (plan?.progress <= plan?.completionRate ?? 0)
+                      plan.progress = plan?.completionRate ?? 0;
                     if (plan?.progress > 100) plan.progress = 100;
                   }
                 "
@@ -565,7 +566,7 @@ async function fetchPlanProcessTreeAndFill() {
           level3Process: p.level3Process || '',
           completionRate: p.completionRate ?? '',
           content: '',
-          progress: '',
+          progress: p.completionRate ?? '',
         }));
       }
     }
@@ -850,7 +851,7 @@ function handleConfirmAddProcess() {
       level3Process: p.level3Name,
       completionRate: p.completionRate ?? '',
       content: '',
-      progress: '',
+      progress: p.completionRate ?? '',
     }));
     logData.plans.push(...newItems);
   }
