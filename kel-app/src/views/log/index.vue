@@ -252,19 +252,20 @@
               :key="item.processNo || item.name"
               class="search-process-item"
             >
-              <van-checkbox :name="item.fullName" shape="square" />
-              <div class="process-item-info">
-                <div class="process-parent" v-if="item.level1Name">
-                  {{ item.level1Name }}
-                  <span v-if="item.level2Name"> / {{ item.level2Name }}</span>
+              <van-checkbox :name="item.fullName" shape="square">
+                <div class="process-item-info">
+                  <div class="process-parent" v-if="item.level1Name">
+                    {{ item.level1Name }}
+                    <span v-if="item.level2Name"> / {{ item.level2Name }}</span>
+                  </div>
+                  <div class="process-main">
+                    {{ item.level3Name || item.level2Name || item.level1Name }}
+                    <span class="completion-rate" v-if="item.completionRate">
+                      ({{ item.completionRate }}%)
+                    </span>
+                  </div>
                 </div>
-                <div class="process-main">
-                  {{ item.level3Name || item.level2Name || item.level1Name }}
-                  <span class="completion-rate" v-if="item.completionRate">
-                    ({{ item.completionRate }}%)
-                  </span>
-                </div>
-              </div>
+              </van-checkbox>
             </div>
           </van-checkbox-group>
           <van-empty
@@ -776,7 +777,9 @@ async function handleSearchProcess() {
     params.processName = name;
   }
   try {
-    const { data: res } = await service.get(`${config.url}/business/schedule/allProcessTree`, { params });
+    const { data: res } = await service.get(`${config.url}/business/schedule/allProcessTree`, {
+      params,
+    });
     if (res.code === 200 && res.data) {
       searchProcessList.value = flattenAndEnrichProcessTree(res.data);
       hasSearched.value = true;
@@ -1139,18 +1142,6 @@ async function handleSubmit() {
   background: linear-gradient(180deg, #e8f4ff 0%, #f0f7ff 50%, #f5f5f5 100%);
   padding-bottom: 100px;
   overflow-y: auto;
-
-  // 滚动条美化
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: rgba(74, 158, 255, 0.3);
-    border-radius: 3px;
-  }
 }
 
 // ==================== 页面头部 ====================
@@ -1568,24 +1559,28 @@ async function handleSubmit() {
         :deep(.van-checkbox__icon) {
           .van-icon {
             border-color: @primary-blue;
-            background: @primary-blue;
           }
         }
       }
 
       .process-item-info {
-        flex: 1;
+        max-width: 70vw;
 
         .process-parent {
           font-size: 12px;
           color: @text-light;
           margin-bottom: 4px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .process-main {
           font-size: 14px;
           color: @text-dark;
           font-weight: 500;
+          word-break: break-all;
+          line-height: 1.4;
 
           .completion-rate {
             font-size: 11px;
@@ -1594,6 +1589,7 @@ async function handleSubmit() {
             padding: 2px 6px;
             border-radius: 8px;
             margin-left: 6px;
+            white-space: nowrap;
           }
         }
       }

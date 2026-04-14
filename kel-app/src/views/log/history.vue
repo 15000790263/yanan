@@ -82,10 +82,6 @@
             <span class="info-label">天气</span>
             <span class="info-value">{{ detailData.log.weather || '-' }}</span>
           </div>
-          <div class="info-item">
-            <span class="info-label">现场负责人</span>
-            <span class="info-value">{{ detailData.log.onsiteLeader || '-' }}</span>
-          </div>
         </div>
       </div>
 
