@@ -25,11 +25,11 @@
           />
           <van-field v-model="logData.weather" label="天气" readonly />
           <van-field v-model="logData.section" label="标段" readonly />
-          <van-field
+          <!-- <van-field
             v-model="logData.onsiteLeader"
             label="现场负责人"
             placeholder="请输入现场负责人"
-          />
+          /> -->
         </van-cell-group>
       </div>
     </div>
@@ -41,85 +41,89 @@
         <span>今日施工内容</span>
       </div>
       <div class="work-card">
-        <div class="process-list">
-          <div v-for="(process, index) in logData.processes" :key="index" class="process-item">
-            <div class="process-display">
-              <div class="process-label">工序</div>
-              <div class="process-value">
-                <div class="process-row2">
-                  <span v-if="process.level3Process">
-                    {{ process.level3Process }}
-                  </span>
-                  <span v-else-if="process.level2Process">
-                    {{ process.level2Process }}
-                  </span>
-                  <span v-else-if="process.level1Process">
-                    {{ process.level1Process }}
-                  </span>
-                  <span>
-                    {{ process.completionRate ? `(完成进度 ${process.completionRate}%)` : '' }}
+        <van-collapse v-model="collapseActive" class="process-collapse">
+          <van-collapse-item
+            v-for="(process, index) in logData.processes"
+            :key="index"
+            :name="index"
+          >
+            <template #title>
+              <div class="collapse-title">
+                <div class="process-parent" v-if="process.level1Process || process.level2Process">
+                  <span v-if="process.level1Process">{{ process.level1Process }}</span>
+                  <span v-if="process.level1Process && process.level2Process"> / </span>
+                  <span v-if="process.level2Process">{{ process.level2Process }}</span>
+                </div>
+                <div class="process-main">
+                  <span v-if="process.level3Process">{{ process.level3Process }}</span>
+                  <span v-else-if="process.level2Process">{{ process.level2Process }}</span>
+                  <span v-else-if="process.level1Process">{{ process.level1Process }}</span>
+                  <span class="completion-rate" v-if="process.completionRate">
+                    ({{ process.completionRate }}%)
                   </span>
                 </div>
               </div>
+            </template>
+            <div class="collapse-content">
+              <van-field
+                v-model="process.todayContent"
+                label="完成内容"
+                placeholder="描述今日完成情况"
+                type="textarea"
+                rows="2"
+                autosize
+              />
+              <van-field
+                v-model="process.todayWorkload"
+                label="今日工作量"
+                placeholder="请输入今日工作量"
+                type="number"
+              />
+              <van-field
+                v-model="process.totalWorkload"
+                label="累计工作量"
+                placeholder="请输入累计工作量"
+                type="number"
+              />
+              <van-field
+                v-model="process.cumulativeProgress"
+                label="累计进度"
+                placeholder="0-100"
+                type="number"
+                :min="0"
+                :max="100"
+                @blur="
+                  () => {
+                    if (process?.cumulativeProgress < process?.completionRate ?? 0)
+                      process.cumulativeProgress = process?.completionRate ?? 0;
+                    if (process?.cumulativeProgress > 100) process.cumulativeProgress = 100;
+                  }
+                "
+              >
+                <template #right-icon>
+                  <span class="progress-unit">%</span>
+                </template>
+              </van-field>
+              <van-field
+                v-model="process.problems"
+                label="存在问题"
+                placeholder="请输入存在问题"
+                type="textarea"
+                rows="2"
+                autosize
+              />
+              <!-- 附件上传 -->
+              <van-field label="附件" class="attachment-field">
+                <template #input>
+                  <van-uploader
+                    v-model="process.attachmentFiles"
+                    accept="image/*, .pdf, .docx, .doc, .xlsx, .xls"
+                  />
+                </template>
+              </van-field>
             </div>
-            <van-field
-              v-model="process.todayContent"
-              label="完成内容"
-              placeholder="描述今日完成情况"
-              type="textarea"
-              rows="2"
-              autosize
-            />
-            <van-field
-              v-model="process.todayWorkload"
-              label="今日工作量"
-              placeholder="请输入今日工作量"
-              type="number"
-            />
-            <van-field
-              v-model="process.totalWorkload"
-              label="累计工作量"
-              placeholder="请输入累计工作量"
-              type="number"
-            />
-            <van-field
-              v-model="process.cumulativeProgress"
-              label="累计进度"
-              placeholder="0-100"
-              type="number"
-              :min="0"
-              :max="100"
-              @blur="
-                () => {
-                  if (process?.cumulativeProgress < process?.completionRate ?? 0)
-                    process.cumulativeProgress = process?.completionRate ?? 0;
-                  if (process?.cumulativeProgress > 100) process.cumulativeProgress = 100;
-                }
-              "
-            >
-              <template #right-icon>
-                <span class="progress-unit">%</span>
-              </template>
-            </van-field>
-            <van-field
-              v-model="process.problems"
-              label="存在问题"
-              placeholder="请输入存在问题"
-              type="textarea"
-              rows="2"
-              autosize
-            />
-            <!-- 附件上传 -->
-            <van-field label="附件" class="attachment-field">
-              <template #input>
-                <van-uploader
-                  v-model="process.attachmentFiles"
-                  accept="image/*, .pdf, .docx, .doc, .xlsx, .xls"
-                />
-              </template>
-            </van-field>
-          </div>
-        </div>
+          </van-collapse-item>
+        </van-collapse>
       </div>
     </div>
 
@@ -150,51 +154,60 @@
         <div v-if="logData.plans.length === 0" class="empty-process">
           <van-empty class="!p-0" description="暂无明日计划" />
         </div>
-        <div v-else class="process-list">
-          <div v-for="(plan, index) in logData.plans" :key="index" class="process-item">
-            <van-icon name="cross" class="delete-icon" @click="handleDeletePlan(index)" />
-            <div class="process-display" @click="handleSelectPlanProcess(index)">
-              <div class="process-label">工序</div>
-              <div class="process-value">
-                <div class="process-row1">
-                  {{
-                    plan.level1Process && plan.level2Process
-                      ? `${plan.level1Process} / ${plan.level2Process}`
-                      : plan.processName || '请选择工序'
-                  }}
+        <van-collapse v-else v-model="planCollapseActive" class="process-collapse">
+          <van-collapse-item
+            v-for="(plan, index) in logData.plans"
+            :key="index"
+            :name="index"
+          >
+            <template #title>
+              <div class="collapse-title">
+                <div class="process-parent" v-if="plan.level1Process || plan.level2Process">
+                  <span v-if="plan.level1Process">{{ plan.level1Process }}</span>
+                  <span v-if="plan.level1Process && plan.level2Process"> / </span>
+                  <span v-if="plan.level2Process">{{ plan.level2Process }}</span>
                 </div>
-                <div v-if="plan.level3Process" class="process-row2">{{ plan.level3Process }}</div>
+                <div class="process-main">
+                  <span v-if="plan.level3Process">{{ plan.level3Process }}</span>
+                  <span v-else-if="plan.level2Process">{{ plan.level2Process }}</span>
+                  <span v-else-if="plan.level1Process">{{ plan.level1Process }}</span>
+                  <span v-else>请选择工序</span>
+                  <span class="completion-rate" v-if="plan.completionRate">
+                    ({{ plan.completionRate }}%)
+                  </span>
+                </div>
               </div>
-              <van-icon name="arrow" class="process-arrow" />
+            </template>
+            <div class="collapse-content">
+              <van-field
+                v-model="plan.content"
+                label="明日计划"
+                placeholder="描述明日施工计划"
+                type="textarea"
+                rows="2"
+                autosize
+              />
+              <van-field
+                v-model="plan.progress"
+                label="累计进度"
+                placeholder="0-100"
+                type="number"
+                :min="0"
+                :max="100"
+                @blur="
+                  () => {
+                    if (plan?.progress < 0) plan.progress = 0;
+                    if (plan?.progress > 100) plan.progress = 100;
+                  }
+                "
+              >
+                <template #right-icon>
+                  <span class="progress-unit">%</span>
+                </template>
+              </van-field>
             </div>
-            <van-field
-              v-model="plan.content"
-              label="明日计划"
-              placeholder="描述明日施工计划"
-              type="textarea"
-              rows="2"
-              autosize
-            />
-            <van-field
-              v-model="plan.progress"
-              label="累计进度"
-              placeholder="0-100"
-              type="number"
-              :min="0"
-              :max="100"
-              @blur="
-                () => {
-                  if (plan?.cumulativeProgress < 0) plan.cumulativeProgress = 0;
-                  if (plan?.cumulativeProgress > 100) plan.cumulativeProgress = 100;
-                }
-              "
-            >
-              <template #right-icon>
-                <span class="progress-unit">%</span>
-              </template>
-            </van-field>
-          </div>
-        </div>
+          </van-collapse-item>
+        </van-collapse>
       </div>
     </div>
 
@@ -217,6 +230,7 @@ import { ref, reactive, computed, onMounted, watch, h } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { showToast, showConfirmDialog } from 'vant';
 import {
+  getLogList,
   saveConstructionLog,
   saveConstructionToday,
   saveConstructionTomorrow,
@@ -327,6 +341,10 @@ const logData = reactive({
 // 提交中状态
 const submitting = ref(false);
 
+// 折叠面板展开状态
+const collapseActive = ref([]);
+const planCollapseActive = ref([]);
+
 function transformProcessTree(data, level = 0) {
   level += 1;
   return data.map(item => {
@@ -352,6 +370,14 @@ onMounted(async () => {
   logData.logNo = 'LOG' + Date.now();
   logData.section = userStore.deptName;
 
+  // 非编辑模式 - 检查今日是否已填报
+  if (!isEditMode.value) {
+    const exist = await checkTodayLogExists();
+    if (exist) {
+      showToast('今日日志已填报，无法再次填报');
+    }
+  }
+
   // 获取项目信息（projectCode和projectName）
   // await fetchProjectInfo();
 
@@ -359,6 +385,9 @@ onMounted(async () => {
 
   // 获取工序树并自动填充所有施工内容
   await fetchProcessTreeAndFill();
+
+  // 获取明日计划工序树并填充
+  await fetchPlanProcessTreeAndFill();
 
   // 编辑模式 - 加载已有日志数据
   if (isEditMode.value && editLogId.value) {
@@ -437,6 +466,32 @@ function flattenProcessTree(data, level1 = '', level2 = '') {
     }
   });
   return result;
+}
+
+// 获取明日计划工序树并填充
+async function fetchPlanProcessTreeAndFill() {
+  try {
+    const tomorrowDate = dayjs().add(1, 'day').format('YYYY-MM-DD');
+    const { data: res } = await getProcessTree(userStore.deptId, tomorrowDate);
+    if (res.code === 200 && res.data) {
+      // 扁平化工序树为数组
+      const flatProcesses = flattenProcessTree(res.data);
+      // 填充到 logData.plans
+      if (flatProcesses.length > 0) {
+        logData.plans = flatProcesses.map(p => ({
+          processNo: p.processNo || '',
+          level1Process: p.level1Process || '',
+          level2Process: p.level2Process || '',
+          level3Process: p.level3Process || '',
+          completionRate: p.completionRate ?? '',
+          content: '',
+          progress: '',
+        }));
+      }
+    }
+  } catch (error) {
+    // 静默处理错误
+  }
 }
 
 // 加载日志数据（编辑用）
@@ -564,6 +619,19 @@ async function fetchWeather() {
   }
 }
 
+// 检查今日是否已填报施工日志
+async function checkTodayLogExists() {
+  try {
+    const { data: res } = await getLogList({ logDate: logData.logDate });
+    if (res.code === 200 && res.rows && res.rows.length > 0) {
+      return true;
+    }
+  } catch (error) {
+    // ignore
+  }
+  return false;
+}
+
 // 获取天气图标
 function getWeatherIcon() {
   if (!logData.weather) return 'Sunny';
@@ -635,10 +703,6 @@ function handleAddPlan() {
     content: '',
     progress: '',
   });
-}
-
-function handleDeletePlan(index) {
-  logData.plans.splice(index, 1);
 }
 
 function handleSelectPlanProcess(index) {
@@ -973,75 +1037,74 @@ async function handleSubmit() {
 
 // 明日计划
 .plan-card {
-  .process-list {
+  .process-collapse {
     background: #f5f5f5;
 
-    .process-item {
+    :deep(.van-collapse-item) {
+      margin-bottom: 12px;
       background: #fff;
       border-radius: 8px;
-      padding: 16px 24px;
-      margin-bottom: 12px;
-      position: relative;
+      overflow: hidden;
 
       &:last-child {
         margin-bottom: 0;
       }
+    }
 
-      .delete-icon {
-        position: absolute;
-        top: 6px;
-        right: 6px;
-        font-size: 20px;
-        color: #ee6666;
-        cursor: pointer;
-        padding: 4px;
-        z-index: 1;
+    :deep(.van-collapse-item__header) {
+      padding: 12px 16px;
 
-        &:hover {
-          color: #f56c6c;
-        }
+      .van-cell__title {
+        flex: 1;
+      }
+    }
+
+    :deep(.van-collapse-item__content) {
+      padding: 0 16px 12px;
+    }
+
+    :deep(.van-collapse-item__wrapper__item) {
+      .van-collapse-item__title {
+        padding-right: 30px;
+      }
+    }
+
+    .collapse-title {
+      .process-parent {
+        font-size: 12px;
+        color: #969799;
+        margin-bottom: 2px;
       }
 
-      .process-display {
-        display: flex;
-        align-items: flex-start;
-        padding: 12px 0;
-        border-bottom: 1px solid #ebedf0;
-        cursor: pointer;
+      .process-main {
+        font-size: 15px;
+        color: #323233;
+        font-weight: 600;
 
-        .process-label {
-          font-size: 14px;
-          color: #646566;
-          min-width: 70px;
-
-          width: var(--van-field-label-width);
-          margin-right: var(--van-field-label-margin-right);
-        }
-
-        .process-value {
-          flex: 1;
-          padding-right: 20px;
-
-          .process-row1 {
-            font-size: 14px;
-            color: #323233;
-          }
-
-          .process-row2 {
-            font-size: 14px;
-            color: #323233;
-            font-weight: 600;
-            margin-top: 4px;
-          }
-        }
-
-        .process-arrow {
+        .completion-rate {
+          font-size: 12px;
           color: #969799;
-          font-size: 14px;
-          margin-top: 4px;
+          font-weight: 400;
+          margin-left: 6px;
         }
       }
+    }
 
+    .plan-delete-icon {
+      position: absolute;
+      top: 12px;
+      right: 32px;
+      font-size: 18px;
+      color: #ee6666;
+      cursor: pointer;
+      z-index: 1;
+
+      &:hover {
+        color: #f56c6c;
+      }
+    }
+
+    .collapse-content {
       :deep(.van-cell) {
         background: transparent;
         padding: 12px 0;
@@ -1065,75 +1128,54 @@ async function handleSubmit() {
     text-align: center;
   }
 
-  .process-list {
+  .process-collapse {
     background: #f5f5f5;
 
-    .process-item {
+    :deep(.van-collapse-item) {
+      margin-bottom: 12px;
       background: #fff;
       border-radius: 8px;
-      padding: 16px 24px;
-      margin-bottom: 12px;
-      position: relative;
+      overflow: hidden;
 
       &:last-child {
         margin-bottom: 0;
       }
+    }
 
-      .delete-icon {
-        position: absolute;
-        top: 6px;
-        right: 6px;
-        font-size: 20px;
-        color: #ee6666;
-        cursor: pointer;
-        padding: 4px;
-        z-index: 1;
+    :deep(.van-collapse-item__header) {
+      padding: 12px 16px;
 
-        &:hover {
-          color: #f56c6c;
-        }
+      .van-cell__title {
+        flex: 1;
+      }
+    }
+
+    :deep(.van-collapse-item__content) {
+      padding: 0 16px 12px;
+    }
+
+    .collapse-title {
+      .process-parent {
+        font-size: 12px;
+        color: #969799;
+        margin-bottom: 2px;
       }
 
-      .process-display {
-        display: flex;
-        align-items: flex-start;
-        padding: 12px 0;
-        border-bottom: 1px solid #ebedf0;
-        cursor: pointer;
+      .process-main {
+        font-size: 15px;
+        color: #323233;
+        font-weight: 600;
 
-        .process-label {
-          font-size: 14px;
-          color: #646566;
-          min-width: 70px;
-
-          width: var(--van-field-label-width);
-          margin-right: var(--van-field-label-margin-right);
-        }
-
-        .process-value {
-          flex: 1;
-          padding-right: 20px;
-
-          .process-row1 {
-            font-size: 14px;
-            color: #323233;
-          }
-
-          .process-row2 {
-            font-size: 14px;
-            color: #323233;
-            font-weight: 600;
-            margin-top: 4px;
-          }
-        }
-
-        .process-arrow {
+        .completion-rate {
+          font-size: 12px;
           color: #969799;
-          font-size: 14px;
-          margin-top: 4px;
+          font-weight: 400;
+          margin-left: 6px;
         }
       }
+    }
 
+    .collapse-content {
       :deep(.van-cell) {
         background: transparent;
         padding: 12px 0;
