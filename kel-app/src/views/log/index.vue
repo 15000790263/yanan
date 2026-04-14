@@ -39,6 +39,17 @@
       <div class="section-title">
         <van-icon name="orders-o" />
         <span>今日施工内容</span>
+        <van-button
+          size="small"
+          type="primary"
+          plain
+          hairline
+          round
+          @click="openAddProcessPopup('today')"
+        >
+          <van-icon name="plus" />
+          添加
+        </van-button>
       </div>
       <div class="work-card">
         <van-collapse v-model="collapseActive" class="process-collapse">
@@ -145,7 +156,14 @@
       <div class="section-title">
         <van-icon name="calendar-o" />
         <span>明日施工计划</span>
-        <van-button size="small" type="primary" plain hairline round @click="handleAddPlan">
+        <van-button
+          size="small"
+          type="primary"
+          plain
+          hairline
+          round
+          @click="openAddProcessPopup('tomorrow')"
+        >
           <van-icon name="plus" />
           添加
         </van-button>
@@ -155,11 +173,7 @@
           <van-empty class="!p-0" description="暂无明日计划" />
         </div>
         <van-collapse v-else v-model="planCollapseActive" class="process-collapse">
-          <van-collapse-item
-            v-for="(plan, index) in logData.plans"
-            :key="index"
-            :name="index"
-          >
+          <van-collapse-item v-for="(plan, index) in logData.plans" :key="index" :name="index">
             <template #title>
               <div class="collapse-title">
                 <div class="process-parent" v-if="plan.level1Process || plan.level2Process">
@@ -211,6 +225,67 @@
       </div>
     </div>
 
+    <!-- 添加工序弹窗 -->
+    <van-popup
+      v-model:show="showAddProcessPopup"
+      position="bottom"
+      round
+      :style="{ height: '70%' }"
+    >
+      <div class="add-process-popup">
+        <div class="popup-header">
+          <span>添加工序</span>
+          <van-icon name="cross" @click="showAddProcessPopup = false" />
+        </div>
+        <div class="popup-search">
+          <van-search
+            v-model="searchProcessName"
+            placeholder="输入工序名称搜索"
+            show-action
+            @search="handleSearchProcess"
+          >
+            <template #action>
+              <div @click="handleSearchProcess">
+                <van-icon name="search" />
+              </div>
+            </template>
+          </van-search>
+        </div>
+        <div class="popup-content">
+          <van-checkbox-group v-model="selectedProcessNames">
+            <div
+              v-for="item in searchProcessList"
+              :key="item.processNo || item.name"
+              class="search-process-item"
+            >
+              <van-checkbox :name="item.fullName" shape="square" />
+              <div class="process-item-info">
+                <div class="process-parent" v-if="item.level1Name">
+                  {{ item.level1Name }}
+                  <span v-if="item.level2Name"> / {{ item.level2Name }}</span>
+                </div>
+                <div class="process-main">
+                  {{ item.level3Name || item.level2Name || item.level1Name }}
+                  <span class="completion-rate" v-if="item.completionRate">
+                    ({{ item.completionRate }}%)
+                  </span>
+                </div>
+              </div>
+            </div>
+          </van-checkbox-group>
+          <van-empty
+            v-if="searchProcessList.length === 0 && hasSearched"
+            description="未找到相关工序"
+          />
+        </div>
+        <div class="popup-footer">
+          <van-button type="primary" round block @click="handleConfirmAddProcess">
+            确认添加
+          </van-button>
+        </div>
+      </div>
+    </van-popup>
+
     <!-- 提交按钮 -->
     <div class="submit-section">
       <van-button type="primary" round block @click="handleSubmit"> 提交日志 </van-button>
@@ -240,6 +315,8 @@ import {
   deleteConstructionToday,
   deleteConstructionTomorrow,
 } from '@/api/construction-log';
+import service from '@/utils/service';
+import config from '@/config';
 import { getScheduleList } from '@/api/schedule';
 import { batchUpload, getFileInfo } from '@/api/system';
 import dayjs from 'dayjs';
@@ -344,6 +421,14 @@ const submitting = ref(false);
 // 折叠面板展开状态
 const collapseActive = ref([]);
 const planCollapseActive = ref([]);
+
+// 添加工序弹窗
+const showAddProcessPopup = ref(false);
+const searchProcessName = ref('');
+const searchProcessList = ref([]);
+const selectedProcessNames = ref([]);
+const hasSearched = ref(false);
+const addProcessTarget = ref('today'); // 'today' | 'tomorrow'
 
 function transformProcessTree(data, level = 0) {
   level += 1;
@@ -689,21 +774,111 @@ function handleDeleteProcess(index) {
   logData.processes.splice(index, 1);
 }
 
+// 搜索工序
+async function handleSearchProcess() {
+  const name = searchProcessName.value.trim();
+  const params = { deptId: userStore.deptId };
+  if (name) {
+    params.processName = name;
+  }
+  try {
+    const { data: res } = await service.get(`${config.url}/business/schedule/allProcessTree`, { params });
+    if (res.code === 200 && res.data) {
+      searchProcessList.value = flattenAndEnrichProcessTree(res.data);
+      hasSearched.value = true;
+    } else {
+      searchProcessList.value = [];
+      hasSearched.value = true;
+    }
+  } catch (error) {
+    searchProcessList.value = [];
+    hasSearched.value = true;
+  }
+}
+
+// 扁平化并补充工序层级信息（用于搜索结果）
+function flattenAndEnrichProcessTree(data, level1Name = '', level2Name = '') {
+  let result = [];
+  data.forEach(item => {
+    if (item.children && item.children.length > 0) {
+      // 有子节点，继续递归
+      result = result.concat(
+        flattenAndEnrichProcessTree(item.children, level1Name || item.name, level2Name || item.name)
+      );
+    } else {
+      // 叶子节点（末级工序）
+      result.push({
+        processNo: item.processNo || '',
+        level1Name: level1Name || '',
+        level2Name: level2Name || '',
+        level3Name: item.name || '',
+        completionRate: item.completionRate ?? 0,
+        fullName:
+          (level1Name ? level1Name + ' / ' : '') +
+          (level2Name ? level2Name + ' / ' : '') +
+          (item.name || ''),
+      });
+    }
+  });
+  return result;
+}
+
+// 确认添加工序
+function handleConfirmAddProcess() {
+  const selected = searchProcessList.value.filter(item =>
+    selectedProcessNames.value.includes(item.fullName)
+  );
+  const isToday = addProcessTarget.value === 'today';
+  if (isToday) {
+    const newItems = selected.map(p => ({
+      processNo: p.processNo,
+      level1Process: p.level1Name,
+      level2Process: p.level2Name,
+      level3Process: p.level3Name,
+      completionRate: p.completionRate ?? '',
+      todayContent: '',
+      todayWorkload: '',
+      totalWorkload: '',
+      cumulativeProgress: p.completionRate ?? '',
+      problems: '',
+      attachment: '',
+      attachmentFiles: [],
+    }));
+    logData.processes.push(...newItems);
+  } else {
+    const newItems = selected.map(p => ({
+      processNo: p.processNo,
+      level1Process: p.level1Name,
+      level2Process: p.level2Name,
+      level3Process: p.level3Name,
+      completionRate: p.completionRate ?? '',
+      content: '',
+      progress: '',
+    }));
+    logData.plans.push(...newItems);
+  }
+  // 重置弹窗状态
+  showAddProcessPopup.value = false;
+  searchProcessName.value = '';
+  searchProcessList.value = [];
+  selectedProcessNames.value = [];
+  hasSearched.value = false;
+}
+
+// 打开添加工序弹窗
+async function openAddProcessPopup(target) {
+  addProcessTarget.value = target;
+  searchProcessName.value = '';
+  selectedProcessNames.value = [];
+  searchProcessList.value = [];
+  hasSearched.value = false;
+  showAddProcessPopup.value = true;
+  // 打开时默认查询全部工序
+  await handleSearchProcess();
+}
+
 // 明日计划选择工序
 const currentPlanIndex = ref(-1);
-
-function handleAddPlan() {
-  logData.plans.push({
-    processName: '',
-    processNo: '',
-    level1Process: '',
-    level2Process: '',
-    level3Process: '',
-    completionRate: '',
-    content: '',
-    progress: '',
-  });
-}
 
 function handleSelectPlanProcess(index) {
   if (!logData.section) {
@@ -1438,6 +1613,97 @@ async function handleSubmit() {
       font-size: 14px;
       color: #333;
     }
+  }
+}
+
+// 添加工序弹窗
+.add-process-popup {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+
+  .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #ebedf0;
+
+    span {
+      font-size: 16px;
+      font-weight: 600;
+      color: #323233;
+    }
+
+    .van-icon {
+      font-size: 20px;
+      color: #969799;
+    }
+  }
+
+  .popup-search {
+    background: #fff;
+    padding: 0 16px 12px;
+
+    :deep(.van-search__action) {
+      padding: 0 8px;
+    }
+  }
+
+  .popup-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+
+    .search-process-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .van-checkbox {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .process-item-info {
+        flex: 1;
+
+        .process-parent {
+          font-size: 12px;
+          color: #969799;
+          margin-bottom: 2px;
+        }
+
+        .process-main {
+          font-size: 14px;
+          color: #323233;
+          font-weight: 500;
+
+          .completion-rate {
+            font-size: 12px;
+            color: #969799;
+            font-weight: 400;
+            margin-left: 6px;
+          }
+        }
+      }
+    }
+  }
+
+  .popup-footer {
+    padding: 16px;
+    background: #fff;
+    border-top: 1px solid #ebedf0;
   }
 }
 </style>
