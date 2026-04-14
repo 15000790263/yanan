@@ -571,9 +571,9 @@ function previewImage(images, startPosition) {
 /* 内容区域 */
 .content {
   padding: 12px 16px;
-  padding-top: 76px;
+  padding-top: 120px;
   overflow-y: auto;
-  height: calc(100vh - 48px);
+  height: 100%;
 }
 
 .card-list {
