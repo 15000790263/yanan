@@ -140,7 +140,11 @@
       :style="{ width: '100%', height: '100%' }"
     >
       <div class="detail-popup">
-        <van-nav-bar :title="detailData?.projectName || '进度详情'" left-arrow @click-left="showDetail = false" />
+        <van-nav-bar
+          :title="detailData?.projectName || '进度详情'"
+          left-arrow
+          @click-left="showDetail = false"
+        />
         <div class="detail-content" v-if="detailData">
           <!-- 状态头卡 -->
           <div class="detail-header" :class="`header-${detailData.status}`">
@@ -153,11 +157,15 @@
             </div>
             <div class="header-metrics">
               <div class="metric-card primary">
-                <div class="metric-value">{{ detailData.completionRate || 0 }}<span class="metric-unit">%</span></div>
+                <div class="metric-value">
+                  {{ detailData.completionRate || 0 }}<span class="metric-unit">%</span>
+                </div>
                 <div class="metric-label">完成率</div>
               </div>
               <div class="metric-card">
-                <div class="metric-value">{{ detailData.cumulativeCompletion || 0 }}<span class="metric-unit">%</span></div>
+                <div class="metric-value">
+                  {{ detailData.cumulativeCompletion || 0 }}<span class="metric-unit">%</span>
+                </div>
                 <div class="metric-label">累计完成</div>
               </div>
             </div>
@@ -167,10 +175,16 @@
           <div class="detail-progress-card">
             <div class="progress-header">
               <span class="progress-title">进度</span>
-              <span class="progress-value" :style="{ color: getStatusColor(detailData.status) }">{{ detailData.completionRate || 0 }}%</span>
+              <span class="progress-value" :style="{ color: getStatusColor(detailData.status) }"
+                >{{ detailData.completionRate || 0 }}%</span
+              >
             </div>
             <div class="progress-track">
-              <div class="progress-fill" :class="`fill-${detailData.status}`" :style="{ width: (detailData.completionRate || 0) + '%' }"></div>
+              <div
+                class="progress-fill"
+                :class="`fill-${detailData.status}`"
+                :style="{ width: (detailData.completionRate || 0) + '%' }"
+              ></div>
             </div>
           </div>
 
@@ -200,7 +214,10 @@
                   <div class="time-value">{{ detailData.plannedEndDate || '-' }}</div>
                 </div>
               </div>
-              <div class="timeline-row" v-if="detailData.actualStartDate || detailData.actualEndDate">
+              <div
+                class="timeline-row"
+                v-if="detailData.actualStartDate || detailData.actualEndDate"
+              >
                 <div class="time-col actual">
                   <div class="time-label">
                     <van-icon name="todo-o" size="12" />
@@ -304,9 +321,17 @@ const stats = reactive({
 // 状态
 const activeStatus = ref('');
 const statusLabel = { 1: '未开始', 2: '延期未开始', 3: '进行中', 4: '正常完成', 5: '延期完成' };
-const statusIcon = { 1: 'clock-o', 2: 'warning-o', 3: 'play-circle-o', 4: 'checked', 5: 'underway-o' };
+const statusIcon = {
+  1: 'clock-o',
+  2: 'warning-o',
+  3: 'play-circle-o',
+  4: 'checked',
+  5: 'underway-o',
+};
 const statusColor = { 1: '#999', 2: '#f44', 3: '#ff9800', 4: '#07c160', 5: '#f44' };
-function getStatusColor(status) { return statusColor[status] || '#999'; }
+function getStatusColor(status) {
+  return statusColor[status] || '#999';
+}
 
 // 列表数据
 const scheduleList = ref([]);
@@ -441,22 +466,93 @@ async function handleViewDetail(item) {
 </script>
 
 <style scoped lang="less">
+// 高级浅蓝色主题变量
+@primary-blue: #3b82f6;
+@light-blue-100: #eff6ff;
+@light-blue-200: #dbeafe;
+@light-blue-300: #bfdbfe;
+@light-blue-400: #93c5fd;
+@light-blue-500: #60a5fa;
+@sky-blue-500: #0ea5e9;
+@sky-blue-600: #0284c7;
+@deep-blue-600: #1e40af;
+@white: #ffffff;
+@gray-50: #f8fafc;
+@gray-100: #f1f5f9;
+@gray-200: #e2e8f0;
+@gray-300: #cbd5e1;
+@gray-400: #94a3b8;
+@gray-500: #64748b;
+@gray-600: #475569;
+@gray-700: #334155;
+
+// 状态色
+@status-pending: #94a3b8;
+@status-delayed: #ef4444;
+@status-progress: #0ea5e9;
+@status-completed: #10b981;
+@status-delayed-complete: #f97316;
+
+// 阴影
+@shadow-sm: 0 1px 2px rgba(59, 130, 246, 0.04);
+@shadow-md:
+  0 4px 6px -1px rgba(59, 130, 246, 0.08),
+  0 2px 4px -1px rgba(59, 130, 246, 0.04);
+@shadow-lg:
+  0 10px 15px -3px rgba(59, 130, 246, 0.1),
+  0 4px 6px -2px rgba(59, 130, 246, 0.05);
+@shadow-xl:
+  0 20px 25px -5px rgba(59, 130, 246, 0.12),
+  0 10px 10px -5px rgba(59, 130, 246, 0.04);
+
 .progress-plan {
   height: calc(100vh - 46px);
-  background: #f5f5f5;
+  background: linear-gradient(180deg, @light-blue-100 0%, @gray-100 100%);
+  position: relative;
+
+  // 装饰性背景圆形
+  &::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: -150px;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
 }
 
 // 统计
 .stats-section {
-  padding: 12px 16px 8px;
-  background: #fff;
+  padding: 16px 16px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.08);
+  position: relative;
+  z-index: 10;
 }
 
 .stats-scroll {
   display: flex;
-  gap: 6px;
+  gap: 10px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
+  padding-top: 5px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 
@@ -471,129 +567,205 @@ async function handleViewDetail(item) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #f5f5f5;
+  min-width: 56px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.1);
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  // 玻璃光泽效果
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 16px 16px 0 0;
+    pointer-events: none;
+  }
 
   .stats-value {
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 800;
     line-height: 1.2;
-    color: #333;
+    background: linear-gradient(135deg, @gray-700 0%, @gray-600 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
   }
 
   .stats-label {
-    font-size: 11px;
-    color: #999;
-    margin-top: 2px;
+    font-size: 10px;
+    color: @gray-500;
+    margin-top: 4px;
     white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: @shadow-md;
+    border-color: rgba(59, 130, 246, 0.2);
   }
 
   &.active {
-    background: #ff6700;
+    background: linear-gradient(135deg, @primary-blue 0%, @sky-blue-600 100%);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
 
     .stats-value,
     .stats-label {
-      color: #fff;
+      color: @white;
+      -webkit-text-fill-color: @white;
+      background: none;
+    }
+
+    &::before {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0) 100%
+      );
     }
   }
 
   .pending {
-    color: #999;
+    color: @status-pending;
   }
 
   .in-progress {
-    color: #ff9800;
+    background: linear-gradient(135deg, @status-progress 0%, @sky-blue-600 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .delayed {
-    color: #f44;
+    background: linear-gradient(135deg, @status-delayed 0%, #dc2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .completed {
-    color: #07c160;
+    background: linear-gradient(135deg, @status-completed 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .delayed-complete {
-    color: #f44;
+    background: linear-gradient(135deg, @status-delayed-complete 0%, #ea580c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }
 
 // 列表
 .list-section {
-  padding: 14px 16px 16px;
-  height: calc(100% - 110px);
+  padding: 16px 16px 20px;
+  height: calc(100% - 120px);
   overflow-y: auto;
 }
 
 .schedule-card {
   position: relative;
   display: flex;
-  background: #fff;
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 20px;
   margin-bottom: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  box-shadow: @shadow-md;
+  border: 1px solid rgba(59, 130, 246, 0.06);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.06);
+    box-shadow: @shadow-lg;
+    transform: translateY(-3px);
+    border-color: rgba(59, 130, 246, 0.15);
   }
 
   &:active {
-    transform: scale(0.985);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px) scale(0.99);
+    box-shadow: @shadow-sm;
   }
 
-  // 左侧状态色条
+  // 左侧状态光带
   .card-status-bar {
-    width: 5px;
+    width: 4px;
     flex-shrink: 0;
-    background: #d9d9d9;
+    background: linear-gradient(180deg, @gray-300 0%, @gray-400 100%);
   }
 
-  &.status-1 .card-status-bar { background: linear-gradient(180deg, #d9d9d9, #c0c0c0); }
-  &.status-2 .card-status-bar { background: linear-gradient(180deg, #f44, #d93030); }
-  &.status-3 .card-status-bar { background: linear-gradient(180deg, #ff9800, #f08800); }
-  &.status-4 .card-status-bar { background: linear-gradient(180deg, #07c160, #05a050); }
-  &.status-5 .card-status-bar { background: linear-gradient(180deg, #ff6b6b, #f44); }
+  &.status-1 .card-status-bar {
+    background: linear-gradient(180deg, @status-pending 0%, #7c3aed);
+  }
+  &.status-2 .card-status-bar {
+    background: linear-gradient(180deg, @status-delayed 0%, #dc2626);
+  }
+  &.status-3 .card-status-bar {
+    background: linear-gradient(180deg, @status-progress 0%, @sky-blue-600);
+  }
+  &.status-4 .card-status-bar {
+    background: linear-gradient(180deg, @status-completed 0%, #059669);
+  }
+  &.status-5 .card-status-bar {
+    background: linear-gradient(180deg, @status-delayed-complete 0%, #ea580c);
+  }
 
   .card-content {
     flex: 1;
-    padding: 14px 14px 12px;
+    padding: 16px 16px 14px;
     min-width: 0;
   }
 
   .card-top {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
 
-  // 序号角标
+  // 序号玻璃球
   .card-index {
-    width: 22px;
-    height: 22px;
-    background: #f0f0f0;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, @light-blue-200 0%, @light-blue-100 100%);
+    border: 1px solid @light-blue-300;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 10px;
-    font-weight: 700;
-    color: #999;
+    font-weight: 800;
+    color: @primary-blue;
     flex-shrink: 0;
     margin-top: 1px;
-    font-family: 'Courier New', monospace;
+    font-family:
+      'SF Pro Display',
+      -apple-system,
+      sans-serif;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
   }
 
   .project-name {
     font-size: 15px;
-    font-weight: 600;
-    color: #1a1a1a;
+    font-weight: 700;
+    color: @gray-700;
     line-height: 1.4;
     flex: 1;
     overflow: hidden;
@@ -602,72 +774,80 @@ async function handleViewDetail(item) {
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
+    letter-spacing: -0.2px;
   }
 
-  // 状态徽章
+  // 状态徽章 - 精致胶囊
   .status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: 3px 8px;
+    gap: 4px;
+    padding: 4px 10px;
     border-radius: 20px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     flex-shrink: 0;
+    letter-spacing: 0.2px;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
 
     &.badge-1 {
-      background: #f5f5f5;
-      color: #999;
+      background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
+      color: @gray-500;
+      border: 1px solid @gray-200;
     }
     &.badge-2 {
-      background: #fff0f0;
-      color: #f44;
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      color: @status-delayed;
+      border: 1px solid #fecaca;
     }
     &.badge-3 {
-      background: #fff8e6;
-      color: #ff9800;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: @status-progress;
+      border: 1px solid #bae6fd;
     }
     &.badge-4 {
-      background: #e8fdf0;
-      color: #07c160;
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      color: @status-completed;
+      border: 1px solid #a7f3d0;
     }
     &.badge-5 {
-      background: #fff0f0;
-      color: #f44;
+      background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+      color: @status-delayed-complete;
+      border: 1px solid #fed7aa;
     }
   }
 
   .card-meta {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    padding: 8px 10px;
-    background: linear-gradient(135deg, #fafafa, #f3f3f3);
-    border-radius: 8px;
-    border: 1px solid #f0f0f0;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, @light-blue-100 0%, rgba(219, 234, 254, 0.5) 100%);
+    border-radius: 12px;
+    border: 1px solid @light-blue-200;
   }
 
   .meta-item {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     flex: 1;
     min-width: 0;
   }
 
   .meta-label {
-    font-size: 10px;
-    color: #b0b0b0;
+    font-size: 9px;
+    color: @sky-blue-600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 600;
+    letter-spacing: 0.8px;
+    font-weight: 700;
   }
 
   .meta-value {
     font-size: 12px;
-    color: #333;
-    font-weight: 500;
+    color: @gray-700;
+    font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -675,8 +855,8 @@ async function handleViewDetail(item) {
 
   .meta-divider {
     width: 1px;
-    height: 28px;
-    background: linear-gradient(180deg, transparent, #e5e5e5, transparent);
+    height: 30px;
+    background: linear-gradient(180deg, transparent, @light-blue-300, transparent);
     flex-shrink: 0;
   }
 
@@ -684,7 +864,7 @@ async function handleViewDetail(item) {
   .card-timeline {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .timeline-dates {
@@ -696,64 +876,99 @@ async function handleViewDetail(item) {
   .date-node {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
 
-    &.start { flex: 1; }
-    &.end { flex: 1; justify-content: flex-end; }
+    &.start {
+      flex: 1;
+    }
+    &.end {
+      flex: 1;
+      justify-content: flex-end;
+    }
   }
 
   .node-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #d9d9d9;
+    background: @gray-300;
     flex-shrink: 0;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 1px #d9d9d9;
+    border: 2px solid @white;
+    box-shadow:
+      0 0 0 2px @gray-300,
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
   }
 
-  .status-2 & .node-dot { background: #f44; box-shadow: 0 0 0 1px #f44; }
-  .status-3 & .node-dot { background: #ff9800; box-shadow: 0 0 0 1px #ff9800; }
-  .status-4 & .node-dot { background: #07c160; box-shadow: 0 0 0 1px #07c160; }
-  .status-5 & .node-dot { background: #f44; box-shadow: 0 0 0 1px #f44; }
+  .status-2 & .node-dot {
+    background: @status-delayed;
+    box-shadow:
+      0 0 0 2px @status-delayed,
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+  .status-3 & .node-dot {
+    background: @status-progress;
+    box-shadow:
+      0 0 0 2px @status-progress,
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+  .status-4 & .node-dot {
+    background: @status-completed;
+    box-shadow:
+      0 0 0 2px @status-completed,
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
+  .status-5 & .node-dot {
+    background: @status-delayed-complete;
+    box-shadow:
+      0 0 0 2px @status-delayed-complete,
+      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+  }
 
   .node-info {
     display: flex;
     flex-direction: column;
   }
 
-  .start .node-info { align-items: flex-start; }
-  .end .node-info { align-items: flex-end; }
+  .start .node-info {
+    align-items: flex-start;
+  }
+  .end .node-info {
+    align-items: flex-end;
+  }
 
   .node-label {
     font-size: 9px;
-    color: #c0c0c0;
+    color: @gray-400;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
-    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-weight: 700;
   }
 
   .node-value {
     font-size: 11px;
-    color: #666;
-    font-weight: 500;
-    font-family: 'Courier New', monospace;
+    color: @gray-600;
+    font-weight: 600;
+    font-family:
+      'SF Pro Text',
+      -apple-system,
+      sans-serif;
   }
 
   .timeline-line {
     flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, #e5e5e5, #d0d0d0, #e5e5e5);
-    margin: 0 6px;
+    height: 2px;
+    background: linear-gradient(90deg, @light-blue-200, @light-blue-300, @light-blue-200);
+    margin: 0 8px;
     position: relative;
-    top: -3px;
+    top: -4px;
+    border-radius: 1px;
   }
 
   // 进度条
   .timeline-progress {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
 
   .progress-wrap {
@@ -766,103 +981,138 @@ async function handleViewDetail(item) {
 
   .progress-bar {
     flex: 1;
-    height: 7px;
-    background: #f0f0f0;
-    border-radius: 4px;
+    height: 8px;
+    background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
+    border-radius: 6px;
     overflow: visible;
     position: relative;
+    border: 1px solid @gray-200;
   }
 
   .progress-fill {
     height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(90deg, #ff9800, #ff6700);
+    border-radius: 6px;
+    background: linear-gradient(90deg, @status-progress, @sky-blue-500);
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
+    box-shadow: 0 0 8px rgba(14, 165, 233, 0.4);
   }
 
   .progress-glow {
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 12px;
-    height: 12px;
-    background: #ff6700;
+    width: 14px;
+    height: 14px;
+    background: @sky-blue-500;
     border-radius: 50%;
-    box-shadow: 0 0 8px 2px rgba(255, 103, 0, 0.5);
+    box-shadow: 0 0 12px 3px rgba(14, 165, 233, 0.5);
     transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid @white;
   }
 
   &.status-4 .progress-fill {
-    background: linear-gradient(90deg, #07c160, #05c160);
+    background: linear-gradient(90deg, @status-completed, #34d399);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
   }
 
   &.status-4 .progress-glow {
-    background: #07c160;
-    box-shadow: 0 0 8px 2px rgba(7, 193, 96, 0.5);
+    background: @status-completed;
+    box-shadow: 0 0 12px 3px rgba(16, 185, 129, 0.5);
   }
 
   &.status-5 .progress-fill {
-    background: linear-gradient(90deg, #f44, #e03030);
+    background: linear-gradient(90deg, @status-delayed-complete, #fb923c);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
   }
 
   &.status-5 .progress-glow {
-    background: #f44;
-    box-shadow: 0 0 8px 2px rgba(255, 68, 68, 0.5);
+    background: @status-delayed-complete;
+    box-shadow: 0 0 12px 3px rgba(249, 115, 22, 0.5);
+  }
+
+  &.status-2 .progress-fill {
+    background: linear-gradient(90deg, @status-delayed, #f87171);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+  }
+
+  &.status-2 .progress-glow {
+    background: @status-delayed;
+    box-shadow: 0 0 12px 3px rgba(239, 68, 68, 0.5);
   }
 
   .progress-info {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
   .progress-icon {
-    color: #ff6700;
+    color: @sky-blue-500;
   }
 
   .progress-text {
-    font-size: 13px;
-    font-weight: 700;
-    color: #ff6700;
-    min-width: 38px;
+    font-size: 14px;
+    font-weight: 800;
+    color: @sky-blue-600;
+    min-width: 42px;
     text-align: right;
-    font-family: 'Courier New', monospace;
+    font-family:
+      'SF Pro Display',
+      -apple-system,
+      sans-serif;
+    letter-spacing: -0.5px;
   }
 
   &.status-4 .progress-text,
   &.status-4 .progress-icon {
-    color: #07c160;
+    color: @status-completed;
   }
 
   &.status-5 .progress-text,
   &.status-5 .progress-icon {
-    color: #f44;
+    color: @status-delayed-complete;
+  }
+
+  &.status-2 .progress-text,
+  &.status-2 .progress-icon {
+    color: @status-delayed;
   }
 }
 
 // 详情弹窗
 .detail-popup {
   height: 100%;
-  background: #f2f2f2;
+  background: linear-gradient(180deg, @light-blue-100 0%, @white 30%);
   display: flex;
   flex-direction: column;
 
   :deep(.van-nav-bar) {
     flex-shrink: 0;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.08);
   }
 
   :deep(.van-nav-bar__title) {
-    font-weight: 600;
-    color: #1a1a1a;
+    font-weight: 700;
+    color: @gray-700;
+    letter-spacing: -0.2px;
+  }
+
+  :deep(.van-nav-bar__left),
+  :deep(.van-nav-bar__right) {
+    i {
+      color: @primary-blue;
+    }
   }
 
   .detail-content {
     flex: 1;
     overflow-y: auto;
-    padding: 14px 16px 24px;
+    padding: 16px 16px 32px;
   }
 }
 
@@ -871,52 +1121,99 @@ async function handleViewDetail(item) {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  background: #fff;
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border-left: 5px solid #d9d9d9;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  box-shadow: @shadow-lg;
+  border: 1px solid rgba(59, 130, 246, 0.08);
+  position: relative;
+  overflow: hidden;
 
-  &.header-1 { border-left-color: #d9d9d9; }
-  &.header-2 { border-left-color: #f44; }
-  &.header-3 { border-left-color: #ff9800; }
-  &.header-4 { border-left-color: #07c160; }
-  &.header-5 { border-left-color: #f44; }
+  // 顶部装饰光带
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, @gray-300, @light-blue-300, @gray-300);
+  }
+
+  &.header-1::before {
+    background: linear-gradient(90deg, @status-pending, #7c3aed);
+  }
+  &.header-2::before {
+    background: linear-gradient(90deg, @status-delayed, #dc2626);
+  }
+  &.header-3::before {
+    background: linear-gradient(90deg, @status-progress, @sky-blue-600);
+  }
+  &.header-4::before {
+    background: linear-gradient(90deg, @status-completed, #059669);
+  }
+  &.header-5::before {
+    background: linear-gradient(90deg, @status-delayed-complete, #ea580c);
+  }
 
   .header-left {
     flex: 1;
     min-width: 0;
-    margin-right: 12px;
+    margin-right: 14px;
   }
 
   .header-status {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
+    gap: 5px;
+    padding: 5px 12px;
     border-radius: 20px;
     font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 8px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.2px;
 
-    &.badge-1 { background: #f5f5f5; color: #999; }
-    &.badge-2 { background: #fff0f0; color: #f44; }
-    &.badge-3 { background: #fff8e6; color: #ff9800; }
-    &.badge-4 { background: #e8fdf0; color: #07c160; }
-    &.badge-5 { background: #fff0f0; color: #f44; }
+    &.badge-1 {
+      background: linear-gradient(135deg, @gray-100, @gray-200);
+      color: @gray-500;
+      border: 1px solid @gray-200;
+    }
+    &.badge-2 {
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: @status-delayed;
+      border: 1px solid #fecaca;
+    }
+    &.badge-3 {
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      color: @status-progress;
+      border: 1px solid #bae6fd;
+    }
+    &.badge-4 {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      color: @status-completed;
+      border: 1px solid #a7f3d0;
+    }
+    &.badge-5 {
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: @status-delayed-complete;
+      border: 1px solid #fed7aa;
+    }
   }
 
   .header-project {
-    font-size: 16px;
-    font-weight: 700;
-    color: #1a1a1a;
+    font-size: 17px;
+    font-weight: 800;
+    color: @gray-700;
     line-height: 1.4;
+    letter-spacing: -0.3px;
   }
 
   .header-metrics {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     flex-shrink: 0;
   }
 
@@ -925,39 +1222,48 @@ async function handleViewDetail(item) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 64px;
-    padding: 8px 10px;
-    background: #f7f7f7;
-    border-radius: 10px;
+    min-width: 70px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, @light-blue-100 0%, @white 100%);
+    border-radius: 14px;
+    border: 1px solid @light-blue-200;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
 
     .metric-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: #333;
+      font-size: 24px;
+      font-weight: 900;
+      color: @gray-700;
       line-height: 1;
-      font-family: 'Courier New', monospace;
+      font-family:
+        'SF Pro Display',
+        -apple-system,
+        sans-serif;
+      letter-spacing: -1px;
     }
 
     .metric-unit {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .metric-label {
       font-size: 10px;
-      color: #b0b0b0;
-      margin-top: 3px;
+      color: @gray-500;
+      margin-top: 4px;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
-      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-weight: 700;
     }
 
     &.primary {
-      background: linear-gradient(135deg, #fff8e6, #fff3d6);
-      border: 1px solid #ffe0a0;
+      background: linear-gradient(135deg, @light-blue-200 0%, @light-blue-100 100%);
+      border-color: @light-blue-300;
 
       .metric-value {
-        color: #ff9800;
+        background: linear-gradient(135deg, @primary-blue 0%, @sky-blue-600 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
     }
   }
@@ -965,88 +1271,113 @@ async function handleViewDetail(item) {
 
 // 进度卡
 .detail-progress-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px 16px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: @shadow-md;
+  border: 1px solid rgba(59, 130, 246, 0.08);
 
   .progress-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .progress-title {
     font-size: 13px;
-    font-weight: 600;
-    color: #666;
+    font-weight: 700;
+    color: @gray-600;
+    letter-spacing: 0.2px;
   }
 
   .progress-value {
-    font-size: 18px;
-    font-weight: 800;
-    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: 900;
+    font-family:
+      'SF Pro Display',
+      -apple-system,
+      sans-serif;
+    letter-spacing: -0.5px;
   }
 
   .progress-track {
-    height: 10px;
-    background: #f0f0f0;
-    border-radius: 5px;
+    height: 12px;
+    background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
+    border-radius: 8px;
     overflow: hidden;
+    border: 1px solid @gray-200;
   }
 
   .progress-fill {
     height: 100%;
-    border-radius: 5px;
+    border-radius: 8px;
     transition: width 0.5s ease;
 
-    &.fill-1 { background: linear-gradient(90deg, #d9d9d9, #c0c0c0); }
-    &.fill-2 { background: linear-gradient(90deg, #f44, #e03030); }
-    &.fill-3 { background: linear-gradient(90deg, #ff9800, #ff6700); }
-    &.fill-4 { background: linear-gradient(90deg, #07c160, #05a050); }
-    &.fill-5 { background: linear-gradient(90deg, #f44, #e03030); }
+    &.fill-1 {
+      background: linear-gradient(90deg, @status-pending, #7c3aed);
+    }
+    &.fill-2 {
+      background: linear-gradient(90deg, @status-delayed, #dc2626);
+    }
+    &.fill-3 {
+      background: linear-gradient(90deg, @status-progress, @sky-blue-600);
+    }
+    &.fill-4 {
+      background: linear-gradient(90deg, @status-completed, #059669);
+    }
+    &.fill-5 {
+      background: linear-gradient(90deg, @status-delayed-complete, #ea580c);
+    }
   }
 }
 
 // 详情通用区块
 .detail-section {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .section-title {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 13px;
-  font-weight: 700;
-  color: #666;
-  margin-bottom: 8px;
-  padding: 0 2px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 800;
+  color: @gray-600;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  letter-spacing: 0.3px;
 
-  &.danger {
-    color: #f44;
+  i {
+    color: @primary-blue;
+  }
+
+  &.danger i {
+    color: @status-delayed;
   }
 }
 
 // 时间轴卡片
 .timeline-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: @shadow-md;
+  border: 1px solid rgba(59, 130, 246, 0.08);
 
   .timeline-row {
     display: flex;
     align-items: center;
 
     & + .timeline-row {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #f0f0f0;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed @light-blue-200;
     }
   }
 
@@ -1055,34 +1386,45 @@ async function handleViewDetail(item) {
   }
 
   .time-arrow {
-    padding: 0 8px;
+    padding: 0 10px;
   }
 
   .time-label {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     font-size: 10px;
-    color: #b0b0b0;
+    color: @gray-500;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
-    font-weight: 600;
-    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
   }
 
   .time-value {
     font-size: 13px;
-    font-weight: 600;
-    color: #333;
-    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: @gray-700;
+    font-family:
+      'SF Pro Text',
+      -apple-system,
+      sans-serif;
+  }
+
+  .planned .time-label i {
+    color: @primary-blue;
   }
 
   .planned .time-value {
-    color: #333;
+    color: @gray-700;
+  }
+
+  .actual .time-label i {
+    color: @status-progress;
   }
 
   .actual .time-value {
-    color: #ff9800;
+    color: @sky-blue-600;
   }
 }
 
@@ -1090,14 +1432,17 @@ async function handleViewDetail(item) {
 .info-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: @shadow-md;
+  border: 1px solid rgba(59, 130, 246, 0.08);
 
   .info-item {
-    width: calc(50% - 4px);
+    width: calc(50% - 5px);
 
     &.full {
       width: 100%;
@@ -1105,17 +1450,17 @@ async function handleViewDetail(item) {
 
     .info-label {
       font-size: 10px;
-      color: #b0b0b0;
+      color: @gray-500;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
 
     .info-value {
-      font-size: 13px;
-      color: #333;
-      font-weight: 500;
+      font-size: 14px;
+      color: @gray-700;
+      font-weight: 600;
       line-height: 1.4;
     }
   }
@@ -1123,29 +1468,33 @@ async function handleViewDetail(item) {
 
 // 问题卡片
 .problem-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #f44;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: @shadow-md;
+  border-left: 4px solid @status-delayed;
 
   .problem-text {
-    font-size: 13px;
-    color: #666;
+    font-size: 14px;
+    color: @gray-700;
     line-height: 1.6;
+    font-weight: 500;
   }
 }
 
 // 附件网格
 .attachment-grid {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 
   .attachment-img {
-    border-radius: 10px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    box-shadow: @shadow-md;
+    border: 2px solid @white;
   }
 }
 </style>
