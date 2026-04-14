@@ -6,13 +6,20 @@
         <p class="page-date">{{ currentDate }}</p>
       </div>
 
+      <div class="header-weather" v-if="logData.weather">
+        <van-icon :name="getWeatherIcon()" class="weather-icon" />
+        <span class="weather-text">{{ logData.weather }}</span>
+      </div>
+
       <div class="history-btn" @click="$router.push('/log/history')"></div>
     </div>
 
     <!-- 基本信息 -->
     <div class="info-section">
       <div class="section-title">
-        <van-icon name="info-o" />
+        <div class="title-icon">
+          <van-icon name="info-o" />
+        </div>
         <span>基本信息</span>
       </div>
       <div class="info-card">
@@ -25,11 +32,6 @@
           />
           <van-field v-model="logData.weather" label="天气" readonly />
           <van-field v-model="logData.section" label="标段" readonly />
-          <!-- <van-field
-            v-model="logData.onsiteLeader"
-            label="现场负责人"
-            placeholder="请输入现场负责人"
-          /> -->
         </van-cell-group>
       </div>
     </div>
@@ -37,7 +39,9 @@
     <!-- 今日施工内容 -->
     <div class="work-section">
       <div class="section-title">
-        <van-icon name="orders-o" />
+        <div class="title-icon">
+          <van-icon name="orders-o" />
+        </div>
         <span>今日施工内容</span>
         <van-button
           size="small"
@@ -83,18 +87,6 @@
                 type="textarea"
                 rows="2"
                 autosize
-              />
-              <van-field
-                v-model="process.todayWorkload"
-                label="今日工作量"
-                placeholder="请输入今日工作量"
-                type="number"
-              />
-              <van-field
-                v-model="process.totalWorkload"
-                label="累计工作量"
-                placeholder="请输入累计工作量"
-                type="number"
               />
               <van-field
                 v-model="process.cumulativeProgress"
@@ -154,7 +146,9 @@
     <!-- 明日计划 -->
     <div class="plan-section">
       <div class="section-title">
-        <van-icon name="calendar-o" />
+        <div class="title-icon">
+          <van-icon name="calendar-o" />
+        </div>
         <span>明日施工计划</span>
         <van-button
           size="small"
@@ -1091,18 +1085,22 @@ async function handleSubmit() {
 
           // 保存明日施工计划
           if (logData.plans.length > 0) {
-            const tomorrowData = logData.plans.map(p => ({
-              processNo: p.processNo,
-              processName: p.processName,
-              level1Process: p.level1Process,
-              level2Process: p.level2Process,
-              tomorrowPlan: p.content,
-              plannedProgress: p.progress,
-              logId: logId,
-              todayDate: logData.logDate,
-              tomorrowDate: dayjs().add(1, 'day').format('YYYY-MM-DD'),
-            }));
-            await saveConstructionTomorrow(tomorrowData);
+            const tomorrowData = logData.plans
+              .filter(p => p.content || p.progress)
+              .map(p => ({
+                processNo: p.processNo,
+                processName: p.processName,
+                level1Process: p.level1Process,
+                level2Process: p.level2Process,
+                tomorrowPlan: p.content,
+                plannedProgress: p.progress,
+                logId: logId,
+                todayDate: logData.logDate,
+                tomorrowDate: dayjs().add(1, 'day').format('YYYY-MM-DD'),
+              }));
+            if (tomorrowData.length > 0) {
+              await saveConstructionTomorrow(tomorrowData);
+            }
           }
         }
 
@@ -1121,15 +1119,43 @@ async function handleSubmit() {
 </script>
 
 <style scoped lang="less">
+// ==================== 变量定义 ====================
+@primary-blue: #4a9eff;
+@light-blue: #e8f4ff;
+@sky-blue: #87ceeb;
+@gradient-start: #4a9eff;
+@gradient-end: #00b4d8;
+@text-dark: #1a1a2e;
+@text-gray: #6b7280;
+@text-light: #9ca3af;
+@card-bg: rgba(255, 255, 255, 0.95);
+@shadow-soft: 0 4px 20px rgba(74, 158, 255, 0.15);
+@shadow-hover: 0 8px 30px rgba(74, 158, 255, 0.25);
+@border-radius: 16px;
+@transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
 .construction-log {
-  min-height: calc(100vh - 46px - 50px);
-  background: #f5f5f5;
-  padding-bottom: 20px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f4ff 0%, #f0f7ff 50%, #f5f5f5 100%);
+  padding-bottom: 100px;
   overflow-y: auto;
+
+  // 滚动条美化
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(74, 158, 255, 0.3);
+    border-radius: 3px;
+  }
 }
 
-// 页面头部
+// ==================== 页面头部 ====================
 .page-header {
+  position: relative;
   background: url('/src/assets/image/log/log-h-bg.png') no-repeat center/cover;
   padding: 20px 16px;
   height: 120px;
@@ -1178,30 +1204,53 @@ async function handleSubmit() {
   }
 }
 
-// 通用区块
+// ==================== 通用区块 ====================
 .info-section,
 .schedule-section,
 .work-section,
 .problem-section,
 .plan-section {
-  margin: 16px;
-  margin-bottom: 12px;
+  margin: 16px 16px 12px;
+  position: relative;
 
   .section-title {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 14px;
+    gap: 8px;
+    font-size: 16px;
     font-weight: 600;
-    color: #333;
-    margin-bottom: 10px;
+    color: @text-dark;
+    margin-bottom: 12px;
+    padding-left: 4px;
 
-    :deep(.van-icon) {
-      color: #059669;
+    .title-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, @gradient-start, @gradient-end);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+
+      :deep(.van-icon) {
+        color: #fff;
+        font-size: 15px;
+      }
     }
 
     .van-button {
       margin-left: auto;
+      height: 32px;
+      font-size: 13px;
+      background: linear-gradient(135deg, @gradient-start, @gradient-end);
+      border: none;
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+      color: #fff;
+
+      &:active {
+        transform: scale(0.96);
+      }
     }
 
     .van-switch {
@@ -1210,115 +1259,94 @@ async function handleSubmit() {
   }
 }
 
-// 明日计划
+// ==================== 信息卡片 ====================
+.info-card {
+  background: @card-bg;
+  border-radius: @border-radius;
+  box-shadow: @shadow-soft;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: @transition-smooth;
+
+  &:hover {
+    box-shadow: @shadow-hover;
+  }
+
+  :deep(.van-cell-group) {
+    background: transparent;
+  }
+
+  :deep(.van-cell) {
+    background: transparent;
+    padding: 16px;
+    font-size: 14px;
+
+    &::after {
+      left: 16px;
+      right: 16px;
+      border-color: rgba(74, 158, 255, 0.1);
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+
+    .van-cell__title {
+      color: @text-gray;
+      font-size: 13px;
+    }
+
+    .van-cell__value {
+      color: @text-dark;
+      font-weight: 500;
+    }
+  }
+}
+
+// ==================== 施工/计划卡片 ====================
+.work-card,
 .plan-card {
-  .process-collapse {
-    background: #f5f5f5;
-
-    :deep(.van-collapse-item) {
-      margin-bottom: 12px;
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-
-    :deep(.van-collapse-item__header) {
-      padding: 12px 16px;
-
-      .van-cell__title {
-        flex: 1;
-      }
-    }
-
-    :deep(.van-collapse-item__content) {
-      padding: 0 16px 12px;
-    }
-
-    :deep(.van-collapse-item__wrapper__item) {
-      .van-collapse-item__title {
-        padding-right: 30px;
-      }
-    }
-
-    .collapse-title {
-      .process-parent {
-        font-size: 12px;
-        color: #969799;
-        margin-bottom: 2px;
-      }
-
-      .process-main {
-        font-size: 15px;
-        color: #323233;
-        font-weight: 600;
-
-        .completion-rate {
-          font-size: 12px;
-          color: #969799;
-          font-weight: 400;
-          margin-left: 6px;
-        }
-      }
-    }
-
-    .plan-delete-icon {
-      position: absolute;
-      top: 12px;
-      right: 32px;
-      font-size: 18px;
-      color: #ee6666;
-      cursor: pointer;
-      z-index: 1;
-
-      &:hover {
-        color: #f56c6c;
-      }
-    }
-
-    .collapse-content {
-      :deep(.van-cell) {
-        background: transparent;
-        padding: 12px 0;
-
-        &:not(:last-child)::after {
-          border-bottom: 1px solid #ebedf0;
-        }
-      }
-
-      .progress-unit {
-        color: #666;
-      }
-    }
-  }
-}
-
-// 施工工序
-.work-card {
   .empty-process {
-    padding: 20px;
+    padding: 32px 20px;
     text-align: center;
+    background: @card-bg;
+    border-radius: @border-radius;
+    box-shadow: @shadow-soft;
+
+    :deep(.van-empty__image) {
+      opacity: 0.6;
+    }
+
+    :deep(.van-empty__description) {
+      color: @text-light;
+      font-size: 14px;
+    }
   }
 
   .process-collapse {
-    background: #f5f5f5;
+    background: transparent;
 
     :deep(.van-collapse-item) {
       margin-bottom: 12px;
-      background: #fff;
-      border-radius: 8px;
+      background: @card-bg;
+      border-radius: @border-radius;
       overflow: hidden;
+      box-shadow: @shadow-soft;
+      transition: @transition-smooth;
+      backdrop-filter: blur(10px);
 
       &:last-child {
         margin-bottom: 0;
       }
+
+      &:active {
+        transform: scale(0.99);
+      }
     }
 
     :deep(.van-collapse-item__header) {
-      padding: 12px 16px;
+      padding: 16px;
+      background: transparent;
 
       .van-cell__title {
         flex: 1;
@@ -1326,75 +1354,131 @@ async function handleSubmit() {
     }
 
     :deep(.van-collapse-item__content) {
-      padding: 0 16px 12px;
+      padding: 0 16px 16px;
+      background: transparent;
     }
 
-    .collapse-title {
-      .process-parent {
+    :deep(.van-cell) {
+      background: rgba(74, 158, 255, 0.03);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      padding: 14px;
+
+      &::after {
+        display: none;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    :deep(.van-cell__title) {
+      color: @text-gray;
+      font-size: 13px;
+    }
+
+    :deep(.van-cell__value) {
+      color: @text-dark;
+    }
+
+    :deep(.van-field__control) {
+      font-size: 14px;
+      color: @text-dark;
+    }
+
+    :deep(.van-field__label) {
+      color: @text-gray;
+      font-size: 13px;
+      width: 70px;
+      flex: none;
+    }
+  }
+
+  .collapse-title {
+    .process-parent {
+      font-size: 12px;
+      color: @text-light;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .process-main {
+      font-size: 15px;
+      color: @text-dark;
+      font-weight: 600;
+
+      .completion-rate {
         font-size: 12px;
-        color: #969799;
-        margin-bottom: 2px;
-      }
-
-      .process-main {
-        font-size: 15px;
-        color: #323233;
-        font-weight: 600;
-
-        .completion-rate {
-          font-size: 12px;
-          color: #969799;
-          font-weight: 400;
-          margin-left: 6px;
-        }
+        color: @primary-blue;
+        font-weight: 500;
+        margin-left: 8px;
+        background: rgba(74, 158, 255, 0.1);
+        padding: 2px 8px;
+        border-radius: 10px;
       }
     }
+  }
 
-    .collapse-content {
-      :deep(.van-cell) {
-        background: transparent;
-        padding: 12px 0;
-
-        &:not(:last-child)::after {
-          border-bottom: 1px solid #ebedf0;
-        }
-      }
-
-      .progress-unit {
-        color: #666;
-      }
+  .collapse-content {
+    .progress-unit {
+      color: @primary-blue;
+      font-weight: 600;
     }
   }
 }
 
-// 预设工序快捷选择
-.preset-process {
-  padding: 0 16px;
-
-  .preset-title {
-    font-size: 13px;
-    color: #999;
-    margin: 12px 0 8px;
-  }
-
-  .preset-list {
+// ==================== 附件上传样式 ====================
+.attachment-field {
+  :deep(.van-field__input) {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: flex-start;
+  }
 
-    .preset-tag {
-      cursor: pointer;
+  :deep(.van-uploader) {
+    .van-uploader__wrapper {
+      gap: 8px;
+    }
+
+    .van-uploader__upload {
+      background: rgba(74, 158, 255, 0.05);
+      border: 2px dashed rgba(74, 158, 255, 0.3);
+      border-radius: 10px;
+    }
+
+    .van-uploader__preview {
+      .van-uploader__preview-image {
+        border-radius: 10px;
+        border: 2px solid rgba(74, 158, 255, 0.2);
+      }
     }
   }
 }
 
-// 提交按钮
+// ==================== 提交按钮 ====================
 .submit-section {
-  padding: 16px;
-  margin-top: 8px;
+  padding: 20px 16px;
+  margin-top: 16px;
+
+  .van-button {
+    height: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, @gradient-start, @gradient-end);
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 8px 24px rgba(74, 158, 255, 0.4);
+    transition: @transition-smooth;
+
+    &:active {
+      transform: scale(0.98) translateY(2px);
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+    }
+  }
 }
 
-// 提交Loading
+// ==================== 提交Loading ====================
 .submit-loading {
   display: flex;
   flex-direction: column;
@@ -1402,119 +1486,205 @@ async function handleSubmit() {
   justify-content: center;
   height: 100%;
   color: #fff;
+
+  .van-loading {
+    :deep(.van-loading__spinner) {
+      color: #fff;
+    }
+  }
 }
 
-// 添加工序弹窗
+// ==================== 添加工序弹窗 ====================
 .add-process-popup {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #f5f5f5;
+  background: linear-gradient(180deg, #f0f7ff 0%, #fff 100%);
 
   .popup-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
+    padding: 20px;
+    background: linear-gradient(135deg, @gradient-start, @gradient-end);
+    color: #fff;
 
-    h3 {
-      font-size: 16px;
+    span {
+      font-size: 17px;
       font-weight: 600;
-      margin: 0;
     }
 
-    :deep(.van-icon) {
-      font-size: 20px;
-      color: #666;
+    .van-icon {
+      font-size: 22px;
+      opacity: 0.9;
+    }
+  }
+
+  .popup-search {
+    padding: 16px 16px 0;
+
+    :deep(.van-search) {
+      background: @card-bg;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      padding: 0;
+
+      .van-search__content {
+        background: rgba(74, 158, 255, 0.05);
+        border-radius: 8px;
+      }
     }
   }
 
   .popup-content {
     flex: 1;
     overflow-y: auto;
-    padding-top: 16px;
+    padding: 16px;
 
-    :deep(.van-cell-group--inset) {
-      margin: 0 16px;
-      border-radius: 8px;
+    .van-checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .popup-footer {
+    .search-process-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: @card-bg;
       padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: @transition-smooth;
+      border: 2px solid transparent;
+
+      &:active {
+        border-color: rgba(74, 158, 255, 0.3);
+      }
+
+      .van-checkbox {
+        flex-shrink: 0;
+
+        :deep(.van-checkbox__icon) {
+          .van-icon {
+            border-color: @primary-blue;
+            background: @primary-blue;
+          }
+        }
+      }
+
+      .process-item-info {
+        flex: 1;
+
+        .process-parent {
+          font-size: 12px;
+          color: @text-light;
+          margin-bottom: 4px;
+        }
+
+        .process-main {
+          font-size: 14px;
+          color: @text-dark;
+          font-weight: 500;
+
+          .completion-rate {
+            font-size: 11px;
+            color: @primary-blue;
+            background: rgba(74, 158, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 8px;
+            margin-left: 6px;
+          }
+        }
+      }
+    }
+
+    :deep(.van-empty) {
+      padding: 40px 0;
+    }
+  }
+
+  .popup-footer {
+    padding: 16px;
+    background: #fff;
+    border-top: 1px solid rgba(74, 158, 255, 0.1);
+
+    .van-button {
+      height: 48px;
+      font-size: 16px;
+      font-weight: 600;
+      background: linear-gradient(135deg, @gradient-start, @gradient-end);
+      border: none;
+      border-radius: 24px;
+      box-shadow: 0 4px 16px rgba(74, 158, 255, 0.3);
     }
   }
 }
 
-// 进度计划选择弹窗
+// ==================== 进度计划选择弹窗 ====================
 .schedule-picker-popup {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #f5f5f5;
+  background: linear-gradient(180deg, #f0f7ff 0%, #fff 100%);
 
   .popup-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
+    padding: 20px;
+    background: linear-gradient(135deg, @gradient-start, @gradient-end);
+    color: #fff;
 
     h3 {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
       margin: 0;
     }
 
-    :deep(.van-icon) {
-      font-size: 20px;
-      color: #666;
+    .van-icon {
+      font-size: 22px;
+      opacity: 0.9;
     }
   }
 
   .popup-content {
     flex: 1;
     overflow-y: auto;
-    padding-top: 16px;
-
-    :deep(.van-cell-group--inset) {
-      margin: 0 16px;
-      border-radius: 8px;
-    }
+    padding: 16px;
 
     .schedule-label {
-      color: #666;
+      color: @text-gray;
       font-size: 13px;
+      padding: 4px 0 12px 4px;
     }
   }
 }
 
-// 工序选择弹窗
+// ==================== 工序选择弹窗 ====================
 .process-picker-popup {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #f5f5f5;
+  background: linear-gradient(180deg, #f0f7ff 0%, #fff 100%);
 
   .popup-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
+    padding: 20px;
+    background: linear-gradient(135deg, @gradient-start, @gradient-end);
+    color: #fff;
 
     h3 {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
       margin: 0;
     }
 
-    :deep(.van-icon) {
-      font-size: 20px;
-      color: #666;
+    .van-icon {
+      font-size: 22px;
+      opacity: 0.9;
     }
   }
 
@@ -1524,18 +1694,80 @@ async function handleSubmit() {
   }
 }
 
-// 附件上传样式
-.attachment-field {
-  :deep(.van-field__input) {
+// ==================== 图片选择弹窗 ====================
+.type-select-content {
+  display: flex;
+  justify-content: space-around;
+  padding: 30px 20px;
+
+  .type-item {
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: @card-bg;
+    border-radius: 16px;
+    box-shadow: @shadow-soft;
+    cursor: pointer;
+    transition: @transition-smooth;
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+    }
+
+    div {
+      font-size: 14px;
+      color: @text-dark;
+      font-weight: 500;
+    }
   }
 }
 
+// ==================== 预设工序快捷选择 ====================
+.preset-process {
+  padding: 0 16px;
+
+  .preset-title {
+    font-size: 13px;
+    color: @text-light;
+    margin: 12px 0 10px;
+    padding-left: 4px;
+  }
+
+  .preset-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    .preset-tag {
+      cursor: pointer;
+      background: @card-bg;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: @primary-blue;
+      box-shadow: 0 2px 8px rgba(74, 158, 255, 0.15);
+      transition: @transition-smooth;
+
+      &:active {
+        transform: scale(0.95);
+        background: rgba(74, 158, 255, 0.1);
+      }
+    }
+  }
+}
+
+// ==================== 附件区域 ====================
 .attachment-area {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .attachment-content {
@@ -1545,19 +1777,25 @@ async function handleSubmit() {
   justify-content: center;
   width: 80px;
   height: 80px;
-  background: #f7f8fa;
-  border: 1px dashed #dcdee0;
-  border-radius: 8px;
+  background: rgba(74, 158, 255, 0.05);
+  border: 2px dashed rgba(74, 158, 255, 0.3);
+  border-radius: 12px;
   cursor: pointer;
+  transition: @transition-smooth;
+
+  &:active {
+    border-color: @primary-blue;
+    background: rgba(74, 158, 255, 0.1);
+  }
 
   .upload-icon {
     font-size: 24px;
-    color: #969799;
+    color: @primary-blue;
   }
 
   .attachment-count {
     font-size: 12px;
-    color: #969799;
+    color: @text-gray;
     margin-top: 4px;
   }
 }
@@ -1565,7 +1803,7 @@ async function handleSubmit() {
 .attachment-preview {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 
   .preview-item {
     position: relative;
@@ -1576,134 +1814,26 @@ async function handleSubmit() {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 12px;
+      border: 2px solid rgba(74, 158, 255, 0.2);
     }
 
     .preview-delete {
       position: absolute;
-      top: -8px;
-      right: -8px;
-      font-size: 18px;
-      color: #ee6666;
-      background: #fff;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      font-size: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
       border-radius: 50%;
       cursor: pointer;
-    }
-  }
-}
-
-// 图片选择弹窗
-.type-select-content {
-  display: flex;
-  justify-content: space-around;
-  padding: 30px 20px;
-
-  .type-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-
-    img {
-      width: 60px;
-      height: 60px;
-    }
-
-    div {
-      font-size: 14px;
-      color: #333;
-    }
-  }
-}
-
-// 添加工序弹窗
-.add-process-popup {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: #f5f5f5;
-
-  .popup-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px;
-    background: #fff;
-    border-bottom: 1px solid #ebedf0;
-
-    span {
-      font-size: 16px;
-      font-weight: 600;
-      color: #323233;
-    }
-
-    .van-icon {
-      font-size: 20px;
-      color: #969799;
-    }
-  }
-
-  .popup-search {
-    background: #fff;
-    padding: 0 16px 12px;
-
-    :deep(.van-search__action) {
-      padding: 0 8px;
-    }
-  }
-
-  .popup-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px 16px;
-
-    .search-process-item {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: #fff;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      .van-checkbox {
-        flex-shrink: 0;
-        margin-top: 2px;
-      }
-
-      .process-item-info {
-        flex: 1;
-
-        .process-parent {
-          font-size: 12px;
-          color: #969799;
-          margin-bottom: 2px;
-        }
-
-        .process-main {
-          font-size: 14px;
-          color: #323233;
-          font-weight: 500;
-
-          .completion-rate {
-            font-size: 12px;
-            color: #969799;
-            font-weight: 400;
-            margin-left: 6px;
-          }
-        }
-      }
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(238, 90, 90, 0.4);
     }
-  }
-
-  .popup-footer {
-    padding: 16px;
-    background: #fff;
-    border-top: 1px solid #ebedf0;
   }
 }
 </style>

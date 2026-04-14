@@ -94,6 +94,13 @@
         <h4>今日施工内容</h4>
         <div class="process-list">
           <div v-for="(p, i) in detailData.todayList" :key="i" class="process-item">
+            <!-- 父级工序 -->
+            <div v-if="p.level1Process || p.level2Process" class="process-parent">
+              <span v-if="p.level1Process && p.level2Process"
+                >{{ p.level1Process }} / {{ p.level2Process }}</span
+              >
+              <span v-else-if="p.level1Process">{{ p.level1Process }}</span>
+            </div>
             <!-- 工序名称 -->
             <div class="process-header">
               <div class="process-name-row">
@@ -109,26 +116,8 @@
               </div>
               <span class="process-progress">{{ p.cumulativeProgress || 0 }}%</span>
             </div>
-            <!-- 父级工序 -->
-            <div v-if="p.level1Process || p.level2Process" class="process-parent">
-              <span v-if="p.level1Process && p.level2Process"
-                >{{ p.level1Process }} / {{ p.level2Process }}</span
-              >
-              <span v-else-if="p.level1Process">{{ p.level1Process }}</span>
-            </div>
             <!-- 施工内容 -->
             <div class="process-content">{{ p.todayContent || '无' }}</div>
-            <!-- 工作量信息 -->
-            <div v-if="p.todayWorkload || p.totalWorkload" class="process-workload">
-              <div v-if="p.todayWorkload" class="workload-item">
-                <span class="label">今日工作量</span>
-                <span class="value">{{ p.todayWorkload }}</span>
-              </div>
-              <div v-if="p.totalWorkload" class="workload-item">
-                <span class="label">累计工作量</span>
-                <span class="value">{{ p.totalWorkload }}</span>
-              </div>
-            </div>
             <!-- 进度信息 -->
             <!-- <div class="process-info-row">
               <span class="info-item">累计进度: {{ p.cumulativeProgress || 0 }}%</span>
@@ -160,6 +149,13 @@
         <h4>明日施工计划</h4>
         <div class="plan-list">
           <div v-for="(p, i) in detailData.tomorrowList" :key="i" class="process-item">
+            <!-- 父级工序 -->
+            <div v-if="p.level1Process || p.level2Process" class="process-parent">
+              <span v-if="p.level1Process && p.level2Process"
+                >{{ p.level1Process }} / {{ p.level2Process }}</span
+              >
+              <span v-else-if="p.level1Process">{{ p.level1Process }}</span>
+            </div>
             <!-- 工序名称 -->
             <div class="process-header">
               <div class="process-name-row">
@@ -171,13 +167,6 @@
               <span v-if="p.plannedProgress" class="process-progress"
                 >{{ p.plannedProgress }}%</span
               >
-            </div>
-            <!-- 父级工序 -->
-            <div v-if="p.level1Process || p.level2Process" class="process-parent">
-              <span v-if="p.level1Process && p.level2Process"
-                >{{ p.level1Process }} / {{ p.level2Process }}</span
-              >
-              <span v-else-if="p.level1Process">{{ p.level1Process }}</span>
             </div>
             <!-- 计划内容 -->
             <div class="process-content">{{ p.tomorrowPlan || '无' }}</div>
@@ -255,13 +244,13 @@ const attributes = computed(() => {
     }
   }
 
-  // 已填报 - 绿色，携带 customData
+  // 已填报 - 蓝色，携带 customData
   if (filledDates.length > 0) {
     filledDates.forEach(item => {
       result.push({
         dot: {
           style: {
-            backgroundColor: '#07c160',
+            backgroundColor: '#4a9eff',
             width: '8px',
             height: '8px',
           },
@@ -296,7 +285,7 @@ const attributes = computed(() => {
     key: 'selected',
     highlight: {
       fillMode: 'outline',
-      borderColor: '#118ad2',
+      borderColor: '#4a9eff',
     },
     dates: dayjs(selectedDateStr).toDate(),
   });
@@ -585,24 +574,41 @@ function previewImage(urls, startIndex) {
 </script>
 
 <style scoped lang="less">
-// 饿了么风格 - 橙色主题
-@ele-orange: #ff6700;
-@ele-orange-light: #ff9700;
-@ele-gray: #f7f8fa;
-@ele-text: #333;
-@ele-text-light: #666;
-@ele-text-gray: #999;
+// 浅蓝色主题
+@primary-blue: #4a9eff;
+@light-blue: #e8f4ff;
+@sky-blue: #87ceeb;
+@gradient-start: #4a9eff;
+@gradient-end: #00b4d8;
+@text-dark: #1a1a2e;
+@text-gray: #6b7280;
+@text-light: #9ca3af;
+@card-bg: rgba(255, 255, 255, 0.95);
+@shadow-soft: 0 4px 20px rgba(74, 158, 255, 0.15);
+@border-radius: 16px;
+@transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 .log-history {
   height: calc(100vh - 46px);
-  background: @ele-gray;
+  background: linear-gradient(180deg, #e8f4ff 0%, #f0f7ff 50%, #f5f5f5 100%);
   padding-bottom: 20px;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(74, 158, 255, 0.3);
+    border-radius: 3px;
+  }
 }
 
 // 日期选择栏
 .date-selector-bar {
   height: 48px;
-  background: #118ad2;
+  background: linear-gradient(135deg, @gradient-start 0%, @gradient-end 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -618,6 +624,12 @@ function previewImage(urls, startIndex) {
       font-size: 14px;
       opacity: 0.7;
       cursor: pointer;
+      transition: @transition-smooth;
+
+      &:active {
+        opacity: 1;
+        transform: scale(0.9);
+      }
     }
 
     .value {
@@ -625,6 +637,7 @@ function previewImage(urls, startIndex) {
       font-size: 14px;
       min-width: 40px;
       text-align: center;
+      font-weight: 500;
     }
   }
 
@@ -632,27 +645,36 @@ function previewImage(urls, startIndex) {
     display: flex;
     align-items: center;
     gap: 4px;
-    background: #9ab3ff;
-    padding: 6px 12px;
-    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 6px 14px;
+    border-radius: 20px;
     margin-left: 8px;
     cursor: pointer;
+    transition: @transition-smooth;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 
     span {
       color: #fff;
       font-size: 13px;
+      font-weight: 500;
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.3);
     }
   }
 }
 
 // 日历容器
 .calendar-wrapper {
-  background: #fff;
+  background: @card-bg;
   margin: 0;
   width: 100vw;
   border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(74, 158, 255, 0.15);
+  backdrop-filter: blur(10px);
 
   .calendar-legend {
     display: flex;
@@ -660,14 +682,14 @@ function previewImage(urls, startIndex) {
     gap: 24px;
     padding: 12px 16px;
     background: #fff;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid rgba(74, 158, 255, 0.1);
 
     .legend-item {
       display: flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #666;
+      color: @text-gray;
 
       .dot {
         width: 8px;
@@ -679,7 +701,7 @@ function previewImage(urls, startIndex) {
         }
 
         &.filled {
-          background: #07c160;
+          background: @primary-blue;
         }
       }
     }
@@ -689,7 +711,14 @@ function previewImage(urls, startIndex) {
     padding: 10px 16px;
     display: flex;
     justify-content: center;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid rgba(74, 158, 255, 0.1);
+
+    .van-button {
+      background: linear-gradient(135deg, @gradient-start, @gradient-end);
+      border: none;
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+      color: #fff;
+    }
   }
 }
 
@@ -709,16 +738,18 @@ function previewImage(urls, startIndex) {
     h3 {
       font-size: 16px;
       font-weight: 600;
-      color: #333;
+      color: @text-dark;
     }
   }
 
   .detail-block {
-    background: #fff;
-    border-radius: 8px;
+    background: @card-bg;
+    border-radius: @border-radius;
     padding: 16px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: @shadow-soft;
+    backdrop-filter: blur(10px);
+    transition: @transition-smooth;
 
     &:last-child {
       margin-bottom: 0;
@@ -727,23 +758,29 @@ function previewImage(urls, startIndex) {
     h4 {
       font-size: 14px;
       font-weight: 600;
-      color: #333;
+      color: @text-dark;
       margin: 0 0 12px 0;
       padding-left: 10px;
-      border-left: 3px solid #118ad2;
+      border-left: 3px solid @primary-blue;
     }
 
     .process-list,
     .plan-list {
       .process-item,
       .plan-item {
-        padding: 12px;
-        background: #f7f8fa;
-        border-radius: 6px;
+        padding: 14px;
+        background: rgba(74, 158, 255, 0.03);
+        border-radius: 12px;
         margin-bottom: 10px;
+        border: 1px solid rgba(74, 158, 255, 0.08);
+        transition: @transition-smooth;
 
         &:last-child {
           margin-bottom: 0;
+        }
+
+        &:active {
+          transform: scale(0.99);
         }
 
         // 工序头部：名称 + 进度
@@ -751,7 +788,7 @@ function previewImage(urls, startIndex) {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
-          margin-bottom: 6px;
+          margin-bottom: 8px;
 
           .process-name-row {
             display: flex;
@@ -763,28 +800,28 @@ function previewImage(urls, startIndex) {
           .process-name {
             font-size: 14px;
             font-weight: 600;
-            color: #333;
+            color: @text-dark;
           }
 
           .process-rate {
             font-size: 12px;
-            color: #666;
+            color: @text-gray;
           }
 
           .process-progress {
             font-size: 13px;
             font-weight: 600;
-            color: #118ad2;
-            background: rgba(17, 138, 210, 0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
+            color: @primary-blue;
+            background: rgba(74, 158, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 12px;
           }
         }
 
         // 父级工序
         .process-parent {
           font-size: 12px;
-          color: #999;
+          color: @text-light;
           margin-bottom: 8px;
           padding-left: 4px;
         }
@@ -793,20 +830,20 @@ function previewImage(urls, startIndex) {
         .plan-name {
           font-size: 14px;
           font-weight: 600;
-          color: #333;
+          color: @text-dark;
           margin-bottom: 6px;
         }
 
         .process-content,
         .plan-content {
           font-size: 13px;
-          color: #666;
-          line-height: 1.5;
+          color: @text-gray;
+          line-height: 1.6;
           margin-bottom: 10px;
-          padding: 8px;
+          padding: 10px 12px;
           background: #fff;
-          border-radius: 4px;
-          border: 1px solid #eee;
+          border-radius: 8px;
+          border: 1px solid rgba(74, 158, 255, 0.1);
         }
 
         // 工作量信息
@@ -822,11 +859,11 @@ function previewImage(urls, startIndex) {
             font-size: 12px;
 
             .label {
-              color: #999;
+              color: @text-light;
             }
 
             .value {
-              color: #07c160;
+              color: @primary-blue;
               font-weight: 500;
             }
           }
@@ -837,7 +874,7 @@ function previewImage(urls, startIndex) {
           display: flex;
           gap: 12px;
           font-size: 12px;
-          color: #118ad2;
+          color: @primary-blue;
           margin-bottom: 8px;
 
           .info-item {
@@ -854,16 +891,17 @@ function previewImage(urls, startIndex) {
           gap: 6px;
           font-size: 12px;
           color: #ee6666;
-          background: rgba(238, 102, 102, 0.1);
-          padding: 6px 10px;
-          border-radius: 4px;
+          background: rgba(238, 102, 102, 0.08);
+          padding: 8px 12px;
+          border-radius: 8px;
           margin-top: 8px;
+          border: 1px solid rgba(238, 102, 102, 0.15);
         }
 
         .process-info,
         .plan-info {
           font-size: 12px;
-          color: #118ad2;
+          color: @primary-blue;
           display: flex;
           align-items: center;
           gap: 12px;
@@ -880,7 +918,12 @@ function previewImage(urls, startIndex) {
           flex-wrap: wrap;
           margin-top: 10px;
           padding-top: 10px;
-          border-top: 1px solid rgba(0, 0, 0, 0.05);
+          border-top: 1px solid rgba(74, 158, 255, 0.08);
+
+          :deep(.van-image) {
+            border-radius: 8px;
+            border: 2px solid rgba(74, 158, 255, 0.1);
+          }
         }
       }
     }
@@ -889,19 +932,19 @@ function previewImage(urls, startIndex) {
       padding: 12px 16px;
 
       .van-cell__title {
-        color: #999;
+        color: @text-light;
         font-size: 13px;
       }
 
       .van-cell__value {
-        color: #333;
+        color: @text-dark;
         font-size: 14px;
       }
     }
 
     // 基本信息网格布局
     &.info-block {
-      padding: 12px;
+      padding: 14px;
 
       .info-grid {
         display: grid;
@@ -915,19 +958,25 @@ function previewImage(urls, startIndex) {
         display: flex;
         flex-direction: column;
         gap: 4px;
-        padding: 10px 12px;
-        background: #f7f8fa;
-        border-radius: 6px;
+        padding: 12px 14px;
+        background: rgba(74, 158, 255, 0.03);
+        border-radius: 12px;
         min-width: 0;
+        border: 1px solid rgba(74, 158, 255, 0.08);
+        transition: @transition-smooth;
+
+        &:active {
+          background: rgba(74, 158, 255, 0.06);
+        }
 
         .info-label {
           font-size: 12px;
-          color: #999;
+          color: @text-light;
         }
 
         .info-value {
           font-size: 14px;
-          color: #333;
+          color: @text-dark;
           font-weight: 500;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -944,15 +993,15 @@ function previewImage(urls, startIndex) {
   text-align: center;
 }
 
-// 详情弹窗 - 饿了么风格
+// 详情弹窗 - 浅蓝色主题
 .detail-popup {
   height: 100%;
-  background: @ele-gray;
+  background: linear-gradient(180deg, #e8f4ff 0%, #fff 100%);
   display: flex;
   flex-direction: column;
 
   :deep(.van-nav-bar) {
-    background: linear-gradient(135deg, @ele-orange 0%, @ele-orange-light 100%);
+    background: linear-gradient(135deg, @gradient-start 0%, @gradient-end 100%);
 
     .van-nav-bar__title {
       color: #fff;
@@ -969,19 +1018,19 @@ function previewImage(urls, startIndex) {
     padding: 12px 16px;
 
     .detail-section {
-      background: #fff;
-      border-radius: 8px;
+      background: @card-bg;
+      border-radius: @border-radius;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: @shadow-soft;
 
       h3 {
         font-size: 15px;
         font-weight: 600;
-        color: @ele-text;
+        color: @text-dark;
         margin: 0 0 14px 0;
         padding-left: 10px;
-        border-left: 3px solid @ele-orange;
+        border-left: 3px solid @primary-blue;
       }
 
       // 今日施工内容卡片
@@ -989,10 +1038,11 @@ function previewImage(urls, startIndex) {
       .plan-list {
         .process-item,
         .plan-item {
-          padding: 12px;
-          background: @ele-gray;
-          border-radius: 6px;
+          padding: 14px;
+          background: rgba(74, 158, 255, 0.03);
+          border-radius: 12px;
           margin-bottom: 10px;
+          border: 1px solid rgba(74, 158, 255, 0.08);
 
           &:last-child {
             margin-bottom: 0;
@@ -1002,22 +1052,22 @@ function previewImage(urls, startIndex) {
           .plan-name {
             font-size: 14px;
             font-weight: 600;
-            color: @ele-text;
+            color: @text-dark;
             margin-bottom: 6px;
           }
 
           .process-content,
           .plan-content {
             font-size: 13px;
-            color: @ele-text-light;
-            line-height: 1.5;
+            color: @text-gray;
+            line-height: 1.6;
             margin-bottom: 8px;
           }
 
           .process-info,
           .plan-info {
             font-size: 12px;
-            color: @ele-orange;
+            color: @primary-blue;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -1034,10 +1084,10 @@ function previewImage(urls, startIndex) {
             flex-wrap: wrap;
             margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            border-top: 1px solid rgba(74, 158, 255, 0.08);
 
             :deep(.van-image) {
-              border-radius: 4px;
+              border-radius: 8px;
             }
           }
 
@@ -1052,12 +1102,12 @@ function previewImage(urls, startIndex) {
         padding: 12px 16px;
 
         .van-cell__title {
-          color: @ele-text-gray;
+          color: @text-light;
           font-size: 13px;
         }
 
         .van-cell__value {
-          color: @ele-text;
+          color: @text-dark;
           font-size: 14px;
         }
       }
