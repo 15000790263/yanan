@@ -92,10 +92,8 @@
           <div v-for="(p, i) in detailData.todayList" :key="i" class="process-item">
             <!-- 父级工序 -->
             <div v-if="p.level1Process || p.level2Process" class="process-parent">
-              <span v-if="p.level1Process && p.level2Process"
-                >{{ p.level1Process }} / {{ p.level2Process }}</span
-              >
-              <span v-else-if="p.level1Process">{{ p.level1Process }}</span>
+              <span v-if="p.level3Process">{{ p.level1Process + '/' + p.level2Process }}</span>
+              <span v-else-if="p.level2Process">{{ p.level1Process }}</span>
             </div>
             <!-- 工序名称 -->
             <div class="process-header">
@@ -147,10 +145,8 @@
           <div v-for="(p, i) in detailData.tomorrowList" :key="i" class="process-item">
             <!-- 父级工序 -->
             <div v-if="p.level1Process || p.level2Process" class="process-parent">
-              <span v-if="p.level1Process && p.level2Process"
-                >{{ p.level1Process }} / {{ p.level2Process }}</span
-              >
-              <span v-else-if="p.level1Process">{{ p.level1Process }}</span>
+              <span v-if="p.processName">{{ p.level1Process + '/' + p.level2Process }}</span>
+              <span v-else-if="p.level2Process">{{ p.level1Process }}</span>
             </div>
             <!-- 工序名称 -->
             <div class="process-header">

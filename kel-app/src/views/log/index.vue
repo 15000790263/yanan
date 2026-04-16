@@ -65,9 +65,13 @@
             <template #title>
               <div class="collapse-title">
                 <div class="process-parent" v-if="process.level1Process || process.level2Process">
-                  <span v-if="process.level1Process">{{ process.level1Process }}</span>
+                  <!-- <span v-if="process.level1Process">{{ process.level1Process }}</span>
                   <span v-if="process.level1Process && process.level2Process"> / </span>
-                  <span v-if="process.level2Process">{{ process.level2Process }}</span>
+                  <span v-if="process.level2Process">{{ process.level2Process }}</span> -->
+                  <span v-if="process.level3Process">{{
+                    process.level1Process + ' / ' + process.level2Process
+                  }}</span>
+                  <span v-else-if="process.level2Process">{{ process.level1Process }}</span>
                 </div>
                 <div class="process-main">
                   <span v-if="process.level3Process">{{ process.level3Process }}</span>
@@ -118,10 +122,31 @@
               <!-- 附件上传 -->
               <van-field label="附件" class="attachment-field">
                 <template #input>
-                  <van-uploader
-                    v-model="process.attachmentFiles"
-                    accept="image/*, .pdf, .docx, .doc, .xlsx, .xls"
-                  />
+                  <div class="attachment-area">
+                    <div
+                      v-for="(file, fileIndex) in process.attachmentFiles"
+                      :key="fileIndex"
+                      class="preview-item"
+                    >
+                      <img v-if="file.url" :src="file.url" @click="previewImage(file.url)" />
+                      <img
+                        v-else-if="file.blobUrl"
+                        :src="file.blobUrl"
+                        @click="previewImage(file.blobUrl)"
+                      />
+                      <van-icon
+                        name="cross"
+                        class="preview-delete"
+                        @click.stop="removeAttachment(process, fileIndex)"
+                      />
+                    </div>
+                    <div class="attachment-content" @click="handleAddAttachment(process)">
+                      <van-icon name="photograph" class="upload-icon" />
+                      <!-- <span class="attachment-count">{{
+                        process.attachmentFiles?.length || 0
+                      }}</span> -->
+                    </div>
+                  </div>
                 </template>
               </van-field>
             </div>
@@ -171,9 +196,14 @@
             <template #title>
               <div class="collapse-title">
                 <div class="process-parent" v-if="plan.level1Process || plan.level2Process">
-                  <span v-if="plan.level1Process">{{ plan.level1Process }}</span>
+                  <!-- <span v-if="plan.level1Process">{{ plan.level1Process }}</span>
                   <span v-if="plan.level1Process && plan.level2Process"> / </span>
-                  <span v-if="plan.level2Process">{{ plan.level2Process }}</span>
+                  <span v-if="plan.level2Process">{{ plan.level2Process }}</span> -->
+
+                  <span v-if="plan.level3Process">{{
+                    plan.level1Process + ' / ' + plan.level2Process
+                  }}</span>
+                  <span v-else-if="plan.level2Process">{{ plan.level1Process }}</span>
                 </div>
                 <div class="process-main">
                   <span v-if="plan.level3Process">{{ plan.level3Process }}</span>
@@ -255,9 +285,13 @@
             >
               <van-checkbox :name="item.fullName" shape="square">
                 <div class="process-item-info">
-                  <div class="process-parent" v-if="item.level1Name">
-                    {{ item.level1Name }}
-                    <span v-if="item.level2Name"> / {{ item.level2Name }}</span>
+                  <div class="process-parent" v-if="item.level1Name || item.level2Name">
+                    <!-- {{ item.level1Name }}
+                    <span v-if="item.level2Name"> / {{ item.level2Name }}</span> -->
+                    <span v-if="item.level3Name">{{
+                      item.level1Name + ' / ' + item.level2Name
+                    }}</span>
+                    <span v-else-if="item.level2Name">{{ item.level1Name }}</span>
                   </div>
                   <div class="process-main">
                     {{ item.level3Name || item.level2Name || item.level1Name }}
@@ -299,7 +333,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted, watch, h } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { showToast, showConfirmDialog } from 'vant';
+import { showToast, showConfirmDialog, showImagePreview } from 'vant';
 import {
   getLogList,
   saveConstructionLog,
@@ -315,6 +349,7 @@ import service from '@/utils/service';
 import config from '@/config';
 import { getScheduleList } from '@/api/schedule';
 import { batchUpload, getFileInfo } from '@/api/system';
+import { getMedia } from '@/utils/media';
 import dayjs from 'dayjs';
 import useUserStore from '@/stores/user';
 
@@ -501,8 +536,13 @@ async function fetchProcessTreeAndFill() {
     const { data: res } = await getProcessTree(userStore.deptId, logData.logDate);
     if (res.code === 200 && res.data) {
       processCascaderOptions.value = transformProcessTree(res.data);
+
+      console.log(res.data);
       // 扁平化工序树为数组
       const flatProcesses = flattenProcessTree(res.data);
+
+      console.log(flatProcesses);
+
       // 自动填充到 logData.processes
       if (flatProcesses.length > 0) {
         logData.processes = flatProcesses.map(p => ({
@@ -526,22 +566,25 @@ async function fetchProcessTreeAndFill() {
   }
 }
 
-// 扁平化工序树
-function flattenProcessTree(data, level1 = '', level2 = '') {
+// 扁平化工序树（支持两级或三级树）
+// level: 当前层级(1/2/3), level1: 一级名称, level2: 二级名称
+function flattenProcessTree(data, level = 1, level1 = '', level2 = '') {
   let result = [];
   data.forEach(item => {
     if (item.children && item.children.length > 0) {
       // 有子节点，继续递归
-      result = result.concat(
-        flattenProcessTree(item.children, level1 || item.name, level2 || item.name)
-      );
+      if (level === 1) {
+        result = result.concat(flattenProcessTree(item.children, level + 1, item.name, ''));
+      } else if (level === 2) {
+        result = result.concat(flattenProcessTree(item.children, level + 1, level1, item.name));
+      }
     } else {
       // 叶子节点
       result.push({
         processNo: item.processNo || '',
         level1Process: level1 || '',
-        level2Process: level2 || '',
-        level3Process: item.name || '',
+        level2Process: level === 2 ? item.name : level2 || '', // 两级树时 level2 即工序名
+        level3Process: level === 3 ? item.name : '', // 三级树时 level3 是工序名
         completionRate: item.completionRate ?? 0,
       });
     }
@@ -564,6 +607,7 @@ async function fetchPlanProcessTreeAndFill() {
           level1Process: p.level1Process || '',
           level2Process: p.level2Process || '',
           level3Process: p.level3Process || '',
+          processName: p.level3Process || '',
           completionRate: p.completionRate ?? '',
           content: '',
           progress: p.completionRate ?? '',
@@ -660,7 +704,7 @@ async function loadLogData(id) {
         processNo: p.processNo,
         level1Process: p.level1Process,
         level2Process: p.level2Process,
-        level3Process: p.level3Process,
+        level3Process: p.processName,
         completionRate: p.completionRate || '',
         content: p.tomorrowPlan,
         progress: p.plannedProgress,
@@ -724,6 +768,39 @@ function getWeatherIcon() {
   if (logData.weather.includes('雷')) return 'lightning';
   if (logData.weather.includes('雾')) return 'cloud-o';
   return 'Sunny';
+}
+
+// 添加附件
+async function handleAddAttachment(process) {
+  const blob = await getMedia(['camera', 'album']);
+  if (!blob) return;
+
+  const blobUrl = URL.createObjectURL(blob);
+  if (!process.attachmentFiles) {
+    process.attachmentFiles = [];
+  }
+  process.attachmentFiles.push({
+    file: blob,
+    blobUrl,
+  });
+}
+
+// 移除附件
+function removeAttachment(process, index) {
+  if (process.attachmentFiles && process.attachmentFiles[index]) {
+    const file = process.attachmentFiles[index];
+    // 如果是blob URL，释放它
+    if (file.blobUrl) {
+      URL.revokeObjectURL(file.blobUrl);
+    }
+    process.attachmentFiles.splice(index, 1);
+  }
+}
+
+// 预览图片
+function previewImage(url) {
+  // 可以使用 Vant 的图片预览功能
+  showImagePreview([url]);
 }
 
 // 控制状态
@@ -794,22 +871,29 @@ async function handleSearchProcess() {
   }
 }
 
-// 扁平化并补充工序层级信息（用于搜索结果）
-function flattenAndEnrichProcessTree(data, level1Name = '', level2Name = '') {
+// 扁平化并补充工序层级信息（用于搜索结果，支持两级或三级树）
+// level: 当前层级(1/2/3), level1Name: 一级名称, level2Name: 二级名称
+function flattenAndEnrichProcessTree(data, level = 1, level1Name = '', level2Name = '') {
   let result = [];
   data.forEach(item => {
     if (item.children && item.children.length > 0) {
       // 有子节点，继续递归
-      result = result.concat(
-        flattenAndEnrichProcessTree(item.children, level1Name || item.name, level2Name || item.name)
-      );
+      if (level === 1) {
+        result = result.concat(
+          flattenAndEnrichProcessTree(item.children, level + 1, item.name, '')
+        );
+      } else if (level === 2) {
+        result = result.concat(
+          flattenAndEnrichProcessTree(item.children, level + 1, level1Name, item.name)
+        );
+      }
     } else {
       // 叶子节点（末级工序）
       result.push({
         processNo: item.processNo || '',
         level1Name: level1Name || '',
-        level2Name: level2Name || '',
-        level3Name: item.name || '',
+        level2Name: level === 2 ? item.name : level2Name || '', // 两级树时 level2Name 即工序名
+        level3Name: level === 3 ? item.name : '', // 三级树时 level3Name 是工序名
         completionRate: item.completionRate ?? 0,
         fullName:
           (level1Name ? level1Name + ' / ' : '') +
@@ -849,6 +933,7 @@ function handleConfirmAddProcess() {
       level1Process: p.level1Name,
       level2Process: p.level2Name,
       level3Process: p.level3Name,
+      processName: p.level3Name,
       completionRate: p.completionRate ?? '',
       content: '',
       progress: p.completionRate ?? '',
@@ -902,6 +987,7 @@ function handleProcessCascaderFinish({ selectedOptions }) {
     item.level1Process = selectedOptions[0]?.text || '';
     item.level2Process = selectedOptions[1]?.text || '';
     item.level3Process = selectedOptions[2]?.text || '';
+    item.processName = selectedOptions[2]?.text || '';
   } else {
     // 今日施工内容
     item.level1Process = selectedOptions[0]?.text || '';
@@ -911,16 +997,13 @@ function handleProcessCascaderFinish({ selectedOptions }) {
 
   if (item && selectedOptions.length >= 3) {
     item.completionRate = selectedOptions[2]?.completionRate ?? 0;
-    item.processName = selectedOptions.map(opt => opt.text).join(' / ');
     item.processNo = selectedOptions[2]?.processNo || '';
   } else if (item && selectedOptions.length === 2) {
     item.completionRate = selectedOptions[1]?.completionRate ?? 0;
-    item.processName = selectedOptions.map(opt => opt.text).join(' / ');
     item.processNo = selectedOptions[1]?.processNo || '';
   } else if (item && selectedOptions.length === 1) {
     item.completionRate = selectedOptions[0]?.completionRate ?? 0;
     item.level1Process = selectedOptions[0].text;
-    item.processName = selectedOptions[0].text;
     item.processNo = selectedOptions[0]?.processNo || '';
   }
 
@@ -1093,7 +1176,7 @@ async function handleSubmit() {
               .filter(p => p.content)
               .map(p => ({
                 processNo: p.processNo,
-                processName: p.processName,
+                processName: p.level3Process,
                 level1Process: p.level1Process,
                 level2Process: p.level2Process,
                 tomorrowPlan: p.content,
@@ -1761,11 +1844,6 @@ async function handleSubmit() {
 }
 
 // ==================== 附件区域 ====================
-.attachment-area {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
 
 .attachment-content {
   display: inline-flex;
@@ -1797,7 +1875,7 @@ async function handleSubmit() {
   }
 }
 
-.attachment-preview {
+.attachment-area {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
