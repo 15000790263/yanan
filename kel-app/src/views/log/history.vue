@@ -57,6 +57,14 @@
     >
       <div class="detail-header">
         <h3>日志详情</h3>
+        <van-button
+          v-if="isToday && detailData.log"
+          size="small"
+          round
+          @click="handleEdit(detailData.log)"
+          class="edit-btn"
+          >编辑</van-button
+        >
       </div>
       <!-- 基本信息 -->
       <div class="detail-block info-block">
@@ -441,6 +449,16 @@ const detailData = reactive({
   tomorrowList: [],
 });
 
+// 是否是当天（用于控制编辑按钮显示）
+const isToday = computed(() => {
+  const today = dayjs();
+  return (
+    currentYear.value === today.year() &&
+    currentMonth.value === today.month() + 1 &&
+    currentDay.value === today.date()
+  );
+});
+
 // 获取列表
 async function fetchList() {
   try {
@@ -539,7 +557,7 @@ async function handleViewDetail(log) {
 // 编辑日志
 function handleEdit(log) {
   router.push({
-    path: '/log/daily',
+    path: '/log/index',
     query: { logId: log.id },
   });
 }
@@ -726,11 +744,25 @@ function previewImage(urls, startIndex) {
 
   .detail-header {
     margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
     h3 {
       font-size: 16px;
       font-weight: 600;
       color: @text-dark;
+    }
+
+    .edit-btn {
+      height: 32px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      background: linear-gradient(135deg, @gradient-start, @gradient-end);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
     }
   }
 

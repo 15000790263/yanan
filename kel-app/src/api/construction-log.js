@@ -79,6 +79,24 @@ export const updateConstructionLog = data => {
 };
 
 /**
+ * 更新单条今日施工内容
+ * @param {Object} data - 今日施工内容数据
+ * @returns {Promise}
+ */
+export const updateConstructionToday = data => {
+  return service.put(`${config.url}/business/constructionToday`, data);
+};
+
+/**
+ * 更新单条明日施工计划
+ * @param {Object} data - 明日施工计划数据
+ * @returns {Promise}
+ */
+export const updateConstructionTomorrow = data => {
+  return service.put(`${config.url}/business/constructionTomorrow`, data);
+};
+
+/**
  * 删除今日施工内容
  * @param {string} ids - 逗号分隔的ID列表
  * @returns {Promise}

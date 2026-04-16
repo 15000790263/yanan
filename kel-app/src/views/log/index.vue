@@ -11,7 +11,7 @@
         <span class="weather-text">{{ logData.weather }}</span>
       </div>
 
-      <div class="history-btn" @click="$router.push('/log/history')"></div>
+      <div class="history-btn" @click="$router.push('/log/history')">历史记录</div>
     </div>
 
     <!-- 基本信息 -->
@@ -344,6 +344,8 @@ import {
   updateConstructionLog,
   deleteConstructionToday,
   deleteConstructionTomorrow,
+  updateConstructionToday,
+  updateConstructionTomorrow,
 } from '@/api/construction-log';
 import service from '@/utils/service';
 import config from '@/config';
@@ -449,6 +451,11 @@ const logData = reactive({
 // 提交中状态
 const submitting = ref(false);
 
+// 编辑模式：记录原始的今日/明日记录的ID集合，用于增量更新
+const originalTodayIds = ref([]);
+const originalTomorrowIds = ref([]);
+const todayLogExists = ref(false);
+
 // 折叠面板展开状态
 const collapseActive = ref([]);
 const planCollapseActive = ref([]);
@@ -490,6 +497,7 @@ onMounted(async () => {
   if (!isEditMode.value) {
     const exist = await checkTodayLogExists();
     if (exist) {
+      todayLogExists.value = true;
       showToast('今日日志已填报，无法再次填报');
     }
   }
@@ -664,6 +672,7 @@ async function loadLogData(id) {
             attachmentFiles = fileInfos.filter(Boolean);
           }
           return {
+            id: p.id,
             processNo: p.processNo,
             level1Process: p.level1Process,
             level2Process: p.level2Process,
@@ -680,8 +689,10 @@ async function loadLogData(id) {
         })
       );
       logData.processes = processWithAttachments;
+      originalTodayIds.value = (res.data.todayList || []).map(t => t.id);
       if (logData.processes.length === 0) {
         logData.processes.push({
+          id: null,
           processNo: '',
           level1Process: '',
           level2Process: '',
@@ -700,6 +711,7 @@ async function loadLogData(id) {
       // 明日施工计划
       const tomorrowList = res.data.tomorrowList || [];
       logData.plans = tomorrowList.map(p => ({
+        id: p.id,
         processName: p.processName,
         processNo: p.processNo,
         level1Process: p.level1Process,
@@ -709,8 +721,10 @@ async function loadLogData(id) {
         content: p.tomorrowPlan,
         progress: p.plannedProgress,
       }));
+      originalTomorrowIds.value = tomorrowList.map(t => t.id);
       if (logData.plans.length === 0) {
         logData.plans.push({
+          id: null,
           processName: '',
           level1Process: '',
           level2Process: '',
@@ -795,6 +809,28 @@ function removeAttachment(process, index) {
     }
     process.attachmentFiles.splice(index, 1);
   }
+}
+
+// 处理附件：上传新文件并合并原有文件，返回最终的文件ID字符串
+async function processAttachments(p) {
+  const filesToUpload = (p.attachmentFiles || []).filter(f => f.file && !f.url).map(f => f.file);
+
+  let newAttachmentIds = '';
+  if (filesToUpload.length > 0) {
+    const uploadRes = await batchUpload(filesToUpload);
+    if (uploadRes.data.code === 200 && uploadRes.data.data) {
+      newAttachmentIds = uploadRes.data.data.join(',');
+    }
+  }
+
+  const existingIds = (p.attachmentFiles || [])
+    .filter(f => f.id)
+    .map(f => f.id)
+    .join(',');
+
+  if (existingIds && newAttachmentIds) return existingIds + ',' + newAttachmentIds;
+  if (existingIds) return existingIds;
+  return newAttachmentIds;
 }
 
 // 预览图片
@@ -1014,6 +1050,12 @@ function handleProcessCascaderFinish({ selectedOptions }) {
 }
 
 async function handleSubmit() {
+  // 非编辑模式且今日已填报，直接拦截
+  if (!isEditMode.value && todayLogExists.value) {
+    showToast('今日日志已填报，无法再次填报');
+    return;
+  }
+
   // 统计施工内容情况
   const totalProcesses = logData.processes.length;
   const validProcesses = logData.processes.filter(
@@ -1060,11 +1102,11 @@ async function handleSubmit() {
       try {
         let logId;
         if (isEditMode.value) {
-          // 编辑模式：更新日志
+          // 编辑模式：更新日志主表
           const { data: res } = await updateConstructionLog({
             ...logData,
             id: editLogId.value,
-            status: 1, // 重新提交后状态变为"未审核"
+            status: 1,
           });
           if (res.code === 200) {
             logId = editLogId.value;
@@ -1074,23 +1116,111 @@ async function handleSubmit() {
             return;
           }
 
-          // 编辑模式下，先删除旧的今日施工内容和明日计划
-          // 获取详情以获取关联的ID
-          const { data: detailRes } = await getLogDetail(logId);
-          if (detailRes.code === 200 && detailRes.data) {
-            // 删除旧的今日施工内容
-            const todayIds = (detailRes.data.todayList || []).map(t => t.id).join(',');
-            if (todayIds) {
-              await deleteConstructionToday(todayIds);
-            }
-            // 删除旧的明日施工计划
-            const tomorrowIds = (detailRes.data.tomorrowList || []).map(t => t.id).join(',');
-            if (tomorrowIds) {
-              await deleteConstructionTomorrow(tomorrowIds);
-            }
+          // 增量更新今日施工内容
+          const validProcesses = logData.processes.filter(
+            p =>
+              p.todayContent &&
+              Number(p.cumulativeProgress) != '' &&
+              p.cumulativeProgress !== null &&
+              (p.processNo || p.level1Process)
+          );
+          const currentTodayIds = new Set(validProcesses.filter(p => p.id).map(p => p.id));
+          const toDeleteTodayIds = originalTodayIds.value.filter(id => !currentTodayIds.has(id));
+          if (toDeleteTodayIds.length > 0) {
+            await deleteConstructionToday(toDeleteTodayIds.join(','));
+          }
+
+          const toInsertToday = validProcesses.filter(p => !p.id);
+          const toUpdateToday = validProcesses.filter(p => p.id);
+
+          if (toInsertToday.length > 0) {
+            const todayInsertData = await Promise.all(
+              toInsertToday.map(async p => {
+                const finalAttachmentIds = await processAttachments(p);
+                return {
+                  processNo: p.processNo,
+                  level1Process: p.level1Process,
+                  level2Process: p.level2Process,
+                  level3Process: p.level3Process,
+                  todayContent: p.todayContent,
+                  todayWorkload: p.todayWorkload,
+                  totalWorkload: p.totalWorkload,
+                  cumulativeProgress: p.cumulativeProgress || '',
+                  problems: p.problems,
+                  attachment: finalAttachmentIds,
+                  logId: logId,
+                  todayDate: logData.logDate,
+                };
+              })
+            );
+            await saveConstructionToday(todayInsertData);
+          }
+
+          for (const p of toUpdateToday) {
+            const finalAttachmentIds = await processAttachments(p);
+            await updateConstructionToday({
+              id: p.id,
+              processNo: p.processNo,
+              level1Process: p.level1Process,
+              level2Process: p.level2Process,
+              level3Process: p.level3Process,
+              todayContent: p.todayContent,
+              todayWorkload: p.todayWorkload,
+              totalWorkload: p.totalWorkload,
+              cumulativeProgress: p.cumulativeProgress || '',
+              problems: p.problems,
+              attachment: finalAttachmentIds,
+              logId: logId,
+              todayDate: logData.logDate,
+            });
+          }
+
+          // 增量更新明日施工计划
+          const validPlans = logData.plans.filter(
+            p => p.content && (p.processNo || p.level1Process)
+          );
+          const currentTomorrowIds = new Set(validPlans.filter(p => p.id).map(p => p.id));
+          const toDeleteTomorrowIds = originalTomorrowIds.value.filter(
+            id => !currentTomorrowIds.has(id)
+          );
+          if (toDeleteTomorrowIds.length > 0) {
+            await deleteConstructionTomorrow(toDeleteTomorrowIds.join(','));
+          }
+
+          const toInsertTomorrow = validPlans.filter(p => !p.id);
+          const toUpdateTomorrow = validPlans.filter(p => p.id);
+
+          if (toInsertTomorrow.length > 0) {
+            const tomorrowInsertData = toInsertTomorrow.map(p => ({
+              processNo: p.processNo,
+              processName: p.level3Process,
+              level1Process: p.level1Process,
+              level2Process: p.level2Process,
+              tomorrowPlan: p.content,
+              plannedProgress: p.progress,
+              logId: logId,
+              todayDate: logData.logDate,
+              tomorrowDate: dayjs().add(1, 'day').format('YYYY-MM-DD'),
+            }));
+            await saveConstructionTomorrow(tomorrowInsertData);
+          }
+
+          for (const p of toUpdateTomorrow) {
+            await updateConstructionTomorrow({
+              id: p.id,
+              processNo: p.processNo,
+              processName: p.level3Process,
+              level1Process: p.level1Process,
+              level2Process: p.level2Process,
+              tomorrowPlan: p.content,
+              plannedProgress: p.progress,
+              logId: logId,
+              todayDate: logData.logDate,
+              tomorrowDate: dayjs().add(1, 'day').format('YYYY-MM-DD'),
+            });
           }
         } else {
-          // 新增模式：创建日志，状态为"未审核"
+          // 新增模式：创建日志
           const { data: res } = await saveConstructionLog({
             ...logData,
             status: 1,
@@ -1102,78 +1232,43 @@ async function handleSubmit() {
             showToast(res.msg || '提交失败');
             return;
           }
-        }
 
-        if (logId && logData.processes.length > 0) {
-          // 过滤掉未填写完整的施工内容，只保留已填写的
+          // 新增模式：批量保存今日施工内容
           const validProcessList = logData.processes.filter(
             p =>
-              p.todayContent && Number(p.cumulativeProgress) != '' && p.cumulativeProgress !== null
+              p.todayContent &&
+              Number(p.cumulativeProgress) != '' &&
+              p.cumulativeProgress !== null &&
+              (p.processNo || p.level1Process)
           );
 
-          // 处理每个施工内容：上传附件并获取ID
-          const todayData = await Promise.all(
-            validProcessList.map(async p => {
-              // 跳过空项
-              if (!p.processNo && !p.level1Process) return null;
-
-              // 获取需要上传的文件（过滤掉新增的文件，有file对象且没有url的）
-              const filesToUpload = (p.attachmentFiles || [])
-                .filter(f => f.file && !f.url)
-                .map(f => f.file);
-
-              // 上传附件获取ID
-              let newAttachmentIds = '';
-              if (filesToUpload.length > 0) {
-                const uploadRes = await batchUpload(filesToUpload);
-                if (uploadRes.data.code === 200 && uploadRes.data.data) {
-                  newAttachmentIds = uploadRes.data.data.join(',');
-                }
-              }
-
-              // 获取保留的原有附件ID（attachmentFiles中带有id的）
-              const existingIds = (p.attachmentFiles || [])
-                .filter(f => f.id)
-                .map(f => f.id)
-                .join(',');
-
-              // 合并：保留的原有ID + 新上传的ID
-              let finalAttachmentIds = '';
-              if (existingIds && newAttachmentIds) {
-                finalAttachmentIds = existingIds + ',' + newAttachmentIds;
-              } else if (existingIds) {
-                finalAttachmentIds = existingIds;
-              } else if (newAttachmentIds) {
-                finalAttachmentIds = newAttachmentIds;
-              }
-
-              return {
-                processNo: p.processNo,
-                level1Process: p.level1Process,
-                level2Process: p.level2Process,
-                level3Process: p.level3Process,
-                todayContent: p.todayContent,
-                todayWorkload: p.todayWorkload,
-                totalWorkload: p.totalWorkload,
-                cumulativeProgress: p.cumulativeProgress || '',
-                problems: p.problems,
-                attachment: finalAttachmentIds, // 最终的文件ID拼接
-                logId: logId,
-                todayDate: logData.logDate,
-              };
-            })
-          );
-          // 过滤掉空项
-          const filteredTodayData = todayData.filter(Boolean);
-          // 保存今日施工内容
-          if (filteredTodayData.length > 0) {
-            await saveConstructionToday(filteredTodayData);
+          if (validProcessList.length > 0) {
+            const todayData = await Promise.all(
+              validProcessList.map(async p => {
+                const finalAttachmentIds = await processAttachments(p);
+                return {
+                  processNo: p.processNo,
+                  level1Process: p.level1Process,
+                  level2Process: p.level2Process,
+                  level3Process: p.level3Process,
+                  todayContent: p.todayContent,
+                  todayWorkload: p.todayWorkload,
+                  totalWorkload: p.totalWorkload,
+                  cumulativeProgress: p.cumulativeProgress || '',
+                  problems: p.problems,
+                  attachment: finalAttachmentIds,
+                  logId: logId,
+                  todayDate: logData.logDate,
+                };
+              })
+            );
+            await saveConstructionToday(todayData);
           }
 
-          // 保存明日施工计划
+          // 新增模式：保存明日施工计划
           if (logData.plans.length > 0) {
             const tomorrowData = logData.plans
-              .filter(p => p.content)
+              .filter(p => p.content && (p.processNo || p.level1Process))
               .map(p => ({
                 processNo: p.processNo,
                 processName: p.level3Process,
@@ -1271,11 +1366,20 @@ async function handleSubmit() {
 
   .history-btn {
     position: absolute;
-    width: 86px;
-    height: 30px;
     bottom: 12px;
     right: 16px;
-    background: url('/src/assets/image/log/history-bg.png') no-repeat center/cover;
+    height: 30px;
+    padding: 0 16px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
   }
 }
 

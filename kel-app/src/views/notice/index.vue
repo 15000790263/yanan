@@ -62,15 +62,16 @@
     </div>
 
     <!-- 新增弹窗 -->
-    <van-popup v-model:show="showAddPopup" position="bottom" round :style="{ height: '70%' }">
+    <van-popup v-model:show="showAddPopup" position="bottom" round :style="{ height: '85%' }">
       <div class="add-popup">
         <div class="popup-header">
           <span class="popup-title">新增通知</span>
           <van-icon name="cross" @click="showAddPopup = false" />
         </div>
-        <van-form @submit="handleSubmit">
-          <van-cell-group>
-            <van-field
+        <div class="popup-form">
+          <van-form @submit="handleSubmit">
+            <van-cell-group>
+              <van-field
               v-model="addForm.title"
               name="title"
               label="标题"
@@ -97,23 +98,54 @@
               placeholder="请输入内容"
               :rules="[{ required: true, message: '请输入内容' }]"
             />
-            <van-field name="images" label="图片">
+            <van-field class="image-field" name="images" label="图片">
               <template #input>
-                <van-uploader
-                  v-model="addForm.imageFiles"
-                  multiple
-                  :max-count="9"
-                  :after-read="handleImageUpload"
-                />
+                <div class="attachment-area">
+                  <div
+                    v-for="(file, fileIndex) in addForm.imageFiles"
+                    :key="fileIndex"
+                    class="preview-item"
+                  >
+                    <img
+                      v-if="file.blobUrl"
+                      :src="file.blobUrl"
+                      @click="
+                        previewImage(
+                          addForm.imageFiles.map(f => f.blobUrl),
+                          fileIndex
+                        )
+                      "
+                    />
+                    <img
+                      v-else-if="file.url"
+                      :src="file.url"
+                      @click="
+                        previewImage(
+                          addForm.imageFiles.map(f => f.url),
+                          fileIndex
+                        )
+                      "
+                    />
+                    <van-icon
+                      name="cross"
+                      class="preview-delete"
+                      @click.stop="removeImage(fileIndex)"
+                    />
+                  </div>
+                  <div class="attachment-content" @click="handleAddImage">
+                    <van-icon name="photograph" class="upload-icon" />
+                  </div>
+                </div>
               </template>
             </van-field>
-          </van-cell-group>
-          <div class="popup-footer">
-            <van-button round block type="primary" native-type="submit" :loading="submitLoading">
-              提交
-            </van-button>
-          </div>
-        </van-form>
+            </van-cell-group>
+          </van-form>
+        </div>
+        <div class="popup-footer">
+          <van-button round block type="primary" native-type="submit" :loading="submitLoading">
+            提交
+          </van-button>
+        </div>
       </div>
     </van-popup>
 
@@ -182,11 +214,11 @@ import {
   Field as vanField,
   CellGroup as vanCellGroup,
   Button as vanButton,
-  Uploader as vanUploader,
   Picker as vanPicker,
 } from 'vant';
 import { useDict } from '@/utils/dict';
 import config from '@/config';
+import { getMedia } from '@/utils/media';
 
 const router = useRouter();
 
@@ -385,31 +417,54 @@ function onTypeConfirm({ selectedValues, selectedOptions }) {
 }
 
 // 日期选择确认
-// 图片上传后处理
-async function handleImageUpload(file) {
-  const files = Array.isArray(file) ? file : [file];
-  const fileList = files.map(f => f.file);
-  try {
-    const { data: res } = await batchUpload(fileList);
-    if (res.code === 200) {
-      const fileIds = res.data || [];
-      addForm.value.fileIds = [...addForm.value.fileIds, ...fileIds];
-    } else {
-      showToast('图片上传失败');
-    }
-  } catch (error) {
-    showToast('图片上传失败');
+
+// 添加图片
+async function handleAddImage() {
+  const blob = await getMedia(['camera', 'album']);
+  if (!blob) return;
+
+  const blobUrl = URL.createObjectURL(blob);
+  addForm.value.imageFiles.push({
+    file: blob,
+    blobUrl,
+  });
+}
+
+// 移除图片
+function removeImage(index) {
+  const file = addForm.value.imageFiles[index];
+  if (file?.blobUrl) {
+    URL.revokeObjectURL(file.blobUrl);
   }
+  addForm.value.imageFiles.splice(index, 1);
 }
 
 // 提交表单
 async function handleSubmit() {
   submitLoading.value = true;
   try {
-    // 获取文件详情，拼接fileName
+    // 处理图片上传
     let filesStr = '';
-    if (addForm.value.fileIds.length > 0) {
-      const fileNamePromises = addForm.value.fileIds.map(id => getFileInfo(id));
+    const newFiles = addForm.value.imageFiles.filter(f => f.file && !f.url);
+    const existingIds = addForm.value.imageFiles.filter(f => f.id).map(f => f.id);
+
+    if (newFiles.length > 0) {
+      const fileList = newFiles.map(f => f.file);
+      const { data: uploadRes } = await batchUpload(fileList);
+      if (uploadRes.code === 200) {
+        const newFileIds = uploadRes.data || [];
+        const allFileIds = [...existingIds, ...newFileIds];
+        if (allFileIds.length > 0) {
+          const fileNamePromises = allFileIds.map(id => getFileInfo(id));
+          const fileNameRes = await Promise.all(fileNamePromises);
+          const fileNames = fileNameRes
+            .filter(res => res.data?.code === 200)
+            .map(res => res.data.data.fileName);
+          filesStr = fileNames.join(';');
+        }
+      }
+    } else if (existingIds.length > 0) {
+      const fileNamePromises = existingIds.map(id => getFileInfo(id));
       const fileNameRes = await Promise.all(fileNamePromises);
       const fileNames = fileNameRes
         .filter(res => res.data?.code === 200)
@@ -475,7 +530,7 @@ function previewImage(images, startPosition) {
 /* 顶部导航栏 */
 .nav-header {
   height: 48px;
-  background: linear-gradient(90deg, #1565c0 0%, #42a5f5 100%);
+  background: linear-gradient(135deg, #4a9eff 0%, #00b4d8 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -512,9 +567,15 @@ function previewImage(images, startPosition) {
 .add-btn {
   color: #fff;
   font-size: 14px;
-  padding: 6px 12px;
-  border: 1px solid #fff;
-  border-radius: 6px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 /* 标签页 */
@@ -696,26 +757,189 @@ function previewImage(images, startPosition) {
   height: 100%;
   display: flex;
   flex-direction: column;
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+}
+
+.popup-form {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+
+  :deep(.van-cell-group) {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(74, 158, 255, 0.1);
+    overflow: hidden;
+
+    .van-cell {
+      padding: 16px;
+      font-size: 14px;
+
+      &::after {
+        left: 16px;
+        right: 16px;
+        border-color: rgba(74, 158, 255, 0.1);
+      }
+
+      &:last-child::after {
+        display: none;
+      }
+
+      .van-cell__title {
+        color: #6b7280;
+        font-size: 13px;
+      }
+
+      .van-cell__value {
+        color: #1a1a2e;
+        font-weight: 500;
+      }
+    }
+
+    .van-field {
+      background: transparent;
+
+      &::after {
+        display: none;
+      }
+
+      .van-field__label {
+        color: #6b7280;
+        font-size: 13px;
+        width: 70px;
+        flex: none;
+      }
+
+      .van-field__control {
+        font-size: 14px;
+        color: #1a1a2e;
+
+        &::placeholder {
+          color: #9ca3af;
+        }
+      }
+
+      .van-field__body {
+        background: rgba(74, 158, 255, 0.03);
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      &.van-cell--required::before {
+        color: #4a9eff;
+      }
+    }
+  }
 }
 
 .popup-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px;
-  background: #fff;
-  border-bottom: 1px solid #eee;
-}
+  padding: 20px;
+  background: linear-gradient(135deg, #4a9eff, #00b4d8);
+  color: #fff;
 
-.popup-title {
-  font-size: 16px;
-  font-weight: bold;
-  color: #333;
+  .popup-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .van-icon {
+    font-size: 22px;
+    opacity: 0.9;
+  }
 }
 
 .popup-footer {
-  padding: 16px;
+  flex-shrink: 0;
+  padding: 20px 16px;
   background: #fff;
+  border-top: 1px solid rgba(74, 158, 255, 0.1);
+
+  .van-button {
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #4a9eff, #00b4d8);
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 4px 16px rgba(74, 158, 255, 0.3);
+
+    &:active {
+      transform: scale(0.98);
+      box-shadow: 0 2px 8px rgba(74, 158, 255, 0.2);
+    }
+  }
+}
+
+/* 图片上传区域 */
+:deep(.image-field) {
+  .van-field__value {
+    overflow: visible !important;
+  }
+}
+
+.attachment-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(74, 158, 255, 0.2);
+  }
+
+  .preview-delete {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 22px;
+    height: 22px;
+    font-size: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(238, 90, 90, 0.4);
+  }
+}
+
+.attachment-content {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(74, 158, 255, 0.05);
+  border: 2px dashed rgba(74, 158, 255, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:active {
+    border-color: #4a9eff;
+    background: rgba(74, 158, 255, 0.1);
+  }
+
+  .upload-icon {
+    font-size: 24px;
+    color: #4a9eff;
+  }
 }
 
 /* 详情弹窗 */

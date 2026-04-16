@@ -5,7 +5,7 @@
       <div class="user-info">
         <img class="avatar" :src="avatarSrc" alt="avatar" />
         <div class="info-text">
-          <div class="username">{{ username }}</div>
+          <div class="username">{{ usernickname }}</div>
           <div class="dept">{{ deptNameText }}</div>
         </div>
       </div>
@@ -134,6 +134,42 @@
         </div>
       </div>
     </van-popup>
+
+    <!-- 绑定手机弹窗 -->
+    <van-popup
+      v-model:show="showMobileDialog"
+      position="bottom"
+      :style="{ width: '100%', height: 'auto' }"
+      round
+    >
+      <div class="mobile-dialog">
+        <div class="dialog-header">
+          <span class="dialog-title">绑定手机</span>
+          <van-icon name="cross" class="close-icon" @click="showMobileDialog = false" />
+        </div>
+        <div class="dialog-content">
+          <div class="form-item">
+            <div class="form-label">手机号</div>
+            <van-field
+              v-model="mobileForm.phonenumber"
+              type="tel"
+              placeholder="请输入手机号"
+              :border="false"
+              maxlength="11"
+            />
+          </div>
+          <van-button
+            type="primary"
+            round
+            block
+            :loading="mobileLoading"
+            @click="handleSubmitMobile"
+          >
+            确认绑定
+          </van-button>
+        </div>
+      </div>
+    </van-popup>
   </div>
 </template>
 
@@ -144,7 +180,7 @@ import { showConfirmDialog, showToast, showLoadingToast, closeToast } from 'vant
 import { clearToken } from '@/utils/session';
 import { storeToRefs } from 'pinia';
 import useUserStore from '@/stores/user';
-import { updatePwd } from '@/api/system';
+import { updatePwd, updateUserProfile } from '@/api/system';
 
 defineOptions({
   name: 'MineView',
@@ -152,13 +188,14 @@ defineOptions({
 
 const router = useRouter();
 const userStore = useUserStore();
-const { name, deptName, avatar } = storeToRefs(userStore);
+const { name, deptName, avatar, nickName } = storeToRefs(userStore);
 
 // 计算属性：优先使用store数据，兜底默认头像
 const avatarSrc = computed(
   () => avatar.value || new URL('../../assets/image/system/profile.jpg', import.meta.url).href
 );
 const username = computed(() => name.value || '未登录');
+const usernickname = computed(() => nickName.value || '未登录');
 const deptNameText = computed(() => deptName.value || '暂无部门');
 
 const appVersion = ref('1.0.0');
@@ -177,6 +214,13 @@ const passwordForm = ref({
   confirmPassword: '',
 });
 const passwordLoading = ref(false);
+
+// 绑定手机弹窗状态
+const showMobileDialog = ref(false);
+const mobileForm = ref({
+  phonenumber: '',
+});
+const mobileLoading = ref(false);
 
 /** 打开修改密码弹窗 */
 function handleChangePassword() {
@@ -245,7 +289,37 @@ function handleGoSecurity() {
 
 /** 修改手机号 */
 function handleChangeMobile() {
-  showToast('修改手机功能开发中');
+  mobileForm.value.phonenumber = mobile.value;
+  showMobileDialog.value = true;
+}
+
+/** 提交手机号 */
+async function handleSubmitMobile() {
+  const { phonenumber } = mobileForm.value;
+
+  // 校验手机号
+  if (!phonenumber) {
+    showToast('请输入手机号');
+    return;
+  }
+  if (!/^1[3-9]\d{9}$/.test(phonenumber)) {
+    showToast('请输入正确的手机号');
+    return;
+  }
+
+  mobileLoading.value = true;
+  try {
+    await updateUserProfile({
+      phonenumber: phonenumber,
+    });
+    userStore.phonenumber = phonenumber;
+    showToast('手机号绑定成功');
+    showMobileDialog.value = false;
+  } catch (error) {
+    console.error('绑定手机号失败:', error);
+  } finally {
+    mobileLoading.value = false;
+  }
 }
 
 /** 退出登录 */
@@ -398,6 +472,55 @@ function handleLogout() {
 
 // 修改密码弹窗
 .password-dialog {
+  padding: 20px 20px 30px;
+  background: #fff;
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .dialog-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .close-icon {
+      font-size: 20px;
+      color: #999;
+      padding: 4px;
+    }
+  }
+
+  .dialog-content {
+    .form-item {
+      margin-bottom: 16px;
+
+      .form-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 8px;
+      }
+
+      :deep(.van-field) {
+        background: #f5f5f5;
+        border-radius: 8px;
+        padding: 12px 16px;
+
+        .van-field__body {
+          input::placeholder {
+            color: #bfbfbf;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 绑定手机弹窗
+.mobile-dialog {
   padding: 20px 20px 30px;
   background: #fff;
 
