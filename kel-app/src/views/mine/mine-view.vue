@@ -317,6 +317,7 @@ async function handleSubmitMobile() {
     showMobileDialog.value = false;
   } catch (error) {
     console.error('绑定手机号失败:', error);
+    showToast(error?.message || '绑定失败');
   } finally {
     mobileLoading.value = false;
   }
