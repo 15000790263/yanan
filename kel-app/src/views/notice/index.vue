@@ -164,7 +164,11 @@
     </van-popup>
 
     <!-- 详情弹窗 -->
-    <van-popup v-model:show="showDetailPopup" position="bottom" round :style="{ height: '90%' }">
+    <van-popup
+      v-model:show="showDetailPopup"
+      position="right"
+      :style="{ height: '100%', width: '100%' }"
+    >
       <div v-if="detailItem" class="detail-popup">
         <div class="popup-header">
           <span class="popup-title">详情</span>
@@ -232,7 +236,7 @@ const activeTab = ref('todo');
 const cardList = ref([]);
 const loading = ref(false);
 const pageNum = ref(1);
-const pageSize = ref(100);
+const pageSize = ref(1000);
 
 // 新增弹窗相关
 const showAddPopup = ref(false);
@@ -353,7 +357,7 @@ async function fetchNoticeListByTypes(types) {
     for (const type of types) {
       const { data: res } = await getBusinessNoticeList({
         pageNum: 1,
-        pageSize: 100,
+        pageSize: 1000,
         type: type,
       });
       if (res.code === 200 && res.rows) {
