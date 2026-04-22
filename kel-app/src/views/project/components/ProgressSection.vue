@@ -16,6 +16,7 @@ const subSections = ref([
 // 弹窗相关
 const showGanttPopup = ref(false);
 const ganttData = ref([]);
+const currentSection = ref('');
 
 // 状态颜色映射
 const statusColorMap = {
@@ -36,15 +37,15 @@ const legendData = [
 
 // 点击标段查看详情
 const handleSectionClick = async section => {
-  if (section.name !== '一标段') return;
-  await fetchGanttData();
+  await fetchGanttData(section.name);
 };
 
 // 获取甘特图数据
-const fetchGanttData = async () => {
+const fetchGanttData = async sectionName => {
   ganttData.value = []; // 先清空
+  currentSection.value = sectionName;
   try {
-    const res = await listSchedule({ pageSize: 9999, pageNum: 1, section: '一标段' });
+    const res = await listSchedule({ pageSize: 9999, pageNum: 1, section: sectionName });
     let rows = [];
 
     // 解析接口返回数据
@@ -200,8 +201,7 @@ onMounted(() => {
         <div
           v-for="(section, index) in subSections"
           :key="index"
-          class="sub-row"
-          :class="{ clickable: section.name === '一标段' }"
+          class="sub-row clickable"
           @click="handleSectionClick(section)"
         >
           <span class="sub-label">{{ section.name }}</span>
@@ -225,14 +225,14 @@ onMounted(() => {
       v-model:show="showGanttPopup"
       class="gantt-popup"
       position="bottom"
-      :style="{ height: '85vh', width: '100%' }"
+      :style="{ height: '70%', width: '100%' }"
       round
       @opened="onPopupOpened"
       @closed="onPopupClosed"
     >
       <div class="popup-content">
         <div class="popup-header">
-          <span class="popup-title">一标段进度</span>
+          <span class="popup-title">{{ currentSection }}进度</span>
           <span class="popup-close" @click="closePopup">×</span>
         </div>
 
@@ -454,323 +454,41 @@ onMounted(() => {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: #f8f9fa;
 }
 
 .popup-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px;
-  border-bottom: 1px solid #eee;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #1a5fb4 0%, #216fb8 100%);
   flex-shrink: 0;
 }
 
 .popup-title {
-  font-size: 16px;
-  font-weight: bold;
-  color: #333;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
 }
 
 .popup-close {
-  font-size: 24px;
-  color: #999;
-  cursor: pointer;
-  line-height: 1;
-}
-
-/* 视图切换按钮 */
-.view-toggle {
-  display: flex;
-  padding: 12px 16px;
-  gap: 8px;
-  border-bottom: 1px solid #f0f0f0;
-  flex-shrink: 0;
-}
-
-.toggle-btn {
-  flex: 1;
-  padding: 10px 16px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 14px;
-  color: #666;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.toggle-btn.active {
-  background: #216fb8;
-  border-color: #216fb8;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
-}
-
-/* 甘特图样式 */
-.gantt-body {
-  flex: 1;
-  display: flex;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.left-table {
-  width: 140px;
-  flex-shrink: 0;
-  border-right: 1px solid #e0e0e0;
-  display: flex;
-  flex-direction: column;
-  background: #fafafa;
-  min-height: 0;
-}
-
-.left-header {
-  height: 40px;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #e0e0e0;
-  background: #f5f7fa;
-  flex-shrink: 0;
-}
-
-.header-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
-}
-
-.left-body {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 0;
-  min-height: 0;
-}
-
-.left-body.tree-view {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 0;
-  min-height: 0;
-}
-
-.tree-view .tree-item {
-  display: flex;
-  align-items: center;
-  padding: 10px 12px;
-  font-size: 13px;
-  cursor: pointer;
-  border-bottom: 1px solid #f5f5f5;
+  line-height: 1;
   transition: background 0.2s;
 }
 
-.tree-view .tree-item:active {
-  background: #f5f5f5;
-}
-
-.tree-view .tree-item.level1 {
-  font-weight: 600;
-  color: #333;
-  font-size: 14px;
-  background: #f0f5ff;
-}
-
-.tree-view .tree-item.level2 {
-  color: #555;
-  padding-left: 28px;
-  font-size: 13px;
-}
-
-.tree-view .tree-item.level3 {
-  color: #666;
-  padding-left: 48px;
-  font-size: 12px;
-}
-
-.tree-view .expand-icon {
-  width: 14px;
-  color: #666;
-  margin-right: 6px;
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
-.tree-view .level-name,
-.tree-view .item-name {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.left-row.level1-row {
-  background: #f0f5ff;
-}
-
-.left-row.level2-row {
-  background: #fafafa;
-}
-
-.left-row.level1-row .col-project,
-.left-row.level2-row .col-part {
-  font-weight: 600;
-  color: #333;
-}
-
-.left-row .col {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  padding: 6px 8px;
-  box-sizing: border-box;
-  text-align: center;
-  line-height: 1.4;
-  border-right: 1px solid #f0f0f0;
-}
-
-.left-row .col:last-child {
-  border-right: none;
-}
-
-.col-project {
-  width: 80px;
-  flex-shrink: 0;
-  background: #f5f7fa;
-}
-
-.col-part {
-  flex: 1;
-  min-width: 0;
-}
-
-.col-subpart {
-  flex: 1;
-  justify-content: flex-start !important;
-  text-align: left !important;
-  padding-left: 10px !important;
-  color: #666;
-}
-
-.right-chart-wrap {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.timeline-header {
-  height: 80px;
-  overflow: hidden;
-  border-bottom: 1px solid #e0e0e0;
-  flex-shrink: 0;
-  background: #f5f7fa;
-}
-
-.halfyear-row,
-.month-row {
-  display: flex;
-  height: 40px;
-  box-sizing: border-box;
-}
-
-.halfyear-cell,
-.month-cell {
-  flex-shrink: 0;
-  border-right: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #333;
-  font-size: 13px;
-  box-sizing: border-box;
-}
-
-.month-cell {
-  font-size: 12px;
-}
-
-.chart-scroll {
-  flex: 1;
-  overflow: auto;
-  background: #fff;
-  position: relative;
-}
-
-.chart-inner {
-  position: relative;
-  box-sizing: border-box;
-}
-
-.today-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: #34dafd;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.month-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: #e0e0e0;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.gantt-row {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-}
-
-.gantt-bar-bg {
-  position: absolute;
-  height: 24px;
-  border-radius: 4px;
-  background: #e8e8e8;
-  overflow: hidden;
-}
-
-.gantt-bar-progress {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.3s;
-}
-
-.gantt-bar {
-  position: absolute;
-  height: 24px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 0 8px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.bar-progress {
-  font-size: 11px;
-  color: #fff;
-  font-weight: 500;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.chart-inner {
-  position: relative;
-  box-sizing: border-box;
-  min-height: 400px;
+.popup-close:active {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 /* 列表视图（树形结构） */
@@ -779,69 +497,84 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: #fff;
+  margin: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 .tree-body {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 0;
 }
 
 .tree-item {
   display: flex;
   align-items: center;
-  padding: 10px 16px;
+  padding: 12px 16px;
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.15s;
 }
 
 .tree-item:active {
-  background: #f5f5f5;
+  background: #f0f4f8;
 }
 
 .tree-item.level1 {
   font-weight: 600;
-  color: #333;
+  color: #1a1a2e;
   font-size: 15px;
-  background: #f5f7fa;
-  border-bottom: 1px solid #e8e8e8;
+  background: linear-gradient(90deg, #e8f0f8 0%, #f8f9fa 100%);
+  border-bottom: 1px solid #dce4ec;
+  padding: 14px 16px;
 }
 
 .tree-item.level1 .expand-icon {
   color: #216fb8;
-  margin-right: 8px;
-  font-size: 12px;
+  margin-right: 10px;
+  font-size: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(33, 111, 184, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tree-item.level2 {
-  color: #555;
-  padding-left: 32px;
+  color: #2d3748;
+  padding-left: 40px;
   font-size: 14px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .tree-item.level2 .expand-icon {
-  color: #666;
+  color: #4a5568;
   margin-right: 8px;
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .tree-item.level2no3 {
-  padding-left: 56px;
-  color: #555;
+  padding-left: 52px;
+  color: #4a5568;
   font-size: 14px;
-  border-bottom: 1px solid #f5f5f5;
+  border-bottom: 1px solid #f0f0f0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #fff;
 }
 
 .tree-item.level3 {
-  padding-left: 56px;
-  color: #888;
+  padding-left: 64px;
+  color: #5a6778;
   font-size: 13px;
   border-bottom: 1px solid #f5f5f5;
-}
-
-.tree-item.level3:hover {
-  background: #fafafa;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  background: #fff;
 }
 
 .expand-icon {
@@ -862,50 +595,59 @@ onMounted(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: #2d3748;
 }
 
 .item-progress {
-  width: 45px;
+  min-width: 42px;
+  padding: 3px 8px;
+  background: #e8f0f8;
+  border-radius: 10px;
   color: #216fb8;
   font-size: 12px;
-  text-align: right;
+  font-weight: 500;
+  text-align: center;
   margin-right: 8px;
 }
 
 .item-status {
-  width: 60px;
-  font-size: 12px;
-  text-align: right;
+  min-width: 52px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
 }
 
 /* 图例 */
 .gantt-footer {
-  padding: 12px 16px;
+  padding: 14px 16px;
+  background: #fff;
   border-top: 1px solid #eee;
   flex-shrink: 0;
-  background: #fafafa;
+  margin: 0 12px 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .legend-list {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11px;
+  color: #5a6778;
 }
 
 .legend-color {
-  width: 14px;
-  height: 14px;
-  border-radius: 2px;
-}
-
-.legend-text {
-  color: #666;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
 }
 </style>
