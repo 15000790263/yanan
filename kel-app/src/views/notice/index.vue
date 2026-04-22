@@ -49,6 +49,7 @@
               v-if="item.smallImageList && item.smallImageList.length > 0"
               :src="item.smallImageList[0]"
               alt=""
+              @error="handleImageError"
             />
             <img v-else src="@/assets/image/notice/bg.png" alt="" />
           </div>
@@ -538,6 +539,10 @@ function previewImage(images, startPosition) {
       startPosition: startPosition,
     });
   }
+}
+
+function handleImageError(event) {
+  event.target.src = '/src/assets/image/notice/bg.png';
 }
 </script>
 
