@@ -20,10 +20,10 @@ const fetchProgress = async () => {
   try {
     const res = await getScheduleProgress();
     const data = res.data.data;
-    mainProgress.value = Math.round(data.overallProgress);
-    subSections.value[0].progress = Math.round(data.section1Progress);
-    subSections.value[1].progress = Math.round(data.section2Progress);
-    subSections.value[2].progress = Math.round(data.section3Progress);
+    mainProgress.value = data.overallProgress;
+    subSections.value[0].progress = data.section1Progress;
+    subSections.value[1].progress = data.section2Progress;
+    subSections.value[2].progress = data.section3Progress;
   } catch (error) {
     console.error('获取进度数据失败:', error);
   }
