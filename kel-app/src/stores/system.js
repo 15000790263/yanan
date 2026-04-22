@@ -12,8 +12,14 @@ export const systemStore = defineStore('system', () => {
 
   const depts = ref([]);
 
+  const activeTab = ref('');
+
   function changeSystem(data) {
     system.value = data;
+  }
+
+  function changeActiveTab(data) {
+    activeTab.value = data;
   }
 
   function getDickValue(dictType) {
@@ -52,10 +58,12 @@ export const systemStore = defineStore('system', () => {
     dictMap,
     workArea,
     depts,
+    activeTab,
     changeSystem,
     getDickValue,
     getDictInfo,
     getDictValue,
     getDeptList,
+    changeActiveTab,
   };
 });
