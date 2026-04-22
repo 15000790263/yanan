@@ -208,7 +208,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import dayjs from 'dayjs';
 import { getBusinessNoticeList, addNotice, batchUpload, getFileInfo } from '@/api/notice';
@@ -233,7 +233,12 @@ import { getMedia } from '@/utils/media';
 
 const router = useRouter();
 
-const activeTab = ref('todo');
+const activeTab = ref('notice');
+
+// 初始化加载公告列表
+onMounted(() => {
+  fetchNoticeListByTypes(['2', '3', '4', '5']);
+});
 const cardList = ref([]);
 const loading = ref(false);
 const pageNum = ref(1);
