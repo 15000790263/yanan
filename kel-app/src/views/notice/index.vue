@@ -393,6 +393,13 @@ async function fetchNoticeListByTypes(types) {
         files: item.files,
         status: item.status,
         imageList: imageList,
+        smallImageList: imageList.map(url => {
+          if (url.includes('_thumb.')) {
+            return url;
+          } else {
+            return url.replace(/(\.\w+)$/, '_thumb$1');
+          }
+        }),
       };
     });
   } catch (error) {
