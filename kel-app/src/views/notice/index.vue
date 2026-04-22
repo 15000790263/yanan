@@ -46,8 +46,8 @@
           </div>
           <div class="card-image">
             <img
-              v-if="item.imageList && item.imageList.length > 0"
-              :src="item.imageList[0]"
+              v-if="item.smallImageList && item.smallImageList.length > 0"
+              :src="item.smallImageList[0]"
               alt=""
             />
             <img v-else src="@/assets/image/notice/bg.png" alt="" />
@@ -322,6 +322,13 @@ async function fetchNoticeList() {
           files: item.files,
           status: item.status,
           imageList: imageList,
+          smallImageList: imageList.map(url => {
+            if (url.includes('_thumb.')) {
+              return url;
+            } else {
+              return url.replace(/(\.\w+)$/, '_thumb$1');
+            }
+          }),
         };
       });
     } else {
