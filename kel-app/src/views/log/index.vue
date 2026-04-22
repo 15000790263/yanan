@@ -1588,6 +1588,7 @@ async function handleSubmit() {
       font-weight: 600;
 
       .completion-rate {
+        display: inline-block;
         font-size: 12px;
         color: @primary-blue;
         font-weight: 500;
@@ -1771,6 +1772,7 @@ async function handleSubmit() {
           line-height: 1.4;
 
           .completion-rate {
+            display: inline-block;
             font-size: 11px;
             color: @primary-blue;
             background: rgba(74, 158, 255, 0.1);

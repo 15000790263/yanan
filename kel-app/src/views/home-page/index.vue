@@ -22,7 +22,7 @@
             @click="openDetailPopup(item)"
           >
             <div class="banner-item">
-              <img :src="item.smallImageList[0]" alt="" @error="handleImageError" />
+              <img :src="item.imageList[0]" alt="" @error="handleImageError" />
               <div class="banner-overlay">
                 <div class="banner-header">
                   <span class="banner-type" :class="'type-' + item.type">{{
