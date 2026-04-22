@@ -40,3 +40,14 @@ export const getScheduleStats = () => {
 export const getScheduleProgress = () => {
   return service.get(`${config.url}/business/schedule/progress`);
 };
+
+/**
+ * 获取进度计划列表（甘特图数据）
+ * @param {Object} query - 查询参数
+ * @returns {Promise}
+ */
+export const listSchedule = (query) => {
+  return service.get(`${config.url}/business/schedule/list`, {
+    params: query
+  });
+};
