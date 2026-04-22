@@ -39,7 +39,7 @@
               <span v-if="activeTab === 'notice'" class="card-type" :class="'type-' + item.type">{{
                 getTypeLabel(item.type)
               }}</span>
-              <span class="card-time">{{ item.time }}</span>
+              <span class="card-time">{{ formatDate(item.time) }}</span>
             </div>
             <p class="card-title">{{ item.title }}</p>
             <p class="card-content">{{ item.content }}</p>
@@ -72,72 +72,77 @@
           <van-form @submit="handleSubmit">
             <van-cell-group>
               <van-field
-              v-model="addForm.title"
-              name="title"
-              label="标题"
-              placeholder="请输入标题"
-              :rules="[{ required: true, message: '请输入标题' }]"
-            />
-            <van-field
-              v-model="addForm.type"
-              is-link
-              readonly
-              name="type"
-              label="类型"
-              placeholder="请选择类型"
-              @click="showTypePicker = true"
-              :rules="[{ required: true, message: '请选择类型' }]"
-            />
-            <van-field v-model="addForm.publishDate" readonly name="publishDate" label="发布日期" />
-            <van-field
-              v-model="addForm.content"
-              name="content"
-              label="内容"
-              type="textarea"
-              rows="4"
-              placeholder="请输入内容"
-              :rules="[{ required: true, message: '请输入内容' }]"
-            />
-            <van-field class="image-field" name="images" label="图片">
-              <template #input>
-                <div class="attachment-area">
-                  <div
-                    v-for="(file, fileIndex) in addForm.imageFiles"
-                    :key="fileIndex"
-                    class="preview-item"
-                  >
-                    <img
-                      v-if="file.blobUrl"
-                      :src="file.blobUrl"
-                      @click="
-                        previewImage(
-                          addForm.imageFiles.map(f => f.blobUrl),
-                          fileIndex
-                        )
-                      "
-                    />
-                    <img
-                      v-else-if="file.url"
-                      :src="file.url"
-                      @click="
-                        previewImage(
-                          addForm.imageFiles.map(f => f.url),
-                          fileIndex
-                        )
-                      "
-                    />
-                    <van-icon
-                      name="cross"
-                      class="preview-delete"
-                      @click.stop="removeImage(fileIndex)"
-                    />
+                v-model="addForm.title"
+                name="title"
+                label="标题"
+                placeholder="请输入标题"
+                :rules="[{ required: true, message: '请输入标题' }]"
+              />
+              <van-field
+                v-model="addForm.type"
+                is-link
+                readonly
+                name="type"
+                label="类型"
+                placeholder="请选择类型"
+                @click="showTypePicker = true"
+                :rules="[{ required: true, message: '请选择类型' }]"
+              />
+              <van-field
+                v-model="addForm.publishDate"
+                readonly
+                name="publishDate"
+                label="发布日期"
+              />
+              <van-field
+                v-model="addForm.content"
+                name="content"
+                label="内容"
+                type="textarea"
+                rows="4"
+                placeholder="请输入内容"
+                :rules="[{ required: true, message: '请输入内容' }]"
+              />
+              <van-field class="image-field" name="images" label="图片">
+                <template #input>
+                  <div class="attachment-area">
+                    <div
+                      v-for="(file, fileIndex) in addForm.imageFiles"
+                      :key="fileIndex"
+                      class="preview-item"
+                    >
+                      <img
+                        v-if="file.blobUrl"
+                        :src="file.blobUrl"
+                        @click="
+                          previewImage(
+                            addForm.imageFiles.map(f => f.blobUrl),
+                            fileIndex
+                          )
+                        "
+                      />
+                      <img
+                        v-else-if="file.url"
+                        :src="file.url"
+                        @click="
+                          previewImage(
+                            addForm.imageFiles.map(f => f.url),
+                            fileIndex
+                          )
+                        "
+                      />
+                      <van-icon
+                        name="cross"
+                        class="preview-delete"
+                        @click.stop="removeImage(fileIndex)"
+                      />
+                    </div>
+                    <div class="attachment-content" @click="handleAddImage">
+                      <van-icon name="photograph" class="upload-icon" />
+                    </div>
                   </div>
-                  <div class="attachment-content" @click="handleAddImage">
-                    <van-icon name="photograph" class="upload-icon" />
-                  </div>
-                </div>
-              </template>
-            </van-field>
+                </template>
+              </van-field>
             </van-cell-group>
           </van-form>
         </div>
@@ -187,7 +192,7 @@
               :class="'type-' + detailItem.type"
               >{{ getTypeLabel(detailItem.type) }}</span
             >
-            <span class="detail-time">{{ detailItem.time }}</span>
+            <span class="detail-time">{{ formatDate(detailItem.time) }}</span>
           </div>
           <!-- 内容 -->
           <div class="detail-text">{{ detailItem.content }}</div>
@@ -200,6 +205,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
+import dayjs from 'dayjs';
 import { getBusinessNoticeList, addNotice, batchUpload, getFileInfo } from '@/api/notice';
 import {
   showToast,
@@ -226,7 +232,7 @@ const activeTab = ref('todo');
 const cardList = ref([]);
 const loading = ref(false);
 const pageNum = ref(1);
-const pageSize = ref(10);
+const pageSize = ref(100);
 
 // 新增弹窗相关
 const showAddPopup = ref(false);
@@ -247,14 +253,13 @@ const addForm = ref({
 
 // 获取当前时间格式化字符串
 function getCurrentDateTime() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
-  const seconds = String(now.getSeconds()).padStart(2, '0');
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+  return dayjs().format('YYYY-MM-DD HH:mm:ss');
+}
+
+// 格式化日期为 YYYY-MM-DD
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  return dayjs(dateStr).format('YYYY-MM-DD');
 }
 
 // 获取字典数据
