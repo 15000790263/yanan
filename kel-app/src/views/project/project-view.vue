@@ -20,7 +20,7 @@ import SmartBuildSection from './components/SmartBuildSection.vue';
 import BottomNav from './components/BottomNav.vue';
 
 defineOptions({
-  name: 'HomePage',
+  name: 'ProjectView',
 });
 </script>
 

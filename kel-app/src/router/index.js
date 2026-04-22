@@ -38,6 +38,12 @@ const router = createRouter({
           meta: { title: '个人中心', isBack: true },
           component: () => import('../views/mine/mine-view.vue'),
         },
+        {
+          path: 'project',
+          name: 'index-project',
+          meta: { title: '工程管理', isBack: true },
+          component: () => import('../views/project/project-view.vue'),
+        },
         // {
         //   /** 应急部分 **/
         //   path: '/emergency',
