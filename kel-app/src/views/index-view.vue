@@ -28,8 +28,10 @@ import { useRoute, useRouter } from 'vue-router';
 import emitter from '../utils/event-bus';
 import { useTitle } from '@/hooks/use-title';
 import { checkUpdate } from '../utils/check-update';
+import { systemStore } from '@/stores/system';
 
 const { titleStoreData } = useTitle();
+const sysStore = systemStore();
 
 const router = useRouter();
 const route = useRoute();
@@ -44,6 +46,12 @@ const mainMenu = [
     text: '首页',
     active: new URL('../assets/image/home/homeHL2.png', import.meta.url).href,
     inactive: new URL('../assets/image/home/home2.png', import.meta.url).href,
+  },
+  {
+    name: 'project',
+    text: '工程',
+    active: new URL('../assets/image/home/project-active.png', import.meta.url).href,
+    inactive: new URL('../assets/image/home/project-inactive.png', import.meta.url).href,
   },
   {
     name: 'mine',
@@ -61,7 +69,7 @@ function onDeviceReady() {
 onMounted(() => {
   // 默认加载首页和个人中心 tabbar
   menu.value = mainMenu;
-  active.value = 'home';
+  active.value = route.path === '/index/home' ? 'home' : sysStore.activeTab || 'home';
 
   document.addEventListener('deviceready', onDeviceReady, false);
 });
@@ -71,9 +79,13 @@ onBeforeUnmount(() => {
 });
 
 function onChange(data) {
+  sysStore.changeActiveTab(data);
   switch (data) {
     case 'home':
       router.replace('/index/home');
+      break;
+    case 'project':
+      router.replace('/index/project');
       break;
     case 'mine':
       router.replace('/index/mine');
