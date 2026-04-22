@@ -224,9 +224,8 @@ onMounted(() => {
     <van-popup
       v-model:show="showGanttPopup"
       class="gantt-popup"
-      position="bottom"
-      :style="{ height: '70%', width: '100%' }"
-      round
+      position="right"
+      :style="{ height: '100%', width: '100%' }"
       @opened="onPopupOpened"
       @closed="onPopupClosed"
     >
@@ -446,9 +445,9 @@ onMounted(() => {
 }
 
 /* 弹窗样式 */
-.gantt-popup {
+/* .gantt-popup {
   max-height: 85vh;
-}
+} */
 
 .popup-content {
   height: 100%;
@@ -506,6 +505,7 @@ onMounted(() => {
 .tree-body {
   flex: 1;
   overflow-y: auto;
+  background: #f8f9fa;
 }
 
 .tree-item {
@@ -548,6 +548,7 @@ onMounted(() => {
   padding-left: 40px;
   font-size: 14px;
   padding-top: 10px;
+  background: #fff;
   padding-bottom: 10px;
 }
 
