@@ -20,7 +20,7 @@ const statusBattery = new URL('@/assets/image/home/status-battery.png', import.m
 .hero-header {
   position: relative;
   width: 100%;
-  height: 153px;
+  height: 120px;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -61,7 +61,7 @@ const statusBattery = new URL('@/assets/image/home/status-battery.png', import.m
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 42px;
+  padding-top: 32px;
 }
 .hero-title {
   margin: 0;
