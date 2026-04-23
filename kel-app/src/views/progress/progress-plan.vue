@@ -578,7 +578,8 @@ async function handleViewDetail(item) {
   }
 
   .pending {
-    color: @status-pending;
+    background: none;
+    -webkit-text-fill-color: @status-pending;
   }
 
   .in-progress {
@@ -641,7 +642,7 @@ async function handleViewDetail(item) {
   }
 
   &.status-1 .card-status-bar {
-    background: linear-gradient(180deg, @status-pending 0%, #7c3aed);
+    background: linear-gradient(180deg, @gray-300 0%, @gray-400 100%);
   }
   &.status-2 .card-status-bar {
     background: linear-gradient(180deg, @status-delayed 0%, #dc2626);
@@ -1011,7 +1012,7 @@ async function handleViewDetail(item) {
   }
 
   &.header-1::before {
-    background: linear-gradient(90deg, @status-pending, #7c3aed);
+    background: linear-gradient(90deg, @gray-300, @gray-400);
   }
   &.header-2::before {
     background: linear-gradient(90deg, @status-delayed, #dc2626);

@@ -824,7 +824,7 @@ async function handleViewDetail(item) {
   }
 
   &.header-1::before {
-    background: linear-gradient(90deg, #94a3b8, #7c3aed);
+    background: linear-gradient(90deg, #94a3b8, #64748b);
   }
   &.header-2::before {
     background: linear-gradient(90deg, #ef4444, #dc2626);
@@ -1000,7 +1000,7 @@ async function handleViewDetail(item) {
     transition: width 0.5s ease;
 
     &.fill-1 {
-      background: linear-gradient(90deg, #94a3b8, #7c3aed);
+      background: linear-gradient(90deg, #94a3b8, #64748b);
     }
     &.fill-2 {
       background: linear-gradient(90deg, #ef4444, #dc2626);
