@@ -38,8 +38,8 @@ const mainMenu = [
   {
     name: 'home',
     text: '首页',
-    active: new URL('../assets/image/home/homeHL2.png', import.meta.url).href,
-    inactive: new URL('../assets/image/home/home2.png', import.meta.url).href,
+    active: new URL('../assets/image/home/homeHL3.png', import.meta.url).href,
+    inactive: new URL('../assets/image/home/home3.png', import.meta.url).href,
   },
   {
     name: 'project',
@@ -50,8 +50,8 @@ const mainMenu = [
   {
     name: 'mine',
     text: '个人',
-    active: new URL('../assets/image/home/userHL2.png', import.meta.url).href,
-    inactive: new URL('../assets/image/home/user2.png', import.meta.url).href,
+    active: new URL('../assets/image/home/profileHL3.png', import.meta.url).href,
+    inactive: new URL('../assets/image/home/profile3.png', import.meta.url).href,
   },
 ];
 
