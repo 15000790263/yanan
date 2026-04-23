@@ -493,47 +493,11 @@ async function handleViewDetail(item) {
 @status-completed: #10b981;
 @status-delayed-complete: #f97316;
 
-// 阴影
-@shadow-sm: 0 1px 2px rgba(59, 130, 246, 0.04);
-@shadow-md:
-  0 4px 6px -1px rgba(59, 130, 246, 0.08),
-  0 2px 4px -1px rgba(59, 130, 246, 0.04);
-@shadow-lg:
-  0 10px 15px -3px rgba(59, 130, 246, 0.1),
-  0 4px 6px -2px rgba(59, 130, 246, 0.05);
-@shadow-xl:
-  0 20px 25px -5px rgba(59, 130, 246, 0.12),
-  0 10px 10px -5px rgba(59, 130, 246, 0.04);
 
 .progress-plan {
   height: calc(100vh - 46px);
   background: linear-gradient(180deg, @light-blue-100 0%, @gray-100 100%);
   position: relative;
-
-  // 装饰性背景圆形
-  &::before {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50px;
-    left: -150px;
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
 }
 
 // 统计
@@ -613,31 +577,9 @@ async function handleViewDetail(item) {
     z-index: 1;
   }
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: @shadow-md;
-    border-color: rgba(59, 130, 246, 0.2);
-  }
-
-  &.active {
-    background: linear-gradient(135deg, @primary-blue 0%, @sky-blue-600 100%);
-    border-color: transparent;
-    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
-
-    .stats-value,
-    .stats-label {
-      color: @white;
-      -webkit-text-fill-color: @white;
-      background: none;
-    }
-
-    &::before {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.25) 0%,
-        rgba(255, 255, 255, 0) 100%
-      );
-    }
+    &.active {
+    background: #ffffff;
+    border-color: @primary-blue;
   }
 
   .pending {
@@ -689,19 +631,11 @@ async function handleViewDetail(item) {
   border-radius: 20px;
   margin-bottom: 14px;
   overflow: hidden;
-  box-shadow: @shadow-md;
-  border: 1px solid rgba(59, 130, 246, 0.06);
+    border: 1px solid rgba(59, 130, 246, 0.06);
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    box-shadow: @shadow-lg;
-    transform: translateY(-3px);
     border-color: rgba(59, 130, 246, 0.15);
-  }
-
-  &:active {
-    transform: translateY(-1px) scale(0.99);
-    box-shadow: @shadow-sm;
   }
 
   // 左侧状态光带
@@ -759,7 +693,7 @@ async function handleViewDetail(item) {
       'SF Pro Display',
       -apple-system,
       sans-serif;
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    border: 1px solid @light-blue-200;
   }
 
   .project-name {
@@ -788,8 +722,7 @@ async function handleViewDetail(item) {
     font-weight: 700;
     flex-shrink: 0;
     letter-spacing: 0.2px;
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
-
+    
     &.badge-1 {
       background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
       color: @gray-500;
@@ -894,34 +827,23 @@ async function handleViewDetail(item) {
     background: @gray-300;
     flex-shrink: 0;
     border: 2px solid @white;
-    box-shadow:
-      0 0 0 2px @gray-300,
-      inset 0 1px 2px rgba(255, 255, 255, 0.8);
   }
 
   .status-2 & .node-dot {
     background: @status-delayed;
-    box-shadow:
-      0 0 0 2px @status-delayed,
-      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    border-color: @status-delayed;
   }
   .status-3 & .node-dot {
     background: @status-progress;
-    box-shadow:
-      0 0 0 2px @status-progress,
-      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    border-color: @status-progress;
   }
   .status-4 & .node-dot {
     background: @status-completed;
-    box-shadow:
-      0 0 0 2px @status-completed,
-      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    border-color: @status-completed;
   }
   .status-5 & .node-dot {
     background: @status-delayed-complete;
-    box-shadow:
-      0 0 0 2px @status-delayed-complete,
-      inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    border-color: @status-delayed-complete;
   }
 
   .node-info {
@@ -995,50 +917,22 @@ async function handleViewDetail(item) {
     background: linear-gradient(90deg, @status-progress, @sky-blue-500);
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
-    box-shadow: 0 0 8px rgba(14, 165, 233, 0.4);
   }
 
   .progress-glow {
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 14px;
-    height: 14px;
-    background: @sky-blue-500;
-    border-radius: 50%;
-    box-shadow: 0 0 12px 3px rgba(14, 165, 233, 0.5);
-    transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 2px solid @white;
+    display: none;
   }
 
   &.status-4 .progress-fill {
     background: linear-gradient(90deg, @status-completed, #34d399);
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-  }
-
-  &.status-4 .progress-glow {
-    background: @status-completed;
-    box-shadow: 0 0 12px 3px rgba(16, 185, 129, 0.5);
   }
 
   &.status-5 .progress-fill {
     background: linear-gradient(90deg, @status-delayed-complete, #fb923c);
-    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
-  }
-
-  &.status-5 .progress-glow {
-    background: @status-delayed-complete;
-    box-shadow: 0 0 12px 3px rgba(249, 115, 22, 0.5);
   }
 
   &.status-2 .progress-fill {
     background: linear-gradient(90deg, @status-delayed, #f87171);
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
-  }
-
-  &.status-2 .progress-glow {
-    background: @status-delayed;
-    box-shadow: 0 0 12px 3px rgba(239, 68, 68, 0.5);
   }
 
   .progress-info {
@@ -1127,8 +1021,7 @@ async function handleViewDetail(item) {
   border-radius: 20px;
   padding: 18px 18px 16px;
   margin-bottom: 14px;
-  box-shadow: @shadow-lg;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.08);
   position: relative;
   overflow: hidden;
 
@@ -1227,7 +1120,7 @@ async function handleViewDetail(item) {
     background: linear-gradient(135deg, @light-blue-100 0%, @white 100%);
     border-radius: 14px;
     border: 1px solid @light-blue-200;
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    border: 1px solid @light-blue-200;
 
     .metric-value {
       font-size: 24px;
@@ -1277,8 +1170,7 @@ async function handleViewDetail(item) {
   border-radius: 18px;
   padding: 16px 18px;
   margin-bottom: 14px;
-  box-shadow: @shadow-md;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.08);
 
   .progress-header {
     display: flex;
@@ -1367,8 +1259,7 @@ async function handleViewDetail(item) {
   -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px 18px;
-  box-shadow: @shadow-md;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.08);
 
   .timeline-row {
     display: flex;
@@ -1438,8 +1329,7 @@ async function handleViewDetail(item) {
   -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px 18px;
-  box-shadow: @shadow-md;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.08);
 
   .info-item {
     width: calc(50% - 5px);
@@ -1473,8 +1363,7 @@ async function handleViewDetail(item) {
   -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px 18px;
-  box-shadow: @shadow-md;
-  border-left: 4px solid @status-delayed;
+    border-left: 4px solid @status-delayed;
 
   .problem-text {
     font-size: 14px;
@@ -1493,8 +1382,7 @@ async function handleViewDetail(item) {
   .attachment-img {
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: @shadow-md;
-    border: 2px solid @white;
+        border: 2px solid @white;
   }
 }
 </style>
