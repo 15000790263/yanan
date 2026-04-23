@@ -1,39 +1,91 @@
-# yanan 是
+# yanan
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+燃气行业移动应用，基于 Vue 3 + Vite + Cordova 构建。
 
-#### 软件架构
-软件架构说明
+#### 技术栈
 
+- **Vue 3** (Composition API)
+- **Vite** (构建工具)
+- **Pinia** (状态管理，持久化存储)
+- **Vue Router** (Hash 模式路由)
+- **Vant 4** (UI 组件库)
+- **Axios** (HTTP 请求)
+- **Cordova** (Android 原生打包)
+- **Cesium** (三维 GIS)
+- **Leaflet** (二维地图)
+- **ECharts** (图表)
 
-#### 安装教程
+#### 功能模块
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- 应急管理
+- 作业管理
+- 设备管理
+- 巡检
+- GIS 地图（ Cesium 三维 / Leaflet 二维）
 
-#### 使用说明
+#### 环境要求
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- Node.js >= 16.13.0
+- JDK 11
+- Android SDK Build Tools >= 33.0.2
+- Gradle >= 7.6
+
+#### 安装与运行
+
+```bash
+# 安装依赖
+npm install
+
+# 开发模式 (热重载)
+npm run dev
+
+# 生产构建 (Cordova Android)
+npm run build
+
+# 调试构建
+npm run build-debugger
+
+# 发布构建
+npm run build-release
+
+# 模拟器运行
+npm run emu
+
+# 代码检查
+npm run lint
+
+# 代码格式化
+npm run format
+```
+
+#### 项目结构
+
+```
+kel-app/
+├── src/
+│   ├── api/           # 按业务模块划分的 API 接口
+│   ├── components/    # 业务组件 (emergency, work, inspect, system)
+│   ├── stores/        # Pinia 状态管理
+│   ├── views/         # 页面视图
+│   ├── utils/         # 工具函数
+│   ├── router/        # 路由配置
+│   ├── directives/    # 自定义指令
+│   ├── hooks/         # Vue Composables
+│   └── style/         # 全局样式
+├── www/               # Vite 构建输出目录 (Cordova 用)
+└── plugins/          # Cordova 插件
+```
+
+#### 关键文件
+
+- [vite.config.js](kel-app/vite.config.js) - Vite 和插件配置
+- [src/main.js](kel-app/src/main.js) - 应用入口
+- [src/router/index.js](kel-app/src/router/index.js) - 路由定义
+- [src/config.js](kel-app/src/config.js) - 应用配置
 
 #### 参与贡献
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+1. Fork 本仓库
+2. 新建 Feat_xxx 分支
+3. 提交代码
+4. 新建 Pull Request
