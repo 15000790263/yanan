@@ -58,7 +58,7 @@
             xxhdpi  : 144x144 px
             xxxhdpi : 192x192 px
         -->
-        <icon src="res/icon/ic_launcher.png" density="xxxhdpi" />
+        <icon src="res/icon/icon2.png" density="xxxhdpi" />
         <!--   自适应图标     -->
         <!--        两个图层的尺寸都必须调整为 108 x 108 dp。-->
         <!--        已屏蔽的视口中显示的图标的内层为 72 x 72 dp。-->
@@ -76,7 +76,7 @@
 
 
         <preference name="AndroidWindowSplashScreenAnimatedIcon"
-            value="res/splashscreen/ic_cdv_splashscreen.xml" />
+            value="res/splashscreen/icon1.png" />
         <!--        <preference name="SplashScreenDelay" value="2000" />-->
         <!--        <preference name="FadeSplashScreenDuration" value="500" />-->
 
