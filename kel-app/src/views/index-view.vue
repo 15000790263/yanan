@@ -76,6 +76,9 @@ function onChange(data) {
   sysStore.changeActiveTab(data);
   switch (data) {
     case 'home':
+      setTimeout(() => {
+        checkUpdate();
+      });
       router.replace('/index/home');
       break;
     case 'project':
