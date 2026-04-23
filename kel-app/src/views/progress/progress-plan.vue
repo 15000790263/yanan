@@ -140,11 +140,7 @@
       :style="{ width: '100%', height: '100%' }"
     >
       <div class="detail-popup">
-        <van-nav-bar
-          :title="detailData?.projectName || '进度详情'"
-          left-arrow
-          @click-left="showDetail = false"
-        />
+        <van-nav-bar :title="'进度详情'" left-arrow @click-left="showDetail = false" />
         <div class="detail-content" v-if="detailData">
           <!-- 状态头卡 -->
           <div class="detail-header" :class="`header-${detailData.status}`">
@@ -493,7 +489,6 @@ async function handleViewDetail(item) {
 @status-completed: #10b981;
 @status-delayed-complete: #f97316;
 
-
 .progress-plan {
   height: calc(100vh - 46px);
   background: linear-gradient(180deg, @light-blue-100 0%, @gray-100 100%);
@@ -577,7 +572,7 @@ async function handleViewDetail(item) {
     z-index: 1;
   }
 
-    &.active {
+  &.active {
     background: #ffffff;
     border-color: @primary-blue;
   }
@@ -631,7 +626,7 @@ async function handleViewDetail(item) {
   border-radius: 20px;
   margin-bottom: 14px;
   overflow: hidden;
-    border: 1px solid rgba(59, 130, 246, 0.06);
+  border: 1px solid rgba(59, 130, 246, 0.06);
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
@@ -722,7 +717,7 @@ async function handleViewDetail(item) {
     font-weight: 700;
     flex-shrink: 0;
     letter-spacing: 0.2px;
-    
+
     &.badge-1 {
       background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
       color: @gray-500;
@@ -982,27 +977,6 @@ async function handleViewDetail(item) {
   display: flex;
   flex-direction: column;
 
-  :deep(.van-nav-bar) {
-    flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(59, 130, 246, 0.08);
-  }
-
-  :deep(.van-nav-bar__title) {
-    font-weight: 700;
-    color: @gray-700;
-    letter-spacing: -0.2px;
-  }
-
-  :deep(.van-nav-bar__left),
-  :deep(.van-nav-bar__right) {
-    i {
-      color: @primary-blue;
-    }
-  }
-
   .detail-content {
     flex: 1;
     overflow-y: auto;
@@ -1021,7 +995,7 @@ async function handleViewDetail(item) {
   border-radius: 20px;
   padding: 18px 18px 16px;
   margin-bottom: 14px;
-    border: 1px solid rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.08);
   position: relative;
   overflow: hidden;
 
@@ -1170,7 +1144,7 @@ async function handleViewDetail(item) {
   border-radius: 18px;
   padding: 16px 18px;
   margin-bottom: 14px;
-    border: 1px solid rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.08);
 
   .progress-header {
     display: flex;
@@ -1259,7 +1233,7 @@ async function handleViewDetail(item) {
   -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px 18px;
-    border: 1px solid rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.08);
 
   .timeline-row {
     display: flex;
@@ -1329,7 +1303,7 @@ async function handleViewDetail(item) {
   -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px 18px;
-    border: 1px solid rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.08);
 
   .info-item {
     width: calc(50% - 5px);
@@ -1363,7 +1337,7 @@ async function handleViewDetail(item) {
   -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px 18px;
-    border-left: 4px solid @status-delayed;
+  border-left: 4px solid @status-delayed;
 
   .problem-text {
     font-size: 14px;
@@ -1382,7 +1356,7 @@ async function handleViewDetail(item) {
   .attachment-img {
     border-radius: 14px;
     overflow: hidden;
-        border: 2px solid @white;
+    border: 2px solid @white;
   }
 }
 </style>

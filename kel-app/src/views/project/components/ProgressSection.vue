@@ -346,11 +346,7 @@ async function handleViewDetail(item) {
       :style="{ width: '100%', height: '100%' }"
     >
       <div class="detail-popup">
-        <van-nav-bar
-          :title="detailData?.projectName || '进度详情'"
-          left-arrow
-          @click-left="showDetail = false"
-        />
+        <van-nav-bar :title="'进度详情'" left-arrow @click-left="showDetail = false" />
         <div class="detail-content" v-if="detailData">
           <!-- 状态头卡 -->
           <div class="detail-header" :class="`header-${detailData.status}`">
@@ -652,27 +648,6 @@ async function handleViewDetail(item) {
   display: flex;
   flex-direction: column;
   background: #f8f9fa;
-
-  :deep(.van-nav-bar) {
-    flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(59, 130, 246, 0.08);
-  }
-
-  :deep(.van-nav-bar__title) {
-    font-weight: 700;
-    color: #334155;
-    letter-spacing: -0.2px;
-  }
-
-  :deep(.van-nav-bar__left),
-  :deep(.van-nav-bar__right) {
-    i {
-      color: #3b82f6;
-    }
-  }
 }
 
 /* 列表视图（树形结构） */
@@ -812,27 +787,6 @@ async function handleViewDetail(item) {
   background: linear-gradient(180deg, #eff6ff 0%, #ffffff 30%);
   display: flex;
   flex-direction: column;
-
-  :deep(.van-nav-bar) {
-    flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(59, 130, 246, 0.08);
-  }
-
-  :deep(.van-nav-bar__title) {
-    font-weight: 700;
-    color: #334155;
-    letter-spacing: -0.2px;
-  }
-
-  :deep(.van-nav-bar__left),
-  :deep(.van-nav-bar__right) {
-    i {
-      color: #3b82f6;
-    }
-  }
 
   .detail-content {
     flex: 1;

@@ -1,15 +1,11 @@
 <template>
   <div class="notice-page">
     <!-- 顶部导航栏 -->
-    <div class="nav-header">
-      <div class="nav-left" @click="goBack">
-        <van-icon name="arrow-left" class="back-icon" />
-        <span class="nav-title">通知公告</span>
-      </div>
-      <div class="nav-right">
+    <van-nav-bar title="通知公告" left-arrow @click-left="goBack">
+      <template #right>
         <span class="add-btn" @click="showAddPopup = true">新增</span>
-      </div>
-    </div>
+      </template>
+    </van-nav-bar>
 
     <!-- 标签页 -->
     <div class="tab-bar">
@@ -171,10 +167,7 @@
       :style="{ height: '100%', width: '100%' }"
     >
       <div v-if="detailItem" class="detail-popup">
-        <div class="popup-header">
-          <span class="popup-title">详情</span>
-          <van-icon name="cross" @click="showDetailPopup = false" />
-        </div>
+        <van-nav-bar title="详情" left-arrow @click-left="showDetailPopup = false" />
         <div class="detail-content">
           <!-- 图片轮播 -->
           <div
@@ -226,6 +219,7 @@ import {
   CellGroup as vanCellGroup,
   Button as vanButton,
   Picker as vanPicker,
+  NavBar as vanNavBar,
 } from 'vant';
 import { useDict } from '@/utils/dict';
 import config from '@/config';
@@ -558,57 +552,37 @@ function handleImageError(event) {
   background: #f0f2f5;
   padding-bottom: constant(safe-area-inset-bottom);
   padding-bottom: env(safe-area-inset-bottom);
-}
 
-/* 顶部导航栏 */
-.nav-header {
-  height: 48px;
-  background: linear-gradient(135deg, #4a9eff 0%, #00b4d8 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-}
+  /* 顶部导航栏 */
+  :deep(.van-nav-bar) {
+    .van-nav-bar__title {
+      color: #fff;
+      font-weight: bold;
+    }
 
-.nav-left {
-  display: flex;
-  align-items: center;
-}
+    .van-nav-bar__left,
+    .van-nav-bar__right {
+      i {
+        color: #fff;
+      }
+    }
 
-.back-icon {
-  color: #fff;
-  font-size: 18px;
-}
-
-.nav-title {
-  color: #fff;
-  font-size: 16px;
-  font-weight: bold;
-  margin-left: 8px;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-}
-
-.add-btn {
-  color: #fff;
-  font-size: 14px;
-  padding: 6px 16px;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
-  background: rgba(255, 255, 255, 0.2);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+    .van-nav-bar__right {
+      .add-btn {
+        color: #fff;
+        font-size: 14px;
+        padding: 6px 16px;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+        background: rgba(255, 255, 255, 0.2);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
 }
 
 /* 标签页 */
@@ -665,9 +639,9 @@ function handleImageError(event) {
 /* 内容区域 */
 .content {
   padding: 12px 16px;
-  padding-top: 120px;
   overflow-y: auto;
-  height: 100%;
+  margin-top: 63px;
+  height: calc(100% - 46px - 63px); /* 减去导航栏和标签页高度 */
 }
 
 .card-list {

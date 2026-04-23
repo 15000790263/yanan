@@ -112,10 +112,7 @@
       :style="{ height: '100%', width: '100%' }"
     >
       <div v-if="detailItem" class="detail-popup">
-        <div class="popup-header">
-          <span class="popup-title">详情</span>
-          <van-icon name="cross" @click="showDetailPopup = false" />
-        </div>
+        <van-nav-bar title="详情" left-arrow @click-left="showDetailPopup = false" />
         <div class="detail-content">
           <div
             v-if="detailItem.imageList && detailItem.imageList.length > 0"
@@ -151,6 +148,7 @@ import {
   Swipe as vanSwipe,
   SwipeItem as vanSwipeItem,
   Popup as vanPopup,
+  NavBar as vanNavBar,
 } from 'vant';
 import dayjs from 'dayjs';
 
@@ -606,27 +604,7 @@ function handleImageError(event) {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #ecf3f7;
-}
-
-.popup-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 20px;
-  background: linear-gradient(135deg, #4a9eff 0%, #2d7fd3 100%);
-  color: #fff;
-  flex-shrink: 0;
-
-  .popup-title {
-    font-size: 17px;
-    font-weight: 600;
-  }
-
-  .van-icon {
-    font-size: 22px;
-    opacity: 0.9;
-  }
+  background: #f0f2f5;
 }
 
 .detail-content {

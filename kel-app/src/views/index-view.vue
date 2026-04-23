@@ -1,24 +1,18 @@
 <template>
   <div class="index-view">
-    <van-config-provider class="config-provider" theme="light">
-      <van-nav-bar
-        class="index-view-title"
-        :title="titleStoreData.title"
-        @click-left="returnBack"
-      />
-      <!-- <button @click="$router.push('/test')">按钮</button> -->
-      <div class="index-view-content" :class="{ 'has-menu': menu.length }">
-        <RouterView></RouterView>
-      </div>
-      <van-tabbar v-if="menu.length" v-model="active" active-color="#2EC192" @change="onChange">
-        <van-tabbar-item v-for="(item, i) in menu" :key="i" :name="item.name">
-          <span>{{ item.text }}</span>
-          <template #icon="props">
-            <img :src="props.active ? item.active : item.inactive" alt="" />
-          </template>
-        </van-tabbar-item>
-      </van-tabbar>
-    </van-config-provider>
+    <van-nav-bar class="index-view-title" :title="titleStoreData.title" @click-left="returnBack" />
+    <!-- <button @click="$router.push('/test')">按钮</button> -->
+    <div class="index-view-content" :class="{ 'has-menu': menu.length }">
+      <RouterView></RouterView>
+    </div>
+    <van-tabbar v-if="menu.length" v-model="active" active-color="#2EC192" @change="onChange">
+      <van-tabbar-item v-for="(item, i) in menu" :key="i" :name="item.name">
+        <span>{{ item.text }}</span>
+        <template #icon="props">
+          <img :src="props.active ? item.active : item.inactive" alt="" />
+        </template>
+      </van-tabbar-item>
+    </van-tabbar>
   </div>
 </template>
 
@@ -112,19 +106,19 @@ function returnBack() {
   height: 100%;
 
   &-title {
-    background: linear-gradient(180deg, #2ec192 0%, #25a0e2 100%);
+    // background: linear-gradient(180deg, #2ec192 0%, #25a0e2 100%);
 
-    :deep(.van-nav-bar__content) {
-      .van-haptics-feedback {
-        .van-badge__wrapper {
-          color: #fff;
-        }
-      }
+    // :deep(.van-nav-bar__content) {
+    //   .van-haptics-feedback {
+    //     .van-badge__wrapper {
+    //       color: #fff;
+    //     }
+    //   }
 
-      .van-nav-bar__title {
-        color: #fff;
-      }
-    }
+    //   .van-nav-bar__title {
+    //     color: #fff;
+    //   }
+    // }
   }
 
   &-content {
