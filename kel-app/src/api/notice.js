@@ -5,7 +5,19 @@ import config from '../config';
 export const getNoticeList = params => service.get(`${config.url}/system/notice/list`, { params });
 
 // 获取通知列表（业务通知）
-export const getBusinessNoticeList = params => service.get(`${config.url}/business/notice/list`, { params });
+export const getBusinessNoticeList = params =>
+  service.get(`${config.url}/business/notice/list`, {
+    params,
+    paramsSerializer: params => {
+      const searchParams = new URLSearchParams();
+      for (const key in params) {
+        if (params[key] !== undefined && params[key] !== null) {
+          searchParams.append(key, params[key]);
+        }
+      }
+      return searchParams.toString();
+    },
+  });
 
 // 新增通知
 export const addNotice = data => service.post(`${config.url}/business/notice`, data);

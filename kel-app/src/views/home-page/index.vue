@@ -241,12 +241,16 @@ onMounted(() => {
 async function fetchBannerList() {
   loading.value = true;
   try {
+    const endTime = dayjs().format('YYYY-MM-DD');
+    const beginTime = dayjs().subtract(1, 'month').format('YYYY-MM-DD');
     const allRows = [];
     for (const type of ['2', '3', '4', '5']) {
       const { data: res } = await getBusinessNoticeList({
         pageNum: 1,
         pageSize: 1000,
         type,
+        ['params[beginTime]']: beginTime,
+        ['params[endTime]']: endTime,
       });
       if (res.code === 200 && res.rows) {
         allRows.push(...res.rows);
