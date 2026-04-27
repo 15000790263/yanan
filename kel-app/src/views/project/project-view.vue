@@ -1,7 +1,7 @@
 <template>
   <div class="home">
     <div class="scroll-content">
-      <HeroHeader />
+      <HeroHeader2 />
       <div class="content-bg">
         <div class="sections-rail">
           <ProgressSection />
@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import HeroHeader from './components/HeroHeader.vue';
+import HeroHeader2 from './components/HeroHeader2.vue';
 import ProgressSection from './components/ProgressSection.vue';
 import SmartBuildSection from './components/SmartBuildSection.vue';
 import BottomNav from './components/BottomNav.vue';
