@@ -58,6 +58,8 @@ const mainMenu = [
 function onDeviceReady() {
   // 检查更新
   checkUpdate();
+
+  screen.orientation.lock('portrait');
 }
 
 onMounted(() => {

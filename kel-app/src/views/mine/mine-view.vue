@@ -26,7 +26,7 @@
 
     <!-- 版本信息 -->
     <div class="mine-version">
-      <!-- <span>APP版本：v{{ appVersion }}</span> -->
+      <span>APP版本：v{{ appVersion }}</span>
     </div>
 
     <!-- 个人资料弹窗 -->
@@ -332,6 +332,18 @@ function handleLogout() {
     clearToken();
     router.replace('/');
   });
+}
+
+onMounted(() => {
+  getAppVersion();
+});
+
+function getAppVersion() {
+  if (window.cordova) {
+    window.cordova.getAppVersion().then(res => {
+      appVersion.value = res;
+    });
+  }
 }
 </script>
 
