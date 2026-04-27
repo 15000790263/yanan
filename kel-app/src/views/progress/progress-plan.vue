@@ -526,50 +526,27 @@ async function handleViewDetail(item) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 56px;
-  padding: 12px 14px;
-  border-radius: 16px;
+  min-width: 52px;
+  padding: 10px 12px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(59, 130, 246, 0.1);
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-
-  // 玻璃光泽效果
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
-    border-radius: 16px 16px 0 0;
-    pointer-events: none;
-  }
+  transition: all 0.25s ease;
 
   .stats-value {
-    font-size: 24px;
-    font-weight: 800;
+    font-size: 20px;
+    font-weight: 700;
     line-height: 1.2;
-    background: linear-gradient(135deg, @gray-700 0%, @gray-600 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    position: relative;
-    z-index: 1;
+    color: @gray-700;
   }
 
   .stats-label {
     font-size: 10px;
     color: @gray-500;
-    margin-top: 4px;
+    margin-top: 2px;
     white-space: nowrap;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    position: relative;
-    z-index: 1;
+    font-weight: 400;
   }
 
   &.active {
@@ -578,36 +555,23 @@ async function handleViewDetail(item) {
   }
 
   .pending {
-    background: none;
-    -webkit-text-fill-color: @status-pending;
+    color: @status-pending;
   }
 
   .in-progress {
-    background: linear-gradient(135deg, @status-progress 0%, @sky-blue-600 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: @status-progress;
   }
 
   .delayed {
-    background: linear-gradient(135deg, @status-delayed 0%, #dc2626 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: @status-delayed;
   }
 
   .completed {
-    background: linear-gradient(135deg, @status-completed 0%, #059669 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: @status-completed;
   }
 
   .delayed-complete {
-    background: linear-gradient(135deg, @status-delayed-complete 0%, #ea580c 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: @status-delayed-complete;
   }
 }
 
@@ -634,27 +598,27 @@ async function handleViewDetail(item) {
     border-color: rgba(59, 130, 246, 0.15);
   }
 
-  // 左侧状态光带
+  // 左侧状态边条
   .card-status-bar {
-    width: 4px;
+    width: 3px;
     flex-shrink: 0;
-    background: linear-gradient(180deg, @gray-300 0%, @gray-400 100%);
+    background: @gray-300;
   }
 
   &.status-1 .card-status-bar {
-    background: linear-gradient(180deg, @gray-300 0%, @gray-400 100%);
+    background: @gray-400;
   }
   &.status-2 .card-status-bar {
-    background: linear-gradient(180deg, @status-delayed 0%, #dc2626);
+    background: @status-delayed;
   }
   &.status-3 .card-status-bar {
-    background: linear-gradient(180deg, @status-progress 0%, @sky-blue-600);
+    background: @status-progress;
   }
   &.status-4 .card-status-bar {
-    background: linear-gradient(180deg, @status-completed 0%, #059669);
+    background: @status-completed;
   }
   &.status-5 .card-status-bar {
-    background: linear-gradient(180deg, @status-delayed-complete 0%, #ea580c);
+    background: @status-delayed-complete;
   }
 
   .card-content {
@@ -670,31 +634,26 @@ async function handleViewDetail(item) {
     margin-bottom: 12px;
   }
 
-  // 序号玻璃球
+  // 序号
   .card-index {
-    width: 26px;
-    height: 26px;
-    background: linear-gradient(135deg, @light-blue-200 0%, @light-blue-100 100%);
-    border: 1px solid @light-blue-300;
+    width: 24px;
+    height: 24px;
+    background: @light-blue-100;
+    border: 1px solid @light-blue-200;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 600;
     color: @primary-blue;
     flex-shrink: 0;
     margin-top: 1px;
-    font-family:
-      'SF Pro Display',
-      -apple-system,
-      sans-serif;
-    border: 1px solid @light-blue-200;
   }
 
   .project-name {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 500;
     color: @gray-700;
     line-height: 1.4;
     flex: 1;
@@ -704,43 +663,42 @@ async function handleViewDetail(item) {
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
-    letter-spacing: -0.2px;
   }
 
-  // 状态徽章 - 精致胶囊
+  // 状态徽章
   .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 10px;
+    padding: 3px 8px;
     border-radius: 20px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     flex-shrink: 0;
     letter-spacing: 0.2px;
 
     &.badge-1 {
-      background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
+      background: @gray-100;
       color: @gray-500;
       border: 1px solid @gray-200;
     }
     &.badge-2 {
-      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      background: #fee2e2;
       color: @status-delayed;
       border: 1px solid #fecaca;
     }
     &.badge-3 {
-      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      background: #e0f2fe;
       color: @status-progress;
       border: 1px solid #bae6fd;
     }
     &.badge-4 {
-      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+      background: #d1fae5;
       color: @status-completed;
       border: 1px solid #a7f3d0;
     }
     &.badge-5 {
-      background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+      background: #ffedd5;
       color: @status-delayed-complete;
       border: 1px solid #fed7aa;
     }
@@ -751,9 +709,211 @@ async function handleViewDetail(item) {
     align-items: center;
     gap: 12px;
     margin-bottom: 12px;
-    padding: 10px 12px;
-    background: linear-gradient(135deg, @light-blue-100 0%, rgba(219, 234, 254, 0.5) 100%);
-    border-radius: 12px;
+    padding: 8px 12px;
+    background: @light-blue-100;
+    border-radius: 10px;
+    border: 1px solid @light-blue-200;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    color: @sky-blue-600;
+    font-weight: 500;
+  }
+
+  .meta-value {
+    font-size: 12px;
+    color: @gray-700;
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .meta-divider {
+    width: 1px;
+    height: 28px;
+    background: @light-blue-300;
+    flex-shrink: 0;
+  }
+
+  // 时间轴
+  .card-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline-dates {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .date-node {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &.start {
+      flex: 1;
+    }
+    &.end {
+      flex: 1;
+      justify-content: flex-end;
+    }
+  }
+
+  .node-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: @gray-300;
+    flex-shrink: 0;
+    border: 2px solid @white;
+  }
+
+  &.status-2 & .node-dot {
+    background: @status-delayed;
+    border-color: @status-delayed;
+  }
+  &.status-3 & .node-dot {
+    background: @status-progress;
+    border-color: @status-progress;
+  }
+  &.status-4 & .node-dot {
+    background: @status-completed;
+    border-color: @status-completed;
+  }
+  &.status-5 & .node-dot {
+    background: @status-delayed-complete;
+    border-color: @status-delayed-complete;
+  }
+
+  .node-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .start .node-info {
+    align-items: flex-start;
+  }
+  .end .node-info {
+    align-items: flex-end;
+  }
+
+  .node-label {
+    font-size: 10px;
+    color: @gray-400;
+    font-weight: 400;
+  }
+
+  .node-value {
+    font-size: 12px;
+    color: @gray-600;
+    font-weight: 500;
+  }
+
+  .timeline-line {
+    flex: 1;
+    height: 1px;
+    background: @light-blue-300;
+    margin: 0 8px;
+    position: relative;
+    top: -4px;
+  }
+
+  // 进度条
+  .timeline-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: @gray-200;
+    border-radius: 4px;
+    overflow: visible;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: @status-progress;
+    transition: width 0.5s ease;
+    position: relative;
+  }
+
+  .progress-glow {
+    display: none;
+  }
+
+  &.status-4 .progress-fill {
+    background: @status-completed;
+  }
+
+  &.status-5 .progress-fill {
+    background: @status-delayed-complete;
+  }
+
+  &.status-2 .progress-fill {
+    background: @status-delayed;
+  }
+
+  .progress-info {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .progress-icon {
+    color: @sky-blue-500;
+  }
+
+  .progress-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: @sky-blue-600;
+    min-width: 38px;
+    text-align: right;
+    letter-spacing: -0.3px;
+  }
+
+  &.status-4 .progress-text,
+  &.status-4 .progress-icon {
+    color: @status-completed;
+  }
+
+  &.status-5 .progress-text,
+  &.status-5 .progress-icon {
+    color: @status-delayed-complete;
+  }
+
+  &.status-2 .progress-text,
+  &.status-2 .progress-icon {
+    color: @status-delayed;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: @light-blue-100;
+    border-radius: 10px;
     border: 1px solid @light-blue-200;
   }
 
@@ -990,42 +1150,11 @@ async function handleViewDetail(item) {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 20px;
-  padding: 18px 18px 16px;
-  margin-bottom: 14px;
-  border: 1px solid rgba(59, 130, 246, 0.08);
-  position: relative;
-  overflow: hidden;
-
-  // 顶部装饰光带
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, @gray-300, @light-blue-300, @gray-300);
-  }
-
-  &.header-1::before {
-    background: linear-gradient(90deg, @gray-300, @gray-400);
-  }
-  &.header-2::before {
-    background: linear-gradient(90deg, @status-delayed, #dc2626);
-  }
-  &.header-3::before {
-    background: linear-gradient(90deg, @status-progress, @sky-blue-600);
-  }
-  &.header-4::before {
-    background: linear-gradient(90deg, @status-completed, #059669);
-  }
-  &.header-5::before {
-    background: linear-gradient(90deg, @status-delayed-complete, #ea580c);
-  }
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.1);
 
   .header-left {
     flex: 1;
@@ -1037,46 +1166,45 @@ async function handleViewDetail(item) {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 20px;
     font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 10px;
+    font-weight: 500;
+    margin-bottom: 8px;
     letter-spacing: 0.2px;
 
     &.badge-1 {
-      background: linear-gradient(135deg, @gray-100, @gray-200);
+      background: @gray-100;
       color: @gray-500;
       border: 1px solid @gray-200;
     }
     &.badge-2 {
-      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      background: #fee2e2;
       color: @status-delayed;
       border: 1px solid #fecaca;
     }
     &.badge-3 {
-      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      background: #e0f2fe;
       color: @status-progress;
       border: 1px solid #bae6fd;
     }
     &.badge-4 {
-      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      background: #d1fae5;
       color: @status-completed;
       border: 1px solid #a7f3d0;
     }
     &.badge-5 {
-      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      background: #ffedd5;
       color: @status-delayed-complete;
       border: 1px solid #fed7aa;
     }
   }
 
   .header-project {
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 600;
     color: @gray-700;
     line-height: 1.4;
-    letter-spacing: -0.3px;
   }
 
   .header-metrics {
@@ -1092,14 +1220,13 @@ async function handleViewDetail(item) {
     justify-content: center;
     min-width: 70px;
     padding: 10px 12px;
-    background: linear-gradient(135deg, @light-blue-100 0%, @white 100%);
-    border-radius: 14px;
-    border: 1px solid @light-blue-200;
+    background: @light-blue-100;
+    border-radius: 12px;
     border: 1px solid @light-blue-200;
 
     .metric-value {
-      font-size: 24px;
-      font-weight: 900;
+      font-size: 20px;
+      font-weight: 700;
       color: @gray-700;
       line-height: 1;
       font-family:
@@ -1124,14 +1251,11 @@ async function handleViewDetail(item) {
     }
 
     &.primary {
-      background: linear-gradient(135deg, @light-blue-200 0%, @light-blue-100 100%);
+      background: @light-blue-200;
       border-color: @light-blue-300;
 
       .metric-value {
-        background: linear-gradient(135deg, @primary-blue 0%, @sky-blue-600 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        color: @primary-blue;
       }
     }
   }
@@ -1139,66 +1263,47 @@ async function handleViewDetail(item) {
 
 // 进度卡
 .detail-progress-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 18px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.1);
 
   .progress-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .progress-title {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     color: @gray-600;
-    letter-spacing: 0.2px;
   }
 
   .progress-value {
-    font-size: 20px;
-    font-weight: 900;
-    font-family:
-      'SF Pro Display',
-      -apple-system,
-      sans-serif;
-    letter-spacing: -0.5px;
+    font-size: 18px;
+    font-weight: 700;
   }
 
   .progress-track {
-    height: 12px;
-    background: linear-gradient(135deg, @gray-100 0%, @gray-200 100%);
-    border-radius: 8px;
+    height: 8px;
+    background: @gray-200;
+    border-radius: 4px;
     overflow: hidden;
-    border: 1px solid @gray-200;
   }
 
   .progress-fill {
     height: 100%;
-    border-radius: 8px;
+    border-radius: 4px;
     transition: width 0.5s ease;
 
-    &.fill-1 {
-      background: linear-gradient(90deg, @status-pending, #7c3aed);
-    }
-    &.fill-2 {
-      background: linear-gradient(90deg, @status-delayed, #dc2626);
-    }
-    &.fill-3 {
-      background: linear-gradient(90deg, @status-progress, @sky-blue-600);
-    }
-    &.fill-4 {
-      background: linear-gradient(90deg, @status-completed, #059669);
-    }
-    &.fill-5 {
-      background: linear-gradient(90deg, @status-delayed-complete, #ea580c);
-    }
+    &.fill-1 { background: @status-pending; }
+    &.fill-2 { background: @status-delayed; }
+    &.fill-3 { background: @status-progress; }
+    &.fill-4 { background: @status-completed; }
+    &.fill-5 { background: @status-delayed-complete; }
   }
 }
 
@@ -1212,11 +1317,10 @@ async function handleViewDetail(item) {
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   color: @gray-600;
-  margin-bottom: 10px;
-  padding: 0 4px;
-  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+  padding: 0 2px;
 
   i {
     color: @primary-blue;
@@ -1229,20 +1333,18 @@ async function handleViewDetail(item) {
 
 // 时间轴卡片
 .timeline-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 18px;
-  padding: 16px 18px;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(59, 130, 246, 0.1);
 
   .timeline-row {
     display: flex;
     align-items: center;
 
     & + .timeline-row {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed @light-blue-200;
     }
   }
@@ -1252,7 +1354,7 @@ async function handleViewDetail(item) {
   }
 
   .time-arrow {
-    padding: 0 10px;
+    padding: 0 8px;
   }
 
   .time-label {
@@ -1261,28 +1363,18 @@ async function handleViewDetail(item) {
     gap: 4px;
     font-size: 10px;
     color: @gray-500;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 700;
-    margin-bottom: 5px;
+    font-weight: 500;
+    margin-bottom: 4px;
   }
 
   .time-value {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     color: @gray-700;
-    font-family:
-      'SF Pro Text',
-      -apple-system,
-      sans-serif;
   }
 
   .planned .time-label i {
     color: @primary-blue;
-  }
-
-  .planned .time-value {
-    color: @gray-700;
   }
 
   .actual .time-label i {
@@ -1299,12 +1391,10 @@ async function handleViewDetail(item) {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 18px;
-  padding: 16px 18px;
-  border: 1px solid rgba(59, 130, 246, 0.08);
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(59, 130, 246, 0.1);
 
   .info-item {
     width: calc(50% - 5px);
@@ -1316,16 +1406,14 @@ async function handleViewDetail(item) {
     .info-label {
       font-size: 10px;
       color: @gray-500;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      font-weight: 700;
-      margin-bottom: 5px;
+      font-weight: 500;
+      margin-bottom: 4px;
     }
 
     .info-value {
-      font-size: 14px;
+      font-size: 13px;
       color: @gray-700;
-      font-weight: 600;
+      font-weight: 400;
       line-height: 1.4;
     }
   }

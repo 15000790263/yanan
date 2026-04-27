@@ -44,122 +44,114 @@
           <h2 class="section-title">杏子川采油厂郝家坪联合站迁建工程</h2>
         </div>
 
-        <!-- 核心数据指标 - Apple 大卡片风格 -->
-        <div class="hero-metrics">
-          <div class="hero-card primary">
-            <div class="hero-card-content">
-              <span class="hero-value">24,063<span class="hero-unit">万元</span></span>
-              <span class="hero-label">总投资额</span>
-            </div>
-            <div class="hero-card-decoration">
-              <svg viewBox="0 0 120 60" fill="none" preserveAspectRatio="none">
-                <path
-                  d="M0 60 Q60 20 120 60"
-                  stroke="rgba(255,255,255,0.15)"
-                  stroke-width="1.5"
-                  fill="none"
-                />
-                <path
-                  d="M0 60 Q60 35 120 60"
-                  stroke="rgba(255,255,255,0.1)"
-                  stroke-width="1"
-                  fill="none"
-                />
-              </svg>
-            </div>
+        <!-- 核心数据指标 - KPI 看板风格 -->
+        <div class="kpi-section">
+          <div class="kpi-item">
+            <svg
+              class="kpi-icon"
+              style="color: #a78bfa"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="2,14 8,8 12,11 18,4" />
+              <polyline points="14,4 18,4 18,8" />
+            </svg>
+            <div class="kpi-label">总投资额</div>
+            <div class="kpi-value">24,063<span class="kpi-unit">万元</span></div>
           </div>
-
-          <div class="hero-card secondary">
-            <div class="hero-card-content">
-              <span class="hero-value"
-                >65<span class="hero-sup">×10⁴</span><span class="hero-unit">t/a</span></span
-              >
-              <span class="hero-label">原油外输规模</span>
-            </div>
-            <div class="hero-card-decoration">
-              <svg viewBox="0 0 120 60" fill="none" preserveAspectRatio="none">
-                <path
-                  d="M0 60 Q60 20 120 60"
-                  stroke="rgba(255,255,255,0.15)"
-                  stroke-width="1.5"
-                  fill="none"
-                />
-                <path
-                  d="M0 60 Q60 35 120 60"
-                  stroke="rgba(255,255,255,0.1)"
-                  stroke-width="1"
-                  fill="none"
-                />
-              </svg>
+          <div class="kpi-divider"></div>
+          <div class="kpi-item">
+            <svg
+              class="kpi-icon"
+              style="color: #38bdf8"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="8" width="4" height="10" rx="1" />
+              <rect x="8" y="4" width="4" height="14" rx="1" />
+              <rect x="14" y="2" width="4" height="16" rx="1" />
+            </svg>
+            <div class="kpi-label">原油外输规模</div>
+            <div class="kpi-value">
+              65<span class="kpi-sup">×10⁴</span><span class="kpi-unit">t/a</span>
             </div>
           </div>
         </div>
 
-        <!-- 详细信息 - 横向卡片 -->
-        <div class="info-row">
-          <div class="info-card">
-            <div class="info-icon-wrap">
+        <!-- 功能模块列表 -->
+        <div class="module-list">
+          <div class="module-item" style="--item-color: #60a5fa">
+            <div class="module-icon-wrap" style="background: rgba(96, 165, 250, 0.12);">
               <svg
-                viewBox="0 0 24 24"
+                class="module-icon"
+                viewBox="0 0 20 20"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                <path d="M2 17l10 5 10-5" />
-                <path d="M2 12l10 5 10-5" />
+                <path d="M10 2L3 6l7 4 7-4-7-4z" />
+                <path d="M3 6v6l7 4 7-4V6" />
               </svg>
             </div>
-            <div class="info-content">
-              <span class="info-title">油处理系统</span>
-              <span class="info-desc">含水原油处理规模 45×10⁴m³/a</span>
+            <div class="module-content">
+              <span class="module-title">油处理系统</span>
+              <span class="module-desc">含水原油处理规模 45×10⁴m³/a</span>
             </div>
           </div>
 
-          <div class="info-card">
-            <div class="info-icon-wrap">
+          <div class="module-item" style="--item-color: #34d399">
+            <div class="module-icon-wrap" style="background: rgba(52, 211, 153, 0.12);">
               <svg
-                viewBox="0 0 24 24"
+                class="module-icon"
+                viewBox="0 0 20 20"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="M4 21V7l8-4 8 4v14" />
-                <path d="M4 21h16" />
-                <path d="M12 11v4" />
-                <path d="M8 7v4" />
-                <path d="M16 7v4" />
+                <path d="M3 17V7l5-3 5 3v10" />
+                <path d="M3 17h14" />
+                <path d="M8 10v3" />
+                <path d="M13 7v6" />
               </svg>
             </div>
-            <div class="info-content">
-              <span class="info-title">管线建设</span>
-              <span class="info-desc">进站油管 13.15km · 外输管线 3.5km · 供气管线 10.5km</span>
+            <div class="module-content">
+              <span class="module-title">管线建设</span>
+              <span class="module-desc">进站油管 13.15km · 外输管线 3.5km · 供气管线 10.5km</span>
             </div>
           </div>
 
-          <div class="info-card">
-            <div class="info-icon-wrap">
+          <div class="module-item" style="--item-color: #fbbf24">
+            <div class="module-icon-wrap" style="background: rgba(251, 191, 36, 0.12);">
               <svg
-                viewBox="0 0 24 24"
+                class="module-icon"
+                viewBox="0 0 20 20"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <circle cx="12" cy="12" r="3" />
+                <circle cx="10" cy="10" r="3" />
                 <path
-                  d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"
+                  d="M10 2v2M10 16v2M4.93 4.93l1.41 1.41M13.66 13.66l1.41 1.41M2 10h2M16 10h2M4.93 15.07l1.41-1.41M13.66 6.34l1.41-1.41"
                 />
               </svg>
             </div>
-            <div class="info-content">
-              <span class="info-title">水处理 & 注水系统</span>
-              <span class="info-desc">处理能力 3600m³/d · 回注能力 3600m³/d</span>
+            <div class="module-content">
+              <span class="module-title">水处理 & 注水系统</span>
+              <span class="module-desc">处理能力 3600m³/d · 回注能力 3600m³/d</span>
             </div>
           </div>
         </div>
@@ -501,219 +493,139 @@ function handleImageError(event) {
   letter-spacing: -0.3px;
 }
 
-/* Apple 风格大卡片 - iOS 毛玻璃风格 */
-.hero-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 24px;
+/* KPI 统计区 */
+.kpi-section {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #eef3ff 0%, #f5f0ff 100%);
+  border-radius: 12px;
+  border: 1px solid #e4e9f7;
 }
 
-.hero-card {
-  position: relative;
-  padding: 20px 16px 18px;
-  border-radius: 16px;
-  overflow: hidden;
-  animation: fadeInScale 0.5s ease-out forwards;
-  opacity: 0;
-  transform: scale(0.95);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+.kpi-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
 }
 
-.hero-card:nth-child(1) {
-  animation-delay: 0.1s;
-}
-.hero-card:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.hero-card:active {
-  transform: scale(0.97);
+.kpi-icon {
+  width: 18px;
+  height: 18px;
+  margin-bottom: 2px;
 }
 
-.hero-card.primary {
-  background: linear-gradient(135deg, #4a9eff 0%, #2563eb 100%);
-  box-shadow:
-    0 2px 8px rgba(74, 144, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  border: 0.5px solid rgba(255, 255, 255, 0.15);
+.kpi-divider {
+  width: 1px;
+  height: 40px;
+  background: #cdd5e0;
+  margin: 0 20px;
+  flex-shrink: 0;
 }
 
-.hero-card.secondary {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-  box-shadow:
-    0 2px 8px rgba(14, 165, 233, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  border: 0.5px solid rgba(255, 255, 255, 0.15);
+.kpi-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7a8f;
+  letter-spacing: 0.2px;
 }
 
-@keyframes fadeInScale {
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.hero-card-content {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-value {
-  display: block;
-  font-size: 26px;
+.kpi-value {
+  font-size: 22px;
   font-weight: 700;
-  color: #fff;
+  color: #1e3a6e;
   font-family:
-    'SF Pro Display',
-    -apple-system,
     'PingFang SC',
+    -apple-system,
     sans-serif;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
   line-height: 1.1;
 }
 
-.hero-unit {
+.kpi-unit {
   font-size: 13px;
   font-weight: 500;
+  color: #5c6a7a;
   margin-left: 2px;
-  opacity: 0.9;
 }
 
-.hero-sup {
-  font-size: 16px;
+.kpi-sup {
+  font-size: 14px;
   font-weight: 600;
+  color: #1e3a6e;
   vertical-align: super;
 }
 
-.hero-label {
-  display: block;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-top: 6px;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-}
-
-.hero-card-decoration {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  pointer-events: none;
-}
-
-.hero-card-decoration svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* 横向信息卡片 - iOS 风格 */
-.info-row {
+/* 功能模块列表 */
+.module-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 18px;
 }
 
-.info-card {
+.module-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 14px;
-  border: 0.5px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  animation: fadeInUp 0.4s ease-out forwards;
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 10px;
+  border-left: 3px solid var(--item-color);
 }
 
-.info-card:nth-child(1) {
-  animation-delay: 0.3s;
-}
-.info-card:nth-child(2) {
-  animation-delay: 0.4s;
-}
-.info-card:nth-child(3) {
-  animation-delay: 0.5s;
-}
-
-.info-card:active {
-  background: rgba(240, 248, 255, 0.8);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.info-icon-wrap {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
+.module-icon-wrap {
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #4a9eff 0%, #2d7fd3 100%);
   border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(74, 144, 255, 0.3);
+  flex-shrink: 0;
 }
 
-.info-icon-wrap svg {
+.module-icon {
   width: 18px;
   height: 18px;
-  color: #fff;
+  color: var(--item-color);
 }
 
-.info-content {
+.module-content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
-.info-title {
+.module-title {
   font-size: 13px;
   font-weight: 600;
-  color: #1a1a2e;
+  color: #1e3a6e;
 }
 
-.info-desc {
-  font-size: 11px;
-  color: #6b7a8a;
-  line-height: 1.4;
+.module-desc {
+  font-size: 12px;
+  color: #6b7a8f;
+  line-height: 1.5;
 }
 
-/* 底部备注 - iOS 风格 */
+/* 底部备注 */
 .project-note {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
   padding: 12px 14px;
-  background: rgba(74, 144, 255, 0.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 12px;
-  border: 0.5px solid rgba(74, 144, 255, 0.12);
-  animation: fadeIn 0.4s ease-out 0.6s forwards;
+  background: linear-gradient(135deg, #eef3ff 0%, #edf2fa 100%);
+  border-radius: 10px;
+  border: 1px solid #cdd8f5;
+  animation: fadeIn 0.4s ease-out 0.2s forwards;
   opacity: 0;
   font-size: 12px;
-  color: #5a6a7a;
+  color: #474e67;
   line-height: 1.6;
 }
 
@@ -721,7 +633,7 @@ function handleImageError(event) {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  color: #4a9eff;
+  color: #3b82f6;
   margin-top: 1px;
 }
 
