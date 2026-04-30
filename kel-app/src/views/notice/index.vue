@@ -23,7 +23,13 @@
     <!-- 内容区域 -->
     <div class="content">
       <!-- 公告列表 -->
-      <div v-if="cardList.length > 0" class="card-list">
+      <van-list
+        v-model:loading="loading"
+        :finished="listFinished"
+        :immediate-check="false"
+        finished-text="没有更多了"
+        @load="onLoadMore"
+      >
         <div
           v-for="(item, index) in cardList"
           :key="index"
@@ -32,7 +38,7 @@
         >
           <div class="card-content-wrap">
             <div class="card-header">
-              <span v-if="activeTab === 'notice'" class="card-type" :class="'type-' + item.type">{{
+              <span v-if="item.type" class="card-type" :class="'type-' + item.type">{{
                 getTypeLabel(item.type)
               }}</span>
               <span class="card-time">{{ formatDate(item.time) }}</span>
@@ -51,11 +57,7 @@
           </div>
         </div>
         <van-empty v-if="!loading && cardList.length === 0" description="暂无数据" />
-      </div>
-      <!-- 其他标签 -->
-      <div v-else class="empty-wrap">
-        <van-empty description="暂无数据" />
-      </div>
+      </van-list>
     </div>
 
     <!-- 新增弹窗 -->
@@ -65,6 +67,10 @@
           <span class="popup-title">新增通知</span>
           <van-icon name="cross" @click="showAddPopup = false" />
         </div>
+        <van-tabs v-model:active="addFormCategory" shrink>
+          <van-tab title="公告" name="notice" />
+          <van-tab title="晨会" name="meeting" />
+        </van-tabs>
         <div class="popup-form">
           <van-form @submit="handleSubmit">
             <van-cell-group>
@@ -76,6 +82,7 @@
                 :rules="[{ required: true, message: '请输入标题' }]"
               />
               <van-field
+                v-if="addFormCategory === 'notice'"
                 v-model="addForm.type"
                 is-link
                 readonly
@@ -141,12 +148,12 @@
                 </template>
               </van-field>
             </van-cell-group>
+            <div class="popup-footer">
+              <van-button round block type="primary" native-type="submit" :loading="submitLoading">
+                提交
+              </van-button>
+            </div>
           </van-form>
-        </div>
-        <div class="popup-footer">
-          <van-button round block type="primary" native-type="submit" :loading="submitLoading">
-            提交
-          </van-button>
         </div>
       </div>
     </van-popup>
@@ -184,12 +191,9 @@
           <h2 class="detail-title">{{ detailItem.title }}</h2>
           <!-- 信息标签 -->
           <div class="detail-info">
-            <span
-              v-if="activeTab === 'notice'"
-              class="detail-type"
-              :class="'type-' + detailItem.type"
-              >{{ getTypeLabel(detailItem.type) }}</span
-            >
+            <span v-if="detailItem.type" class="detail-type" :class="'type-' + detailItem.type">{{
+              getTypeLabel(detailItem.type)
+            }}</span>
             <span class="detail-time">{{ formatDate(detailItem.time) }}</span>
           </div>
           <!-- 内容 -->
@@ -201,7 +205,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import dayjs from 'dayjs';
 import { getBusinessNoticeList, addNotice, batchUpload, getFileInfo } from '@/api/notice';
@@ -220,6 +224,9 @@ import {
   Button as vanButton,
   Picker as vanPicker,
   NavBar as vanNavBar,
+  Tabs as vanTabs,
+  Tab as vanTab,
+  List as vanList,
 } from 'vant';
 import { useDict } from '@/utils/dict';
 import config from '@/config';
@@ -227,16 +234,22 @@ import { getMedia } from '@/utils/media';
 
 const router = useRouter();
 
-const activeTab = ref('notice');
+const activeTab = ref('');
 
-// 初始化加载公告列表
+// 初始化
 onMounted(() => {
-  fetchNoticeListByTypes(['2', '3', '4', '5']);
+  const secondCategory = notice_announcement_category.value?.[1];
+  if (secondCategory) {
+    activeTab.value = secondCategory.value;
+    // 初始加载第一页
+    fetchNoticeListByCategory(secondCategory.value);
+  }
 });
 const cardList = ref([]);
 const loading = ref(false);
+const listFinished = ref(false);
 const pageNum = ref(1);
-const pageSize = ref(1000);
+const pageSize = ref(10);
 
 // 新增弹窗相关
 const showAddPopup = ref(false);
@@ -244,6 +257,9 @@ const submitLoading = ref(false);
 const showTypePicker = ref(false);
 const showDetailPopup = ref(false);
 const detailItem = ref(null);
+
+// 新增表单分类：notice=公告(2)，meeting=晨会(3)
+const addFormCategory = ref('notice');
 
 const addForm = ref({
   title: '',
@@ -253,6 +269,36 @@ const addForm = ref({
   content: '',
   imageFiles: [], // 上传组件绑定的文件数组
   fileIds: [], // 上传后的文件ID数组
+});
+
+// 切换Tab时重置所有填入的内容
+watch(addFormCategory, () => {
+  addForm.value.title = '';
+  addForm.value.type = '';
+  addForm.value.typeValue = '';
+  addForm.value.content = '';
+  // 清理图片blobUrl
+  addForm.value.imageFiles.forEach(f => {
+    if (f.blobUrl) URL.revokeObjectURL(f.blobUrl);
+  });
+  addForm.value.imageFiles = [];
+  addForm.value.fileIds = [];
+});
+
+// 弹窗关闭时重置表单
+watch(showAddPopup, val => {
+  if (!val) {
+    addFormCategory.value = 'notice';
+    addForm.value = {
+      title: '',
+      type: '',
+      typeValue: '',
+      publishDate: getCurrentDateTime(),
+      content: '',
+      imageFiles: [],
+      fileIds: [],
+    };
+  }
 });
 
 // 获取当前时间格式化字符串
@@ -267,16 +313,22 @@ function formatDate(dateStr) {
 }
 
 // 获取字典数据
-const { notice_announcement_announcement_type } = useDict('notice_announcement_announcement_type');
+const { notice_announcement_announcement_type, notice_announcement_category } = useDict(
+  'notice_announcement_announcement_type',
+  'notice_announcement_category'
+);
 
-// 标签页映射
-// 固定标签页
-const tabs = ref([
-  { name: '待办', key: 'todo', badge: 0 },
-  { name: '公告', key: 'notice', badge: 0 },
-  { name: '晨会', key: 'meeting', badge: 0 },
-  { name: '规章', key: 'regulation', badge: 0 },
-]);
+// 标签页 - 全部从字典获取
+const tabs = computed(() => {
+  return (
+    notice_announcement_category.value?.map(item => ({
+      name: item.label,
+      key: item.value,
+      category: item.value,
+      badge: 0,
+    })) || []
+  );
+});
 
 // 类型选择器列
 const typeColumns = computed(() => {
@@ -289,26 +341,46 @@ const typeColumns = computed(() => {
   return [];
 });
 
-// 获取通知列表
-async function fetchNoticeList() {
+// 切换标签
+function switchTab(key) {
+  activeTab.value = key;
+  pageNum.value = 1;
+  listFinished.value = false;
+  cardList.value = [];
+  // 切换tab时主动加载
+  onLoadMore();
+}
+
+// 加载更多
+function onLoadMore() {
+  if (listFinished.value) {
+    loading.value = false;
+    return;
+  }
   loading.value = true;
-  showLoadingToast({ message: '加载中...', forbidClick: true });
+  fetchNoticeListByCategory(activeTab.value);
+}
+
+// 根据category查询通知列表
+async function fetchNoticeListByCategory(category) {
   try {
+    if (pageNum.value === 1) {
+      showLoadingToast({ message: '加载中...', forbidClick: true });
+    }
     const { data: res } = await getBusinessNoticeList({
       pageNum: pageNum.value,
       pageSize: pageSize.value,
-      type: '1', // 晨会 type=1
+      category: category,
     });
+    loading.value = false;
 
-    console.log('获取通知列表', res);
     if (res.code === 200) {
-      cardList.value = res.rows.map(item => {
+      const newList = (res.rows || []).map(item => {
         // 处理图片地址
         let imageList = [];
         if (item.files) {
           const fileArr = item.files.split(';');
           imageList = fileArr.map(url => {
-            // 如果已经是完整URL则直接返回，否则拼接fileUrl
             if (url.startsWith('http')) return url;
             return config.fileUrl + url;
           });
@@ -331,31 +403,29 @@ async function fetchNoticeList() {
           }),
         };
       });
+      // 分页追加：第一页替换，后续追加
+      if (pageNum.value === 1) {
+        cardList.value = newList;
+      } else {
+        cardList.value.push(...newList);
+      }
+      // 判断是否加载完成
+      if (newList.length < pageSize.value) {
+        listFinished.value = true;
+      }
+      pageNum.value++;
     } else {
       showToast(res.msg || '获取列表失败');
     }
   } catch (error) {
+    loading.value = false;
     showToast('获取列表失败');
   } finally {
     closeToast();
-    loading.value = false;
   }
 }
 
-// 切换标签
-function switchTab(key) {
-  activeTab.value = key;
-  pageNum.value = 1;
-  if (key === 'todo' || key === 'regulation') {
-    cardList.value = [];
-  } else if (key === 'meeting') {
-    fetchNoticeList(); // 单个类型
-  } else if (key === 'notice') {
-    fetchNoticeListByTypes(['2', '3', '4', '5']); // 多个类型
-  }
-}
-
-// 查询多个类型的通知列表
+// 查询多个类型的通知列表（已废弃）
 async function fetchNoticeListByTypes(types) {
   loading.value = true;
   showLoadingToast({ message: '加载中...', forbidClick: true });
@@ -420,15 +490,11 @@ function openDetailPopup(item) {
   showDetailPopup.value = true;
 }
 
-// 根据type获取类型标签
+// 根据type获取类型标签，从字典动态获取
 function getTypeLabel(type) {
-  const typeMap = {
-    2: '业主通知',
-    3: '工作检查',
-    4: '施工图文',
-    5: '监理检查',
-  };
-  return typeMap[type] || '通知';
+  if (!type || !notice_announcement_announcement_type.value) return '通知';
+  const item = notice_announcement_announcement_type.value.find(i => i.value == type);
+  return item ? item.label : '通知';
 }
 
 // 类型选择确认
@@ -495,9 +561,16 @@ async function handleSubmit() {
       filesStr = fileNames.join(';');
     }
 
+    // 根据Tab设置category和type
+    const categoryMap = { notice: '2', meeting: '3' };
+    const category = categoryMap[addFormCategory.value];
+    // 晨会时type默认传"1"，公告时使用选择的typeValue
+    const type = addFormCategory.value === 'meeting' ? '1' : addForm.value.typeValue;
+
     const params = {
       title: addForm.value.title,
-      type: addForm.value.typeValue,
+      category: category,
+      type: type,
       publishDate: addForm.value.publishDate,
       content: addForm.value.content,
       files: filesStr,
@@ -518,8 +591,11 @@ async function handleSubmit() {
         imageFiles: [],
         fileIds: [],
       };
-      // 刷新列表
-      fetchNoticeList();
+      // 刷新列表（从第一页开始）
+      if (activeTab.value) {
+        pageNum.value = 1;
+        fetchNoticeListByCategory(activeTab.value);
+      }
     } else {
       showToast(res.msg || '提交失败');
     }
@@ -665,6 +741,11 @@ function handleImageError(event) {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   height: 120px;
   cursor: pointer;
+  margin-bottom: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .card-content-wrap {
@@ -856,6 +937,32 @@ function handleImageError(event) {
   .van-icon {
     font-size: 22px;
     opacity: 0.9;
+  }
+}
+
+/* 新增弹窗中的tabs */
+.add-popup {
+  :deep(.van-tabs) {
+    background: #fff;
+    padding: 12px 16px;
+
+    .van-tabs__nav {
+      background: transparent;
+    }
+
+    .van-tabs__line {
+      background: #4a9eff;
+    }
+
+    .van-tab {
+      font-size: 17px;
+      color: #666;
+    }
+
+    .van-tab--active {
+      color: #4a9eff;
+      font-weight: 600;
+    }
   }
 }
 
