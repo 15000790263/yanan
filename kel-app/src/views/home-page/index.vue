@@ -22,7 +22,7 @@
             @click="openDetailPopup(item)"
           >
             <div class="banner-item">
-              <img :src="item.imageList[0]" alt="" @error="handleImageError" />
+              <img :src="item.smallImageList[0]" alt="" @error="handleImageError" />
               <div class="banner-overlay">
                 <div class="banner-header">
                   <span class="banner-type" :class="'type-' + item.type">{{
@@ -89,7 +89,7 @@
         <!-- 功能模块列表 -->
         <div class="module-list">
           <div class="module-item" style="--item-color: #60a5fa">
-            <div class="module-icon-wrap" style="background: rgba(96, 165, 250, 0.12);">
+            <div class="module-icon-wrap" style="background: rgba(96, 165, 250, 0.12)">
               <svg
                 class="module-icon"
                 viewBox="0 0 20 20"
@@ -110,7 +110,7 @@
           </div>
 
           <div class="module-item" style="--item-color: #34d399">
-            <div class="module-icon-wrap" style="background: rgba(52, 211, 153, 0.12);">
+            <div class="module-icon-wrap" style="background: rgba(52, 211, 153, 0.12)">
               <svg
                 class="module-icon"
                 viewBox="0 0 20 20"
@@ -133,7 +133,7 @@
           </div>
 
           <div class="module-item" style="--item-color: #fbbf24">
-            <div class="module-icon-wrap" style="background: rgba(251, 191, 36, 0.12);">
+            <div class="module-icon-wrap" style="background: rgba(251, 191, 36, 0.12)">
               <svg
                 class="module-icon"
                 viewBox="0 0 20 20"
@@ -234,48 +234,41 @@ async function fetchBannerList() {
   loading.value = true;
   try {
     const endTime = dayjs().format('YYYY-MM-DD');
-    const beginTime = dayjs().subtract(1, 'month').format('YYYY-MM-DD');
-    const allRows = [];
-    for (const type of ['2', '3', '4', '5']) {
-      const { data: res } = await getBusinessNoticeList({
-        pageNum: 1,
-        pageSize: 1000,
-        type,
-        ['params[beginTime]']: beginTime,
-        ['params[endTime]']: endTime,
-      });
-      if (res.code === 200 && res.rows) {
-        allRows.push(...res.rows);
-      }
-    }
-    allRows.sort(
-      (a, b) => new Date(b.publishDate || b.createTime) - new Date(a.publishDate || b.createTime)
-    );
-    bannerList.value = allRows.map(item => {
-      let imageList = [];
-      if (item.files) {
-        const fileArr = item.files.split(';');
-        imageList = fileArr.map(url => {
-          if (url.startsWith('http')) return url;
-          return config.fileUrl + url;
-        });
-      }
-      return {
-        id: item.id,
-        title: item.title,
-        content: item.content,
-        time: item.publishDate || item.createTime,
-        type: item.type,
-        imageList: imageList,
-        smallImageList: imageList.map(url => {
-          if (url.includes('_thumb.')) {
-            return url;
-          } else {
-            return url.replace(/(\.\w+)$/, '_thumb$1');
-          }
-        }),
-      };
+    const beginTime = dayjs().subtract(10, 'day').format('YYYY-MM-DD');
+    const { data: res } = await getBusinessNoticeList({
+      pageNum: 1,
+      pageSize: 10,
+      category: '2',
+      ['params[beginTime]']: beginTime,
+      ['params[endTime]']: endTime,
     });
+    if (res.code === 200) {
+      bannerList.value = (res.rows || []).map(item => {
+        let imageList = [];
+        if (item.files) {
+          const fileArr = item.files.split(';');
+          imageList = fileArr.map(url => {
+            if (url.startsWith('http')) return url;
+            return config.fileUrl + url;
+          });
+        }
+        return {
+          id: item.id,
+          title: item.title,
+          content: item.content,
+          time: item.publishDate || item.createTime,
+          type: item.type,
+          imageList: imageList,
+          smallImageList: imageList.map(url => {
+            if (url.includes('_thumb.')) {
+              return url;
+            } else {
+              return url.replace(/(\.\w+)$/, '_thumb$1');
+            }
+          }),
+        };
+      });
+    }
   } catch (error) {
     console.error('获取轮播数据失败', error);
   } finally {
