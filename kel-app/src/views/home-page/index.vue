@@ -208,6 +208,7 @@ import { ref, onMounted } from 'vue';
 import HeroHeader from './components/HeroHeader.vue';
 import { getBusinessNoticeList } from '@/api/notice';
 import config from '@/config';
+import { useDict } from '@/utils/dict';
 import {
   showImagePreview,
   Swipe as vanSwipe,
@@ -220,6 +221,9 @@ import dayjs from 'dayjs';
 defineOptions({
   name: 'HomePage',
 });
+
+// 获取字典数据
+const { notice_announcement_announcement_type } = useDict('notice_announcement_announcement_type');
 
 const bannerList = ref([]);
 const loading = ref(true);
@@ -295,13 +299,9 @@ function formatDate(dateStr) {
 }
 
 function getTypeLabel(type) {
-  const typeMap = {
-    2: '业主通知',
-    3: '工作检查',
-    4: '施工图文',
-    5: '监理检查',
-  };
-  return typeMap[type] || '通知';
+  if (!type || !notice_announcement_announcement_type.value) return '通知';
+  const item = notice_announcement_announcement_type.value.find(i => i.value == type);
+  return item ? item.label : '通知';
 }
 
 function handleImageError(event) {
