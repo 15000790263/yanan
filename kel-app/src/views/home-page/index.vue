@@ -243,31 +243,33 @@ async function fetchBannerList() {
       ['params[endTime]']: endTime,
     });
     if (res.code === 200) {
-      bannerList.value = (res.rows || []).map(item => {
-        let imageList = [];
-        if (item.files) {
-          const fileArr = item.files.split(';');
-          imageList = fileArr.map(url => {
-            if (url.startsWith('http')) return url;
-            return config.fileUrl + url;
-          });
-        }
-        return {
-          id: item.id,
-          title: item.title,
-          content: item.content,
-          time: item.publishDate || item.createTime,
-          type: item.type,
-          imageList: imageList,
-          smallImageList: imageList.map(url => {
-            if (url.includes('_thumb.')) {
-              return url;
-            } else {
-              return url.replace(/(\.\w+)$/, '_thumb$1');
-            }
-          }),
-        };
-      });
+      bannerList.value = (res.rows || [])
+        .filter(item => item.files)
+        .map(item => {
+          let imageList = [];
+          if (item.files) {
+            const fileArr = item.files.split(';');
+            imageList = fileArr.map(url => {
+              if (url.startsWith('http')) return url;
+              return config.fileUrl + url;
+            });
+          }
+          return {
+            id: item.id,
+            title: item.title,
+            content: item.content,
+            time: item.publishDate || item.createTime,
+            type: item.type,
+            imageList: imageList,
+            smallImageList: imageList.map(url => {
+              if (url.includes('_thumb.')) {
+                return url;
+              } else {
+                return url.replace(/(\.\w+)$/, '_thumb$1');
+              }
+            }),
+          };
+        });
     }
   } catch (error) {
     console.error('获取轮播数据失败', error);
