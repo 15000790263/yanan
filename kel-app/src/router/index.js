@@ -816,6 +816,12 @@ const router = createRouter({
           meta: { title: '项目进度', isBack: false },
           component: () => import('../views/h5/project_progress/index.vue'),
         },
+        {
+          path: 'material_situation',
+          name: 'material_situation',
+          meta: { title: '物资情况', isBack: false },
+          component: () => import('../views/h5/material_situation/index.vue'),
+        },
       ],
     },
   ],
