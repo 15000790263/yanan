@@ -22,25 +22,25 @@
         </h3>
         <div class="stats-row">
           <div class="stat-item">
-            <div class="stat-value text-accent-cyan">42</div>
+            <div class="stat-value text-accent-cyan">8</div>
             <div class="stat-label">管理人员</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value text-accent-green">316</div>
+            <div class="stat-value text-accent-green">95</div>
             <div class="stat-label">施工人员</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value text-accent-orange">58</div>
+            <div class="stat-value text-accent-orange">13</div>
             <div class="stat-label">特殊作业人员</div>
           </div>
         </div>
         <div class="stats-row mt-3">
           <div class="stat-item">
-            <div class="stat-value text-accent-blue">416</div>
+            <div class="stat-value text-accent-blue">116</div>
             <div class="stat-label">当前在场总人数</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value text-accent-green">98.2%</div>
+            <div class="stat-value text-accent-green">100%</div>
             <div class="stat-label">人员到岗率</div>
           </div>
         </div>
@@ -197,9 +197,9 @@ import { ref, onMounted } from 'vue';
 import * as echarts from 'echarts';
 
 const sectionPersonnel = ref([
-  { name: '一标段 - 土方及生活区', total: 128, manager: 16, worker: 98, special: 14 },
-  { name: '二标段 - 数字化及生产区', total: 185, manager: 18, worker: 132, special: 35 },
-  { name: '三标段 - 站外工程', total: 103, manager: 8, worker: 86, special: 9 },
+  { name: '一标段 - 土方及生活区', total: 30, manager: 0, worker: 26, special: 4 },
+  { name: '二标段 - 数字化及生产区', total: 27, manager: 0, worker: 27, special: 0 },
+  { name: '三标段 - 站外工程', total: 50, manager: 8, worker: 42, special: 0 },
 ]);
 
 const trainingList = ref([
@@ -213,7 +213,7 @@ const functions = ref([
     name: '人员进场记录',
     icon: 'upgrade',
     class: 'rotate-90',
-    count: '累计: 428条',
+    count: '累计: 116条',
     color: 'cyan',
   },
   { name: '三级安全教育', icon: 'shield-o', count: '覆盖率: 100%', color: 'green' },
@@ -267,9 +267,9 @@ function initCharts() {
         },
         emphasis: { label: { show: true, fontSize: 14, fontWeight: 'bold' } },
         data: [
-          { value: 42, name: '管理人员', itemStyle: { color: '#2563eb' } },
-          { value: 316, name: '施工人员', itemStyle: { color: '#16a34a' } },
-          { value: 58, name: '特殊作业', itemStyle: { color: '#f97316' } },
+          { value: 8, name: '管理人员', itemStyle: { color: '#2563eb' } },
+          { value: 95, name: '施工人员', itemStyle: { color: '#16a34a' } },
+          { value: 13, name: '特殊作业', itemStyle: { color: '#f97316' } },
         ],
       },
     ],

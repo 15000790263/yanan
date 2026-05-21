@@ -49,9 +49,14 @@
         <div class="progress-section">
           <div class="progress-header">
             <span class="progress-label">整体完成率</span>
-            <span class="progress-value cyan">23%</span>
+            <span class="progress-value cyan"> 22.35%</span>
           </div>
-          <van-progress :percentage="23" :stroke-width="8" color="#06b6d4" track-color="#e5e7eb" />
+          <van-progress
+            :percentage="22.35"
+            :stroke-width="8"
+            color="#06b6d4"
+            track-color="#e5e7eb"
+          />
         </div>
       </div>
 
@@ -81,10 +86,10 @@
           <div class="bid-progress">
             <div class="progress-header">
               <span class="progress-label">完成进度</span>
-              <span class="progress-value cyan">42%</span>
+              <span class="progress-value cyan">19.64%</span>
             </div>
             <van-progress
-              :percentage="42"
+              :percentage="19.64"
               :stroke-width="6"
               color="#2563eb"
               track-color="#e5e7eb"
@@ -111,10 +116,10 @@
           <div class="bid-progress">
             <div class="progress-header">
               <span class="progress-label">完成进度</span>
-              <span class="progress-value cyan">18%</span>
+              <span class="progress-value cyan">15.27%</span>
             </div>
             <van-progress
-              :percentage="18"
+              :percentage="15.27"
               :stroke-width="6"
               color="#06b6d4"
               track-color="#e5e7eb"
@@ -141,9 +146,14 @@
           <div class="bid-progress">
             <div class="progress-header">
               <span class="progress-label">完成进度</span>
-              <span class="progress-value green">8%</span>
+              <span class="progress-value green">29%</span>
             </div>
-            <van-progress :percentage="8" :stroke-width="6" color="#16a34a" track-color="#e5e7eb" />
+            <van-progress
+              :percentage="29.0"
+              :stroke-width="6"
+              color="#16a34a"
+              track-color="#e5e7eb"
+            />
           </div>
         </div>
       </div>
@@ -298,7 +308,7 @@ function initChart() {
       {
         name: '完成率',
         type: 'bar',
-        data: [42, 18, 8],
+        data: [19.64, 15.27, 29.0],
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: '#2563eb' },

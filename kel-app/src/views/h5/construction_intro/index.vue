@@ -111,7 +111,7 @@
         <div class="bid-row">
           <van-icon name="chart-trending-o" class="icon-green" />
           <span class="label">当前进度：</span>
-          <span class="value green">85%</span>
+          <span class="value green">19.64%</span>
         </div>
       </div>
 
@@ -129,7 +129,7 @@
       </div>
 
       <van-progress
-        :percentage="85"
+        :percentage="19.64"
         :stroke-width="8"
         color="#10b981"
         track-color="#e5e7eb"
@@ -159,7 +159,7 @@
         <div class="bid-row">
           <van-icon name="chart-trending-o" class="icon-green" />
           <span class="label">当前进度：</span>
-          <span class="value green">62%</span>
+          <span class="value green">15.27%</span>
         </div>
       </div>
 
@@ -180,7 +180,7 @@
       </div>
 
       <van-progress
-        :percentage="62"
+        :percentage="15.27"
         :stroke-width="8"
         color="#2563eb"
         track-color="#e5e7eb"
@@ -210,7 +210,7 @@
         <div class="bid-row">
           <van-icon name="chart-trending-o" class="icon-green" />
           <span class="label">当前进度：</span>
-          <span class="value green">45%</span>
+          <span class="value green">29.0%</span>
         </div>
       </div>
 
@@ -229,7 +229,7 @@
       </div>
 
       <van-progress
-        :percentage="45"
+        :percentage="29.0"
         :stroke-width="8"
         color="#2563eb"
         track-color="#e5e7eb"

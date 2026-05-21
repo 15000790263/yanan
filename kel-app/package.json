@@ -39,6 +39,7 @@
     "lodash-es": "^4.17.21",
     "overlayscrollbars": "^2.8.0",
     "overlayscrollbars-vue": "^0.5.6",
+    "pdfjs-dist": "^3.11.174",
     "pinia": "^2.1.7",
     "pinia-plugin-persistedstate": "^3.2.1",
     "recordrtc": "^5.6.2",

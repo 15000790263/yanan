@@ -53,7 +53,7 @@
               {{ node.date }}
             </p>
             <div class="timeline-card-content">
-              <p>{{ node.description }}</p>
+              <p v-html="node.description"></p>
             </div>
             <div class="timeline-card-unit">
               <van-icon name="location" size="12" class="unit-icon" />
@@ -100,13 +100,123 @@
 
 <script setup>
 import { ref } from 'vue';
+import * as pdfjsLib from 'pdfjs-dist';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
+
+const pdfFiles = {
+  0: '../assets/pdf/关于油田公司杏子川采油厂郝家坪联合站搬迁立项的批复(3).pdf',
+  1: '../assets/pdf/郝家坪联合站迁建工程项目建议书的批复.pdf',
+  2: '../assets/pdf/延长油田股份有限公司杏子川采油厂郝家坪联合站迁建工程可行性研究报告审查批复意见.pdf',
+  3: '../assets/pdf/郝家坪联合站迁建工程初步设计审查批复意见.pdf',
+  4: '../assets/pdf/郝家坪联合站迁建工程建设用地的批复(陕政土批〔2025〕47号).pdf',
+  5: '../assets/pdf/11.1林地、草地批复.pdf',
+  6: '../assets/pdf/杏子川采油厂郝家坪联合站迁建工程-土方、生活区部分施工许可证.pdf',
+  7: '../assets/pdf/文件_陕西省林业局.pdf',
+};
+
+// 将 openPdf 暴露到 window 以便 HTML onclick 调用
+window.openPdf = async index => {
+  const path = pdfFiles[index];
+  if (!path) return;
+
+    const basePath = window.location.pathname.replace(/[^/]*$/, '') + 'assets/pdf/';
+  const filename = path.split('/').pop();
+  const url = basePath + filename;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'pdf-overlay';
+  overlay.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #525659;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+  `;
+
+  const container = document.createElement('div');
+  container.style.cssText =
+    'flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center;';
+
+  const pageInfo = document.createElement('div');
+  pageInfo.style.cssText = `
+    padding: 8px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+  `;
+
+  const closeBtn = document.createElement('div');
+  closeBtn.innerHTML = '✕ 关闭';
+  closeBtn.style.cssText = `
+    padding: 12px 20px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+    font-size: 16px;
+    cursor: pointer;
+  `;
+  closeBtn.onclick = () => document.body.removeChild(overlay);
+
+  overlay.appendChild(container);
+  overlay.appendChild(pageInfo);
+  overlay.appendChild(closeBtn);
+  document.body.appendChild(overlay);
+
+  try {
+    const response = await fetch(url);
+    const data = await response.arrayBuffer();
+
+    const loadingTask = pdfjsLib.getDocument({ data });
+    const pdf = await loadingTask.promise;
+    const totalPages = pdf.numPages;
+    let currentPage = 1;
+
+    const renderPage = async pageNum => {
+      container.innerHTML = '';
+      const page = await pdf.getPage(pageNum);
+      const screenWidth = window.innerWidth;
+      const baseViewport = page.getViewport({ scale: 1 });
+      const scale = screenWidth / baseViewport.width;
+      const viewport = page.getViewport({ scale });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.style.cssText = 'display: block;';
+      container.appendChild(canvas);
+
+      pageInfo.innerHTML = `${pageNum} / ${totalPages} 页`;
+
+      const context = canvas.getContext('2d');
+      await page.render({ canvasContext: context, viewport }).promise;
+    };
+
+    // 点击画布翻页
+    container.onclick = () => {
+      currentPage = currentPage >= totalPages ? 1 : currentPage + 1;
+      renderPage(currentPage);
+    };
+
+    await renderPage(currentPage);
+  } catch (e) {
+    console.error('PDF 加载失败', e);
+    alert('PDF 加载失败: ' + url);
+    if (document.body.contains(overlay)) document.body.removeChild(overlay);
+  }
+};
 
 const approvalNodes = ref([
   {
     title: '项目立项批复',
     date: '2020年8月27日',
     description:
-      '陕西延长石油（集团）有限责任公司《关于油田公司杏子川采油厂郝家坪联合站搬迁立项的批复》（陕油安发〔2020〕42号）',
+      '陕西延长石油（集团）有限责任公司<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(0)">《关于油田公司杏子川采油厂郝家坪联合站搬迁立项的批复》（陕油安发〔2020〕42号）</a>',
     unit: '陕西延长石油（集团）有限责任公司',
     status: 'completed',
   },
@@ -114,7 +224,7 @@ const approvalNodes = ref([
     title: '项目建议书批复',
     date: '2021年6月11日',
     description:
-      '延长油田股份有限公司《延长油田股份有限公司关于杏子川采油厂郝家坪联合站迁建工程项目建议书的批复》（延油发〔2021〕96号）',
+      '延长油田股份有限公司<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(1)">《延长油田股份有限公司关于杏子川采油厂郝家坪联合站迁建工程项目建议书的批复》（延油发〔2021〕96号）</a>',
     unit: '延长油田股份有限公司',
     status: 'completed',
   },
@@ -122,7 +232,7 @@ const approvalNodes = ref([
     title: '可行性研究报告批复',
     date: '2022年3月14日',
     description:
-      '油田公司投资管理部《延长油田股份有限公司杏子川采油厂郝家坪联合站迁建工程可行性研究报告审查批复意见》（延油投函（2022）12号）',
+      '油田公司投资管理部<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(2)">《延长油田股份有限公司杏子川采油厂郝家坪联合站迁建工程可行性研究报告审查批复意见》（延油投函（2022）12号）</a>',
     unit: '延长油田股份有限公司投资管理部',
     status: 'completed',
   },
@@ -130,7 +240,7 @@ const approvalNodes = ref([
     title: '初步设计审查批复',
     date: '2024年3月28日',
     description:
-      '延长油田股份有限公司投资管理部《延长油田股份有限公司关于杏子川采油厂郝家坪联合站迁建工程初步设计审查批复意见》（延油投函（2024）32号）',
+      '延长油田股份有限公司投资管理部<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(3)">《延长油田股份有限公司关于杏子川采油厂郝家坪联合站迁建工程初步设计审查批复意见》（延油投函（2024）32号）</a>',
     unit: '延长油田股份有限公司投资管理部',
     status: 'completed',
   },
@@ -138,7 +248,7 @@ const approvalNodes = ref([
     title: '建设用地批复',
     date: '2025年3月7日',
     description:
-      '陕西省人民政府审批土地件《关于杏子川采油厂郝家坪联合站迁建工程项目建设用地的批复》（陕政土批【2025】47号）',
+      '陕西省人民政府审批土地件<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(4)">《关于杏子川采油厂郝家坪联合站迁建工程项目建设用地的批复》（陕政土批【2025】47号）</a>',
     unit: '陕西省人民政府',
     status: 'completed',
   },
@@ -146,14 +256,15 @@ const approvalNodes = ref([
     title: '使用林地批复',
     date: '2024年11月8日 / 2025年6月20日',
     description:
-      '陕西省林业局准予行政许可决定书陕林资许准（2024）833号《使用林地审核同意书》及陕林资许准临【2025】63号《临时使用林地审批同意书》',
+      '陕西省林业局准予行政许可决定书陕林资许准<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(5)">（2024）833号《使用林地审核同意书》</a>及陕林资许准临<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(7)">【2025】63号《临时使用林地审批同意书》</a>',
     unit: '陕西省林业局',
     status: 'completed',
   },
   {
     title: '施工许可证',
     date: '2026年4月14日',
-    description: '《杏子川采油厂郝家坪联合站迁建工程-土方、生活区部分施工许可证》已办结',
+    description:
+      '<a class="pdf-link" href="javascript:void(0)" onclick="openPdf(6)">《杏子川采油厂郝家坪联合站迁建工程-土方、生活区部分施工许可证》</a>已办结。',
     unit: '行政审批服务局',
     status: 'completed',
   },
@@ -386,6 +497,11 @@ const approvalNodes = ref([
 
 .timeline-card-content p {
   margin: 0;
+}
+
+:global(.pdf-link) {
+  color: #1d4ed8;
+  text-decoration: underline;
 }
 
 .timeline-card-unit {

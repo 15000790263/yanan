@@ -10,15 +10,15 @@ const router = createRouter({
       // component: () => import('../views/test4.vue'),
 
       meta: { isBack: true },
-      beforeEnter: () => {
-        // if (getToken()) {
-        return {
-          // path: '/index',
-          path: '/h5/project_approval',
-          replace: true,
-        };
-        // }
-      },
+      // beforeEnter: () => {
+      // if (getToken()) {
+      // return {
+      //   // path: '/index',
+      //   path: '/h5/project_approval',
+      //   replace: true,
+      // };
+      // }
+      // },
     },
     {
       path: '/index',
