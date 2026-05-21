@@ -122,8 +122,8 @@
         </div>
         <ul class="scope-list">
           <li><van-icon name="passed" class="icon-success" />前期土方工程</li>
-          <li><van-icon name="passed" class="icon-success" />卸油台护坡</li>
-          <li><van-icon name="passed" class="icon-success" />场站排水</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸油台护坡</li>
+          <li><van-icon name="clock-o" class="icon-warning" />场站排水</li>
           <li><van-icon name="clock-o" class="icon-warning" />4层综合办公楼</li>
         </ul>
       </div>
@@ -169,10 +169,10 @@
           工程范围
         </div>
         <ul class="scope-list">
-          <li><van-icon name="passed" class="icon-success" />卸油区</li>
-          <li><van-icon name="passed" class="icon-success" />原油处理区</li>
-          <li><van-icon name="passed" class="icon-success" />原油外输区</li>
-          <li><van-icon name="passed" class="icon-success" />水处理及注水区</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸油区</li>
+          <li><van-icon name="clock-o" class="icon-warning" />原油处理区</li>
+          <li><van-icon name="clock-o" class="icon-warning" />原油外输区</li>
+          <li><van-icon name="clock-o" class="icon-warning" />水处理及注水区</li>
           <li><van-icon name="clock-o" class="icon-warning" />消防泵房及变配电区</li>
           <li><van-icon name="clock-o" class="icon-warning" />锅炉房</li>
           <li><van-icon name="clock-o" class="icon-warning" />数字化建设</li>
@@ -220,8 +220,8 @@
           工程范围
         </div>
         <ul class="scope-list">
-          <li><van-icon name="passed" class="icon-success" />1.7公里柏油路</li>
-          <li><van-icon name="passed" class="icon-success" />供水管线铺设 (35.6公里)</li>
+          <li><van-icon name="clock-o" class="icon-warning" />1.7公里柏油路</li>
+          <li><van-icon name="clock-o" class="icon-warning" />供水管线铺设</li>
           <li><van-icon name="clock-o" class="icon-warning" />供气管线铺设</li>
           <li><van-icon name="clock-o" class="icon-warning" />注水管线铺设</li>
           <li><van-icon name="clock-o" class="icon-warning" />输油管线铺设</li>
