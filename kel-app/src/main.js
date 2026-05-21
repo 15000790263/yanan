@@ -9,7 +9,7 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import './style/index.less';
 
-import 'leaflet/dist/leaflet.css';
+// import 'leaflet/dist/leaflet.css';
 
 // Toast
 import 'vant/es/toast/style';

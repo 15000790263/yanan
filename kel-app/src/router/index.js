@@ -11,12 +11,13 @@ const router = createRouter({
 
       meta: { isBack: true },
       beforeEnter: () => {
-        if (getToken()) {
-          return {
-            path: '/index',
-            replace: true,
-          };
-        }
+        // if (getToken()) {
+        return {
+          // path: '/index',
+          path: '/h5/project_approval',
+          replace: true,
+        };
+        // }
       },
     },
     {
@@ -781,6 +782,27 @@ const router = createRouter({
           name: 'material-index',
           meta: { title: '物资报验', isBack: false },
           component: () => import('../views/material/index.vue'),
+        },
+      ],
+    },
+    {
+      /** h5 **/
+      path: '/h5',
+      name: 'h5',
+      meta: { title: 'H5页面', isBack: false },
+      // component: () => import('../views/h5/index.vue'),
+      children: [
+        {
+          path: 'project_approval',
+          name: 'project_approval',
+          meta: { title: '项目审批', isBack: false },
+          component: () => import('../views/h5/project_approval/index.vue'),
+        },
+        {
+          path: 'construction_intro',
+          name: 'construction_intro',
+          meta: { title: '施工介绍', isBack: false },
+          component: () => import('../views/h5/construction_intro/index.vue'),
         },
       ],
     },

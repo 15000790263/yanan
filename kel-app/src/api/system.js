@@ -30,7 +30,7 @@ export const batchUpload = files => {
 };
 
 // 获取文件详情
-export const getFileInfo = (id) => {
+export const getFileInfo = id => {
   return service.get(`${config.url}/system/file/${id}`);
 };
 
@@ -73,3 +73,5 @@ export const getValveInfo = () => service.get(`${config.url}/safe/yb/Device/getV
 export function getDicts(dictType) {
   return service.get(`${config.url}/system/dict/data/type/${dictType}`);
 }
+
+export const getUserInfo = () => service.get(`${config.url}/system/user/profile`);

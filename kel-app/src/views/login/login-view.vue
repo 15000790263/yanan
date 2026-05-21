@@ -127,7 +127,8 @@ function handleLogin() {
     res => {
       saveLoginInfo();
       setToken(res.data.token);
-      router.push('/index');
+      // router.push('/index');
+      router.push('/h5/project_approval');
       handleUserRole();
     },
     err => {

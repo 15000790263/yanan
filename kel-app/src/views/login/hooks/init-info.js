@@ -1,4 +1,4 @@
-import { getUserInfo } from '../../../api/work';
+import { getUserInfo } from '../../../api/system';
 // import { getUserPermissionsInfo, updateUser } from '../../../api/system';
 import { setUserRole, clearUserRole, setUserInfo } from '@/utils/session';
 import useUserStore from '../../../stores/user';
