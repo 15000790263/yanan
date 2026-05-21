@@ -1,19 +1,19 @@
 <template>
   <div class="project-approval-page">
-    <!-- 头部项目信息区域 -->
-    <header class="project-header">
-      <!-- <van-icon name="cluster" size="24" class="header-icon" /> -->
-      <span>美好的一天 从安全开始</span>
-    </header>
+    <!-- 顶部图片 -->
+    <div class="header-image">
+      <img src="../assets/head.png" alt="header" />
+    </div>
+
+    <!-- 页面标题 -->
+    <div class="page-title">
+      <h2 class="subtitle">美好的一天 从安全开始</h2>
+      <h1 class="title">郝家坪联合站迁建工程</h1>
+      <p class="desc">项目批复手续公示</p>
+    </div>
 
     <!-- 内容区域 - 项目批复手续公示 -->
     <div class="content-area">
-      <div class="section-title">
-        <van-icon name="description" size="20" class="title-icon" />
-        郝家坪联合站迁建工程
-      </div>
-      <p class="section-subtitle">项目批复手续公示</p>
-
       <!-- 总体完成情况卡片 -->
       <div class="progress-card">
         <div class="progress-header">
@@ -37,15 +37,10 @@
         <div class="timeline-line" />
 
         <div v-for="(node, index) in approvalNodes" :key="index" class="timeline-item">
-          <div class="timeline-dot" :class="node.status === 'ongoing' ? 'ongoing' : 'completed'">
-            <van-icon v-if="node.status === 'completed'" name="success" size="8" class="dot-icon" />
-          </div>
+          <div class="timeline-dot" :class="node.status === 'ongoing' ? 'ongoing' : 'completed'" />
           <div class="timeline-card">
             <div class="timeline-card-header">
-              <div class="timeline-card-title-wrap">
-                <van-icon name="description" size="16" class="card-title-icon" />
-                <h4 class="timeline-card-title">{{ node.title }}</h4>
-              </div>
+              <h4 class="timeline-card-title">{{ node.title }}</h4>
               <span
                 class="timeline-card-badge"
                 :class="node.status === 'ongoing' ? 'ongoing' : 'completed'"
@@ -59,11 +54,11 @@
             </p>
             <div class="timeline-card-content">
               <p>{{ node.description }}</p>
-              <div class="timeline-card-unit">
-                <van-icon name="location" size="12" class="unit-icon" />
-                <span class="text-accent-cyan">审批单位：</span>
-                {{ node.unit }}
-              </div>
+            </div>
+            <div class="timeline-card-unit">
+              <van-icon name="location" size="12" class="unit-icon" />
+              <p class="unit-label">审批单位：</p>
+              <p>{{ node.unit }}</p>
             </div>
           </div>
         </div>
@@ -72,7 +67,7 @@
       <!-- 批文统计 -->
       <div class="statistics-section">
         <h3 class="statistics-title">
-          <van-icon name="award" size="18" class="statistics-icon" />
+          <van-icon name="award-o" size="18" class="statistics-icon" />
           批文统计
         </h3>
         <div class="statistics-grid">
@@ -85,17 +80,20 @@
             <div class="statistics-label">建设实施中</div>
           </div>
           <div class="statistics-item">
-            <van-icon name="orders" size="24" class="stat-icon" />
             <div class="statistics-value text-accent-yellow">{{ approvalNodes.length + 1 }}</div>
             <div class="statistics-label">累计获得批文</div>
           </div>
           <div class="statistics-item">
-            <van-icon name="chart-trending" size="24" class="stat-icon" />
             <div class="statistics-value text-accent-green">100%</div>
             <div class="statistics-label">审批完成率</div>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- 底部图片 -->
+    <div class="footer-image">
+      <img src="../assets/foot.png" alt="footer" />
     </div>
   </div>
 </template>
@@ -164,83 +162,67 @@ const approvalNodes = ref([
 
 <style lang="less" scoped>
 .project-approval-page {
-  min-height: 100vh;
-  background: #0a0e27;
-  overflow: hidden;
-}
-
-.project-header {
+  height: 100vh;
+  background: #fff;
+  padding-bottom: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 16px;
-  background: #141b4d;
-  border-radius: 12px;
-  margin: 12px;
-  height: 60px;
-  color: #fff;
-  font-weight: 900;
-  font-size: 20px;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
-.header-icon {
-  color: #06b6d4;
+.header-image {
+  width: 100%;
+  flex-shrink: 0;
+  img {
+    width: 100%;
+    display: block;
+  }
 }
 
-.project-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  font-weight: bold;
-  color: #f8fafc;
-  text-align: center;
-}
-
-.text-accent-cyan {
-  color: #06b6d4;
-  word-break: keep-all;
-}
-
-.text-accent-green {
-  color: #10b981;
+.footer-image {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: 12px;
+  img {
+    width: 100%;
+    display: block;
+  }
 }
 
 .content-area {
+  padding: 0 12px;
+  flex: 1;
+}
+
+.page-title {
+  text-align: center;
   padding: 16px;
-  overflow-y: auto;
-  height: calc(100vh - 84px);
-}
 
-.section-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #f8fafc;
-  text-align: center;
-  margin-bottom: 4px;
-}
+  .subtitle {
+    font-size: 16px;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+  }
 
-.title-icon {
-  color: #06b6d4;
-}
+  .title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 8px;
+  }
 
-.section-subtitle {
-  text-align: center;
-  font-size: 14px;
-  color: #cbd5e1;
-  margin-bottom: 16px;
+  .desc {
+    font-size: 16px;
+    color: #374151;
+  }
 }
 
 .progress-card {
-  background: #141b4d;
+  background: #fff;
   border-radius: 12px;
   padding: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  border: 1px solid #e5e7eb;
 }
 
 .progress-header {
@@ -250,27 +232,27 @@ const approvalNodes = ref([
   margin-bottom: 12px;
 }
 
-.progress-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: #f8fafc;
-  margin: 0;
-}
-
 .progress-title-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+
+.progress-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
 }
 
 .progress-icon {
-  color: #06b6d4;
+  color: #1d4ed8;
 }
 
 .progress-badge {
-  padding: 4px 12px;
-  background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
+  padding: 4px 14px;
+  background: #dcfce7;
+  color: #16a34a;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
@@ -279,7 +261,7 @@ const approvalNodes = ref([
 .progress-bar {
   width: 100%;
   height: 8px;
-  background: rgba(10, 14, 39, 0.5);
+  background: #e5e7eb;
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 8px;
@@ -295,26 +277,27 @@ const approvalNodes = ref([
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #cbd5e1;
+  color: #6b7280;
 }
 
 .timeline {
   position: relative;
-  padding-left: 24px;
+  padding-left: 28px;
+  margin-bottom: 16px;
 }
 
 .timeline-line {
   position: absolute;
   left: 8px;
-  top: 30px;
+  top: 10px;
   bottom: 0;
   width: 2px;
-  background: rgba(37, 99, 235, 0.5);
+  background: #e5e7eb;
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .timeline-item:last-child {
@@ -323,79 +306,62 @@ const approvalNodes = ref([
 
 .timeline-dot {
   position: absolute;
-  left: -21px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 12px;
-  height: 12px;
+  left: -24px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  border: 2px solid;
+  border: 3px solid #fff;
   z-index: 1;
+  box-shadow: 0 0 0 2px #e5e7eb;
 }
 
 .timeline-dot.completed {
-  background: #10b981;
-  border-color: #10b981;
+  background: #2563eb;
 }
 
 .timeline-dot.ongoing {
   background: #06b6d4;
-  border-color: #06b6d4;
-}
-
-.dot-icon {
-  color: #fff;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 .timeline-card {
-  background: #141b4d;
+  background: #fff;
   border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  border: 1px solid #e5e7eb;
 }
 
 .timeline-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 8px;
 }
 
 .timeline-card-title {
   font-size: 15px;
   font-weight: 600;
-  color: #f8fafc;
+  color: #111827;
   margin: 0;
-}
-
-.timeline-card-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.card-title-icon {
-  color: #06b6d4;
+  flex: 1;
+  padding-right: 8px;
 }
 
 .timeline-card-badge {
   font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  flex-shrink: 0;
 }
 
 .timeline-card-badge.completed {
-  background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
+  background: #dcfce7;
+  color: #16a34a;
 }
 
 .timeline-card-badge.ongoing {
-  background: rgba(6, 182, 212, 0.2);
-  color: #06b6d4;
+  background: #cffafe;
+  color: #0891b2;
 }
 
 .timeline-card-date {
@@ -403,22 +369,19 @@ const approvalNodes = ref([
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: #cbd5e1;
-  margin: 0 0 8px 0;
+  color: #6b7280;
+  margin: 0 0 10px 0;
 }
 
 .date-icon {
   color: #06b6d4;
 }
 
-.text-accent-cyan {
-  color: #06b6d4;
-}
-
 .timeline-card-content {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #374151;
   line-height: 1.6;
+  margin-bottom: 10px;
 }
 
 .timeline-card-content p {
@@ -429,41 +392,51 @@ const approvalNodes = ref([
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 8px;
-  padding: 6px 10px;
-  background: rgba(10, 14, 39, 0.5);
-  border-radius: 6px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 8px;
   font-size: 12px;
+  color: #6b7280;
 }
 
 .unit-icon {
-  color: #06b6d4;
+  color: #1d4ed8;
+}
+
+.unit-label {
+  color: #6b7280;
+  word-break: keep-all;
 }
 
 .text-accent-blue {
   color: #2563eb;
 }
-
+.text-accent-cyan {
+  color: #0891b2;
+}
 .text-accent-yellow {
-  color: #f59e0b;
+  color: #ca8a04;
+}
+.text-accent-green {
+  color: #16a34a;
 }
 
 .statistics-section {
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 .statistics-title {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 16px;
   font-weight: 600;
-  color: #f8fafc;
-  margin: 0 0 16px 0;
+  color: #111827;
+  margin: 0 0 12px 0;
 }
 
 .statistics-icon {
-  color: #06b6d4;
+  color: #1d4ed8;
 }
 
 .statistics-grid {
@@ -476,24 +449,20 @@ const approvalNodes = ref([
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #141b4d;
+  background: #fff;
   border-radius: 12px;
   padding: 16px;
-}
-
-.stat-icon {
-  color: #06b6d4;
-  margin-bottom: 8px;
+  border: 1px solid #e5e7eb;
 }
 
 .statistics-value {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: bold;
 }
 
 .statistics-label {
-  font-size: 13px;
-  color: #cbd5e1;
+  font-size: 12px;
+  color: #6b7280;
   margin-top: 4px;
 }
 </style>
