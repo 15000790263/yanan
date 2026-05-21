@@ -51,12 +51,7 @@
             <span class="progress-label">整体完成率</span>
             <span class="progress-value cyan">23%</span>
           </div>
-          <van-progress
-            :percentage="23"
-            :stroke-width="8"
-            color="#06b6d4"
-            track-color="#e5e7eb"
-          />
+          <van-progress :percentage="23" :stroke-width="8" color="#06b6d4" track-color="#e5e7eb" />
         </div>
       </div>
 
@@ -148,12 +143,7 @@
               <span class="progress-label">完成进度</span>
               <span class="progress-value green">8%</span>
             </div>
-            <van-progress
-              :percentage="8"
-              :stroke-width="6"
-              color="#16a34a"
-              track-color="#e5e7eb"
-            />
+            <van-progress :percentage="8" :stroke-width="6" color="#16a34a" track-color="#e5e7eb" />
           </div>
         </div>
       </div>
@@ -176,7 +166,15 @@
         <div class="phase-list">
           <div v-for="(phase, index) in phaseList" :key="index" class="phase-item">
             <div class="phase-dot" :class="phase.status">
-              <van-icon :name="phase.status === 'completed' ? 'passed' : phase.status === 'ongoing' ? 'setting' : 'clock'" />
+              <van-icon
+                :name="
+                  phase.status === 'completed'
+                    ? 'passed'
+                    : phase.status === 'ongoing'
+                      ? 'setting'
+                      : 'clock'
+                "
+              />
             </div>
             <div class="phase-content">
               <h4 class="phase-title">{{ phase.title }}</h4>
@@ -596,8 +594,8 @@ function initChart() {
 
 .phase-dot {
   position: absolute;
-  left: -17px;
-  top: 0;
+  left: -23px;
+  top: 12px;
   width: 20px;
   height: 20px;
   border-radius: 50%;

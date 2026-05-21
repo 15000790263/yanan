@@ -306,8 +306,8 @@ const approvalNodes = ref([
 
 .timeline-dot {
   position: absolute;
-  left: -24px;
-  top: 8px;
+  left: -25px;
+  top: 20px;
   width: 14px;
   height: 14px;
   border-radius: 50%;

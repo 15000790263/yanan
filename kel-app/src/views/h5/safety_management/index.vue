@@ -14,7 +14,6 @@
 
     <!-- 内容区域 -->
     <div class="content-area">
-
       <!-- 人员统计概览 -->
       <div class="section-card">
         <h3 class="card-title">
@@ -676,8 +675,8 @@ function initCharts() {
 
 .record-dot {
   position: absolute;
-  left: -17px;
-  top: 4px;
+  left: -18px;
+  top: 15px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
