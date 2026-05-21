@@ -1,17 +1,19 @@
 <template>
   <div class="safety-management-page">
-    <!-- 头部项目信息区域 -->
-    <header class="project-header">
-      <span>美好的一天 从安全开始</span>
-    </header>
+    <!-- 顶部图片 -->
+    <div class="header-image">
+      <img src="@/views/h5/assets/head.png" alt="header" />
+    </div>
+
+    <!-- 页面标题 -->
+    <div class="page-title">
+      <h2 class="subtitle">美好的一天 从安全开始</h2>
+      <h1 class="title">郝家坪联合站迁建工程</h1>
+      <p class="desc">人员安全</p>
+    </div>
 
     <!-- 内容区域 -->
     <div class="content-area">
-      <div class="page-title">
-        <van-icon name="description" size="20" class="title-icon" />
-        郝家坪联合站迁建工程
-      </div>
-      <p class="page-subtitle">人员安全</p>
 
       <!-- 人员统计概览 -->
       <div class="section-card">
@@ -183,6 +185,11 @@
         </div>
       </div>
     </div>
+
+    <!-- 底部图片 -->
+    <div class="footer-image">
+      <img src="@/views/h5/assets/foot.png" alt="footer" />
+    </div>
   </div>
 </template>
 
@@ -241,7 +248,7 @@ function initCharts() {
     legend: {
       orient: 'horizontal',
       bottom: 0,
-      textStyle: { color: '#cbd5e1', fontSize: 10 },
+      textStyle: { color: '#6b7280', fontSize: 10 },
       itemWidth: 14,
       itemHeight: 8,
     },
@@ -252,18 +259,18 @@ function initCharts() {
         radius: ['35%', '60%'],
         center: ['50%', '45%'],
         avoidLabelOverlap: true,
-        itemStyle: { borderRadius: 8, borderColor: '#141b4d', borderWidth: 2 },
+        itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2 },
         label: {
           show: true,
           position: 'outside',
-          textStyle: { color: '#f8fafc', fontSize: 11 },
+          textStyle: { color: '#374151', fontSize: 11 },
           formatter: '{b}: {d}%',
         },
         emphasis: { label: { show: true, fontSize: 14, fontWeight: 'bold' } },
         data: [
           { value: 42, name: '管理人员', itemStyle: { color: '#2563eb' } },
-          { value: 316, name: '施工人员', itemStyle: { color: '#10b981' } },
-          { value: 58, name: '特殊作业', itemStyle: { color: '#f59e0b' } },
+          { value: 316, name: '施工人员', itemStyle: { color: '#16a34a' } },
+          { value: 58, name: '特殊作业', itemStyle: { color: '#f97316' } },
         ],
       },
     ],
@@ -278,14 +285,14 @@ function initCharts() {
     xAxis: {
       type: 'category',
       data: ['重大隐患', '较大隐患', '一般隐患'],
-      axisLine: { lineStyle: { color: '#cbd5e1' } },
-      axisLabel: { color: '#cbd5e1' },
+      axisLine: { lineStyle: { color: '#e5e7eb' } },
+      axisLabel: { color: '#6b7280' },
     },
     yAxis: {
       type: 'value',
-      axisLine: { lineStyle: { color: '#cbd5e1' } },
-      axisLabel: { color: '#cbd5e1' },
-      splitLine: { lineStyle: { color: 'rgba(203, 213, 225, 0.1)' } },
+      axisLine: { lineStyle: { color: '#e5e7eb' } },
+      axisLabel: { color: '#6b7280' },
+      splitLine: { lineStyle: { color: '#e5e7eb' } },
     },
     series: [
       {
@@ -293,7 +300,7 @@ function initCharts() {
         type: 'bar',
         data: [
           { value: 0, itemStyle: { color: '#ef4444' } },
-          { value: 3, itemStyle: { color: '#f59e0b' } },
+          { value: 3, itemStyle: { color: '#f97316' } },
           { value: 43, itemStyle: { color: '#06b6d4' } },
         ],
       },
@@ -309,60 +316,66 @@ function initCharts() {
 
 <style lang="less" scoped>
 .safety-management-page {
-  min-height: 100vh;
-  background: #0a0e27;
-  overflow: hidden;
+  height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
-.project-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 16px;
-  background: #141b4d;
-  border-radius: 12px;
-  margin: 12px;
-  height: 60px;
-  color: #fff;
-  font-weight: 900;
-  font-size: 20px;
+.header-image {
+  width: 100%;
+  flex-shrink: 0;
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.footer-image {
+  width: 100%;
+  flex-shrink: 0;
+  margin-top: 12px;
+  img {
+    width: 100%;
+    display: block;
+  }
 }
 
 .content-area {
-  padding: 16px;
-  overflow-y: auto;
-  height: calc(100vh - 84px);
+  padding: 0 12px;
+  flex: 1;
 }
 
 .page-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #f8fafc;
   text-align: center;
-  margin-bottom: 4px;
-}
+  padding: 16px;
 
-.title-icon {
-  color: #06b6d4;
-}
+  .subtitle {
+    font-size: 16px;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+  }
 
-.page-subtitle {
-  text-align: center;
-  font-size: 14px;
-  color: #cbd5e1;
-  margin-bottom: 16px;
+  .title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .desc {
+    font-size: 16px;
+    color: #374151;
+  }
 }
 
 .section-card {
-  background: #141b4d;
+  background: #fff;
   border-radius: 12px;
   padding: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
 }
 
 .card-title {
@@ -372,11 +385,11 @@ function initCharts() {
   margin: 0 0 12px 0;
   font-size: 16px;
   font-weight: 600;
-  color: #f8fafc;
+  color: #111827;
 }
 
 .section-icon {
-  color: #06b6d4;
+  color: #1d4ed8;
 }
 
 .stats-row {
@@ -388,7 +401,7 @@ function initCharts() {
   flex: 1;
   text-align: center;
   padding: 8px;
-  background: rgba(10, 14, 39, 0.4);
+  background: #f9fafb;
   border-radius: 8px;
   margin: 0 4px;
 }
@@ -408,7 +421,7 @@ function initCharts() {
 
 .stat-label {
   font-size: 12px;
-  color: #cbd5e1;
+  color: #6b7280;
   margin-top: 4px;
 }
 
@@ -420,10 +433,10 @@ function initCharts() {
   color: #06b6d4;
 }
 .text-accent-green {
-  color: #10b981;
+  color: #16a34a;
 }
 .text-accent-orange {
-  color: #f59e0b;
+  color: #f97316;
 }
 .text-accent-blue {
   color: #2563eb;
@@ -448,7 +461,7 @@ function initCharts() {
 }
 
 .section-item {
-  background: rgba(10, 14, 39, 0.4);
+  background: #f9fafb;
   border-radius: 8px;
   padding: 12px;
 }
@@ -462,7 +475,7 @@ function initCharts() {
 .section-name {
   font-size: 14px;
   font-weight: 500;
-  color: #f8fafc;
+  color: #111827;
 }
 
 .section-total {
@@ -484,11 +497,11 @@ function initCharts() {
 }
 
 .detail-label {
-  color: #cbd5e1;
+  color: #6b7280;
 }
 
 .detail-value {
-  color: #f8fafc;
+  color: #374151;
 }
 
 .training-stats {
@@ -508,7 +521,7 @@ function initCharts() {
 
 .training-label {
   font-size: 12px;
-  color: #cbd5e1;
+  color: #6b7280;
   margin-top: 4px;
 }
 
@@ -530,18 +543,18 @@ function initCharts() {
 
 .progress-name {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #6b7280;
 }
 
 .progress-count {
   font-size: 13px;
-  color: #f8fafc;
+  color: #374151;
 }
 
 .progress-bar {
   width: 100%;
   height: 6px;
-  background: rgba(10, 14, 39, 0.4);
+  background: #e5e7eb;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -552,13 +565,13 @@ function initCharts() {
 }
 
 .progress-fill.green {
-  background: #10b981;
+  background: #16a34a;
 }
 .progress-fill.cyan {
   background: #06b6d4;
 }
 .progress-fill.orange {
-  background: #f59e0b;
+  background: #f97316;
 }
 
 .danger-stats {
@@ -571,7 +584,7 @@ function initCharts() {
   flex: 1;
   text-align: center;
   padding: 8px;
-  background: rgba(10, 14, 39, 0.4);
+  background: #f9fafb;
   border-radius: 8px;
   margin: 0 4px;
 }
@@ -590,7 +603,7 @@ function initCharts() {
 
 .danger-label {
   font-size: 11px;
-  color: #cbd5e1;
+  color: #6b7280;
   margin-top: 2px;
 }
 
@@ -605,7 +618,7 @@ function initCharts() {
   flex-direction: column;
   align-items: center;
   padding: 16px 8px;
-  background: rgba(10, 14, 39, 0.4);
+  background: #f9fafb;
   border-radius: 8px;
 }
 
@@ -613,10 +626,10 @@ function initCharts() {
   color: #06b6d4;
 }
 .func-icon-green {
-  color: #10b981;
+  color: #16a34a;
 }
 .func-icon-orange {
-  color: #f59e0b;
+  color: #f97316;
 }
 .func-icon-blue {
   color: #2563eb;
@@ -625,13 +638,13 @@ function initCharts() {
 .func-name {
   font-size: 14px;
   font-weight: 500;
-  color: #f8fafc;
+  color: #111827;
   margin-top: 8px;
 }
 
 .func-count {
   font-size: 11px;
-  color: #cbd5e1;
+  color: #6b7280;
   margin-top: 4px;
 }
 
@@ -649,7 +662,7 @@ function initCharts() {
   top: 10px;
   bottom: 0;
   width: 1px;
-  background: rgba(6, 182, 212, 0.3);
+  background: #e5e7eb;
 }
 
 .record-item {
@@ -669,11 +682,11 @@ function initCharts() {
   height: 10px;
   border-radius: 50%;
   background: #06b6d4;
-  border: 2px solid #141b4d;
+  border: 2px solid #fff;
 }
 
 .record-content {
-  background: rgba(10, 14, 39, 0.4);
+  background: #f9fafb;
   border-radius: 8px;
   padding: 12px;
 }
@@ -687,17 +700,17 @@ function initCharts() {
 .record-title {
   font-size: 14px;
   font-weight: 500;
-  color: #f8fafc;
+  color: #111827;
 }
 
 .record-date {
   font-size: 12px;
-  color: #cbd5e1;
+  color: #6b7280;
 }
 
 .record-desc {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #6b7280;
   margin: 0;
 }
 </style>

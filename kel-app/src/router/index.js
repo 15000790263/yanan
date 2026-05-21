@@ -804,6 +804,18 @@ const router = createRouter({
           meta: { title: '施工介绍', isBack: false },
           component: () => import('../views/h5/construction_intro/index.vue'),
         },
+        {
+          path: 'safety_management',
+          name: 'safety_management',
+          meta: { title: '安全管理', isBack: false },
+          component: () => import('../views/h5/safety_management/index.vue'),
+        },
+        {
+          path: 'project_progress',
+          name: 'project_progress',
+          meta: { title: '项目进度', isBack: false },
+          component: () => import('../views/h5/project_progress/index.vue'),
+        },
       ],
     },
   ],
