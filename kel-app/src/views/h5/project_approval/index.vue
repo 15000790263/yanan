@@ -140,32 +140,32 @@ window.openPdf = async index => {
 
   const container = document.createElement('div');
   container.style.cssText =
-    'flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center;';
-
-  const pageInfo = document.createElement('div');
-  pageInfo.style.cssText = `
-    padding: 8px;
-    background: #333;
-    color: #fff;
-    text-align: center;
-    font-size: 14px;
-  `;
+    'flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 10px 0;';
 
   const closeBtn = document.createElement('div');
-  closeBtn.innerHTML = '✕ 关闭';
+  closeBtn.innerHTML = '✕';
   closeBtn.style.cssText = `
-    padding: 12px 20px;
-    background: #333;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(220, 38, 38, 0.95);
     color: #fff;
-    text-align: center;
-    font-size: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    z-index: 10001;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
   `;
   closeBtn.onclick = () => document.body.removeChild(overlay);
 
-  overlay.appendChild(container);
-  overlay.appendChild(pageInfo);
   overlay.appendChild(closeBtn);
+  overlay.appendChild(container);
   document.body.appendChild(overlay);
 
   try {
@@ -175,37 +175,43 @@ window.openPdf = async index => {
     const loadingTask = pdfjsLib.getDocument({ data });
     const pdf = await loadingTask.promise;
     const totalPages = pdf.numPages;
-    let currentPage = 1;
 
-    const renderPage = async pageNum => {
+    const renderAllPages = async () => {
       container.innerHTML = '';
-      const page = await pdf.getPage(pageNum);
       const screenWidth = window.innerWidth;
-      const baseViewport = page.getViewport({ scale: 1 });
-      const scale = screenWidth / baseViewport.width;
-      const viewport = page.getViewport({ scale });
 
-      const canvas = document.createElement('canvas');
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = viewport.width * dpr;
-      canvas.height = viewport.height * dpr;
-      canvas.style.cssText = `display: block; width: ${viewport.width}px; height: ${viewport.height}px;`;
-      container.appendChild(canvas);
+      for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = screenWidth / baseViewport.width;
+        const viewport = page.getViewport({ scale });
 
-      pageInfo.innerHTML = `${pageNum} / ${totalPages} 页`;
+        const canvas = document.createElement('canvas');
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = viewport.width * dpr;
+        canvas.height = viewport.height * dpr;
+        canvas.style.cssText = `display: block; width: ${viewport.width}px; height: ${viewport.height}px; margin-bottom: 16px;`;
+        container.appendChild(canvas);
 
-      const context = canvas.getContext('2d');
-      context.scale(dpr, dpr);
-      await page.render({ canvasContext: context, viewport }).promise;
+        const context = canvas.getContext('2d');
+        context.scale(dpr, dpr);
+        await page.render({ canvasContext: context, viewport }).promise;
+
+        // 添加页码标签
+        const pageLabel = document.createElement('div');
+        pageLabel.style.cssText = `
+          width: 100%;
+          text-align: center;
+          color: #6b7280;
+          font-size: 13px;
+          padding: 4px 0 20px;
+        `;
+        pageLabel.textContent = `${pageNum} / ${totalPages}`;
+        container.appendChild(pageLabel);
+      }
     };
 
-    // 点击画布翻页
-    container.onclick = () => {
-      currentPage = currentPage >= totalPages ? 1 : currentPage + 1;
-      renderPage(currentPage);
-    };
-
-    await renderPage(currentPage);
+    await renderAllPages();
   } catch (e) {
     console.error('PDF 加载失败', e);
     alert('PDF 加载失败: ' + url);
