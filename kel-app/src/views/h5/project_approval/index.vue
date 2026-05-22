@@ -186,14 +186,16 @@ window.openPdf = async index => {
       const viewport = page.getViewport({ scale });
 
       const canvas = document.createElement('canvas');
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      canvas.style.cssText = 'display: block;';
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = viewport.width * dpr;
+      canvas.height = viewport.height * dpr;
+      canvas.style.cssText = `display: block; width: ${viewport.width}px; height: ${viewport.height}px;`;
       container.appendChild(canvas);
 
       pageInfo.innerHTML = `${pageNum} / ${totalPages} 页`;
 
       const context = canvas.getContext('2d');
+      context.scale(dpr, dpr);
       await page.render({ canvasContext: context, viewport }).promise;
     };
 
