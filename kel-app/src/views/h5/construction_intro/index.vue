@@ -13,7 +13,7 @@
     </div>
 
     <!-- 项目总体信息 -->
-    <div class="summary-card">
+    <!-- <div class="summary-card">
       <div class="card-title">
         <van-icon name="info-o" />
         <span>项目总体信息</span>
@@ -54,10 +54,10 @@
           杏子川采油厂郝家坪联合站迁建工程项目，规划建设一座原油处理及集输数字化综合联合站，设计年处理原油65万吨，处理污水35万方，新建供水、集输、供气管线共计38.6km。该站来油共分三部分，分别是墩也联合站管线来油、坪桥联合站管线来油以及车辆拉油，经过加温脱水处理后输送至永坪炼油厂。
         </p>
       </div>
-    </div>
+    </div> -->
 
     <!-- 工程基本信息 -->
-    <div class="info-card">
+    <!-- <div class="info-card">
       <div class="card-title">
         <van-icon name="info-o" />
         <span>工程基本信息</span>
@@ -88,7 +88,7 @@
           <span class="value">延安市安塞区建华寺镇</span>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- 一标段 -->
     <div class="bid-section bid-1">
@@ -135,7 +135,7 @@
         track-color="#e5e7eb"
         class="progress"
       />
-      <p class="progress-tip">预计完成日期：2026-06-15</p>
+      <p class="progress-tip">预计完成日期：2026-09-30</p>
     </div>
 
     <!-- 二标段 -->
@@ -186,14 +186,14 @@
         track-color="#e5e7eb"
         class="progress"
       />
-      <p class="progress-tip">预计完成日期：2026-08-20</p>
+      <p class="progress-tip">预计完成日期：2026-09-30</p>
     </div>
 
     <!-- 三标段 -->
     <div class="bid-section bid-3">
       <div class="bid-header">
         <van-tag type="success" size="large">三标段</van-tag>
-        <span class="bid-name">站外管线工程</span>
+        <span class="bid-name">站外部分</span>
       </div>
 
       <div class="bid-info">
@@ -235,7 +235,7 @@
         track-color="#e5e7eb"
         class="progress"
       />
-      <p class="progress-tip">预计完成日期：2026-09-25</p>
+      <p class="progress-tip">预计完成日期：2026-09-30</p>
     </div>
 
     <!-- 底部图片 -->
