@@ -1086,10 +1086,8 @@ function initChart() {
 
 .item-name {
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: #2d3748;
+  word-break: break-word;
   min-width: 0;
 }
 
