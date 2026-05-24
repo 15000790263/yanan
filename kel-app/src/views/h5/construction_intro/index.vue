@@ -109,6 +109,18 @@
           <span class="value">市政公用工程施工总承包一级</span>
         </div>
         <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">周鸿</span>
+          <span class="value ml">13891120727</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <span class="value">王振</span>
+          <span class="value ml">18240898555</span>
+        </div>
+        <div class="bid-row">
           <van-icon name="chart-trending-o" class="icon-green" />
           <span class="label">当前进度：</span>
           <span class="value green">19.64%</span>
@@ -122,9 +134,8 @@
         </div>
         <ul class="scope-list">
           <li><van-icon name="passed" class="icon-success" />前期土方工程</li>
-          <li><van-icon name="clock-o" class="icon-warning" />卸油台护坡</li>
-          <li><van-icon name="clock-o" class="icon-warning" />场站排水</li>
-          <li><van-icon name="clock-o" class="icon-warning" />4层综合办公楼</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸油平台及护坡</li>
+          <li><van-icon name="clock-o" class="icon-warning" />综合办公楼</li>
         </ul>
       </div>
 
@@ -157,6 +168,18 @@
           <span class="value">化工石油工程施工总承包特级</span>
         </div>
         <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">杨国良</span>
+          <span class="value ml">15529555961</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <span class="value">袁帅</span>
+          <span class="value ml">15706000474</span>
+        </div>
+        <div class="bid-row">
           <van-icon name="chart-trending-o" class="icon-green" />
           <span class="label">当前进度：</span>
           <span class="value green">15.27%</span>
@@ -169,13 +192,14 @@
           工程范围
         </div>
         <ul class="scope-list">
-          <li><van-icon name="clock-o" class="icon-warning" />卸油区</li>
-          <li><van-icon name="clock-o" class="icon-warning" />原油处理区</li>
-          <li><van-icon name="clock-o" class="icon-warning" />原油外输区</li>
-          <li><van-icon name="clock-o" class="icon-warning" />水处理及注水区</li>
-          <li><van-icon name="clock-o" class="icon-warning" />消防泵房及变配电区</li>
+          <li><van-icon name="clock-o" class="icon-warning" />15具罐</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸油口</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸水口</li>
+          <li><van-icon name="clock-o" class="icon-warning" />消防泵房及配电室</li>
+          <li><van-icon name="clock-o" class="icon-warning" />水处理间</li>
           <li><van-icon name="clock-o" class="icon-warning" />锅炉房</li>
-          <li><van-icon name="clock-o" class="icon-warning" />数字化建设</li>
+          <li><van-icon name="clock-o" class="icon-warning" />生产区配套</li>
+          <li><van-icon name="clock-o" class="icon-warning" />数字化</li>
         </ul>
       </div>
 
@@ -208,6 +232,18 @@
           <span class="value">建筑工程施工总承包特级</span>
         </div>
         <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">韩建伟</span>
+          <span class="value ml"></span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <span class="value">李海清</span>
+          <span class="value ml">13186308699</span>
+        </div>
+        <div class="bid-row">
           <van-icon name="chart-trending-o" class="icon-green" />
           <span class="label">当前进度：</span>
           <span class="value green">29.0%</span>
@@ -220,11 +256,19 @@
           工程范围
         </div>
         <ul class="scope-list">
-          <li><van-icon name="clock-o" class="icon-warning" />1.7公里柏油路</li>
-          <li><van-icon name="clock-o" class="icon-warning" />供水管线铺设</li>
-          <li><van-icon name="clock-o" class="icon-warning" />供气管线铺设</li>
-          <li><van-icon name="clock-o" class="icon-warning" />注水管线铺设</li>
-          <li><van-icon name="clock-o" class="icon-warning" />输油管线铺设</li>
+          <li><van-icon name="clock-o" class="icon-warning" />2.6公里沥青道路及配套工程</li>
+          <li>
+            <van-icon name="clock-o" class="icon-warning" />DN150生活供水管线5.6公里及配套工程
+          </li>
+          <li><van-icon name="clock-o" class="icon-warning" />D219生产供水管线4.9公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />D133输油管线4.4公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />D114输油管线4.3公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />D219外输管线3.98公里及配套工程</li>
+          <li>
+            <van-icon name="clock-o" class="icon-warning" />DN150柔性复合注水管线4.9公里及配套工程
+          </li>
+          <li><van-icon name="clock-o" class="icon-warning" />D60天然气管线2.65公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />敷设光缆14.55公里</li>
         </ul>
       </div>
 

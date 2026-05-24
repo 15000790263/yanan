@@ -88,7 +88,7 @@
       </div>
 
       <!-- 安全培训统计 -->
-      <div class="section-card">
+      <!-- <div class="section-card">
         <h3 class="card-title">
           <van-icon name="award-o" size="18" class="section-icon" />
           安全培训统计
@@ -114,10 +114,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <!-- 安全隐患排查 -->
-      <div class="section-card">
+      <!-- <div class="section-card">
         <h3 class="card-title">
           <van-icon name="warning-o" size="18" class="section-icon" />
           安全隐患排查整改
@@ -143,7 +143,7 @@
         <div class="chart-container">
           <div id="hiddenDangerChart" class="chart" />
         </div>
-      </div>
+      </div> -->
 
       <!-- 人员台账管理 -->
       <div class="section-card">
@@ -165,7 +165,7 @@
       </div>
 
       <!-- 最近检查记录 -->
-      <div class="section-card">
+      <!-- <div class="section-card">
         <h3 class="card-title">
           <van-icon name="calendar-o" size="18" class="section-icon" />
           最近检查记录
@@ -182,7 +182,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!-- 底部图片 -->
@@ -224,7 +224,7 @@ const functions = ref([
     count: '累计: 12条',
     color: 'orange',
   },
-  { name: '人员资质管理', icon: 'credit-pay', count: '有效率: 98.5%', color: 'blue' },
+  { name: '人员资质管理', icon: 'credit-pay', count: '有效率: 100%', color: 'blue' },
 ]);
 
 const checkRecords = ref([
