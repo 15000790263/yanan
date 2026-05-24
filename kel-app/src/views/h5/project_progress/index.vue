@@ -68,7 +68,7 @@
         </div>
 
         <!-- 一标段 -->
-        <div class="bid-section bid-1">
+        <div class="bid-section bid-1" @click="handleSectionClick('一标段')">
           <div class="bid-header">
             <span class="bid-tag">一标段</span>
             <span class="bid-name">土方及生活区</span>
@@ -98,7 +98,7 @@
         </div>
 
         <!-- 二标段 -->
-        <div class="bid-section bid-2">
+        <div class="bid-section bid-2" @click="handleSectionClick('二标段')">
           <div class="bid-header">
             <span class="bid-tag bid-tag-cyan">二标段</span>
             <span class="bid-name">数字化及生产区</span>
@@ -128,7 +128,7 @@
         </div>
 
         <!-- 三标段 -->
-        <div class="bid-section bid-3">
+        <div class="bid-section bid-3" @click="handleSectionClick('三标段')">
           <div class="bid-header">
             <span class="bid-tag bid-tag-green">三标段</span>
             <span class="bid-name">站外部分</span>
@@ -202,12 +202,112 @@
     <div class="footer-image">
       <img src="@/views/h5/assets/foot.png" alt="footer" />
     </div>
+
+    <!-- 甘特图弹窗 -->
+    <van-popup
+      v-model:show="showGanttPopup"
+      position="right"
+      :style="{ height: '100%', width: '100%' }"
+    >
+      <div class="gantt-popup-content">
+        <van-nav-bar :title="currentSection + '进度'" left-arrow @click-left="closePopup" />
+        <div class="list-view">
+          <div class="tree-body">
+            <template v-for="[level1, l2Map] in treeData" :key="level1">
+              <div class="tree-item level1" @click="toggleExpand(level1)">
+                <span class="expand-icon">{{ isExpanded(level1) ? '▼' : '▶' }}</span>
+                <span class="level-name">{{ level1 }}</span>
+              </div>
+              <template v-if="isExpanded(level1)">
+                <template v-for="[level2, level2Data] in l2Map" :key="level2">
+                  <!-- 没有二级工序或只有叶子节点的情况（_leaf_） -->
+                  <template v-if="level2 === '_leaf_'">
+                    <div v-for="item in level2Data.children" :key="item.id" class="tree-item level2no3">
+                      <div class="item-content">
+                        <div class="item-top">
+                          <div class="item-name-wrap">
+                            <van-icon :name="getStatusIcon(item.status)" size="14" :color="getStatusColor(item.status)" />
+                            <span class="item-name">{{ item.displayName }}</span>
+                          </div>
+                          <div class="item-right">
+                            <span class="item-progress">{{ item.completionRate || 0 }}%</span>
+                            <span class="item-status" :style="{ color: getStatusColor(item.status) }">
+                              {{ getStatusLabel(item.status) }}
+                            </span>
+                          </div>
+                        </div>
+                        <div v-if="item.status === 1 || item.status === 2 || item.status === 3" class="item-bottom">
+                          <van-icon name="clock-o" size="12" color="#f97316" />
+                          <span class="item-date">预期完成：{{ item.plannedEndDate }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                  <!-- 有二级工序的情况 -->
+                  <template v-else-if="!level2Data.hasLevel3">
+                    <div v-for="item in level2Data.children" :key="item.id" class="tree-item level2no3">
+                      <div class="item-content">
+                        <div class="item-top">
+                          <div class="item-name-wrap">
+                            <van-icon :name="getStatusIcon(item.status)" size="14" :color="getStatusColor(item.status)" />
+                            <span class="item-name">{{ item.displayName }}</span>
+                          </div>
+                          <div class="item-right">
+                            <span class="item-progress">{{ item.completionRate || 0 }}%</span>
+                            <span class="item-status" :style="{ color: getStatusColor(item.status) }">
+                              {{ getStatusLabel(item.status) }}
+                            </span>
+                          </div>
+                        </div>
+                        <div v-if="item.status === 1 || item.status === 2 || item.status === 3" class="item-bottom">
+                          <van-icon name="clock-o" size="12" color="#f97316" />
+                          <span class="item-date">预期完成：{{ item.plannedEndDate }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                  <template v-else>
+                    <div class="tree-item level2" @click="toggleExpand(level1 + '|' + level2)">
+                      <span class="expand-icon">{{ isExpanded(level1 + '|' + level2) ? '▼' : '▶' }}</span>
+                      <span class="level-name">{{ level2 }}</span>
+                    </div>
+                    <template v-if="isExpanded(level1 + '|' + level2)">
+                      <div v-for="item in level2Data.children" :key="item.id" class="tree-item level3">
+                        <div class="item-content">
+                          <div class="item-top">
+                            <div class="item-name-wrap">
+                              <van-icon :name="getStatusIcon(item.status)" size="14" :color="getStatusColor(item.status)" />
+                              <span class="item-name">{{ item.level3Process }}</span>
+                            </div>
+                            <div class="item-right">
+                              <span class="item-progress">{{ item.completionRate || 0 }}%</span>
+                              <span class="item-status" :style="{ color: getStatusColor(item.status) }">
+                                {{ getStatusLabel(item.status) }}
+                              </span>
+                            </div>
+                          </div>
+                          <div v-if="item.status === 1 || item.status === 2 || item.status === 3" class="item-bottom">
+                            <van-icon name="clock-o" size="12" color="#f97316" />
+                            <span class="item-date">预期完成：{{ item.plannedEndDate }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </template>
+                  </template>
+                </template>
+              </template>
+            </template>
+          </div>
+        </div>
+      </div>
+    </van-popup>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import * as echarts from 'echarts';
+import { yibiaoduan, erbiaoduan, sanbiaoduan } from './data';
 
 const phaseList = ref([
   {
@@ -247,6 +347,150 @@ const phaseList = ref([
     status: 'pending',
   },
 ]);
+
+// 弹窗相关
+const showGanttPopup = ref(false);
+const currentSection = ref('');
+const currentSectionData = ref([]);
+
+// 状态图标映射
+const statusIconMap = {
+  0: 'clock-o',
+  1: 'clock-o',
+  2: 'warning-o',
+  3: 'play-circle-o',
+  4: 'checked',
+  5: 'underway-o',
+};
+
+const getStatusIcon = status => {
+  return statusIconMap[status] || 'clock-o';
+};
+const statusColorMap = {
+  0: '#94a3b8',
+  1: '#94a3b8',
+  2: '#ef4444',
+  3: '#0ea5e9',
+  4: '#10b981',
+  5: '#f97316',
+};
+
+const statusLabelMap = {
+  0: '未填报',
+  1: '未开始',
+  2: '延期未开始',
+  3: '进行中',
+  4: '正常完成',
+  5: '延期完成',
+};
+
+// 获取标段数据
+const getSectionData = sectionName => {
+  switch (sectionName) {
+    case '一标段':
+      return yibiaoduan;
+    case '二标段':
+      return erbiaoduan;
+    case '三标段':
+      return sanbiaoduan;
+    default:
+      return [];
+  }
+};
+
+// 处理数据为树形结构
+const treeData = computed(() => {
+  const data = currentSectionData.value;
+  const map = new Map();
+  data.forEach(item => {
+    const l1 = item.level1Process || '未知';
+    const l2 = item.level2Process;
+    const l3 = item.level3Process ? item.level3Process.trim() : '';
+
+    // 如果没有二级工序，直接归入一级分类
+    if (!l2) {
+      if (!map.has(l1)) {
+        map.set(l1, new Map());
+      }
+      // 使用 level1Process 作为 displayName，作为叶子节点
+      map.get(l1).set('_leaf_', { children: [], hasLevel3: false });
+      map.get(l1).get('_leaf_').children.push({
+        ...item,
+        isLeaf: true,
+        displayName: l1,
+      });
+      return;
+    }
+
+    // 有二级工序的情况
+    if (!map.has(l1)) {
+      map.set(l1, new Map());
+    }
+    if (!map.get(l1).has(l2)) {
+      map.get(l1).set(l2, { children: [], hasLevel3: !!l3 });
+    }
+    map
+      .get(l1)
+      .get(l2)
+      .children.push({
+        ...item,
+        isLeaf: !l3,
+        displayName: l3 || l2,
+      });
+  });
+  return map;
+});
+
+// 展开状态
+const expandedKeys = ref(new Set());
+
+// 初始化展开状态
+const initExpandedKeys = () => {
+  expandedKeys.value.clear();
+  if (treeData.value.size > 0) {
+    const firstL1 = treeData.value.keys().next().value;
+    if (firstL1) {
+      expandedKeys.value.add(firstL1);
+      const l2Map = treeData.value.get(firstL1);
+      if (l2Map && l2Map.size > 0) {
+        const firstL2 = l2Map.keys().next().value;
+        if (firstL2) {
+          expandedKeys.value.add(firstL1 + '|' + firstL2);
+        }
+      }
+    }
+  }
+};
+
+const toggleExpand = key => {
+  if (expandedKeys.value.has(key)) {
+    expandedKeys.value.delete(key);
+  } else {
+    expandedKeys.value.add(key);
+  }
+};
+
+const isExpanded = key => expandedKeys.value.has(key);
+
+const getStatusColor = status => {
+  return statusColorMap[status] || '#6ec6ff';
+};
+
+const getStatusLabel = status => {
+  return statusLabelMap[status] || '未知';
+};
+
+// 点击标段查看详情
+const handleSectionClick = sectionName => {
+  currentSection.value = sectionName;
+  currentSectionData.value = getSectionData(sectionName);
+  initExpandedKeys();
+  showGanttPopup.value = true;
+};
+
+const closePopup = () => {
+  showGanttPopup.value = false;
+};
 
 onMounted(() => {
   initChart();
@@ -661,5 +905,189 @@ function initChart() {
   &.ongoing {
     color: #f97316;
   }
+}
+
+// 弹窗样式
+.gantt-popup-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+.list-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  margin: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tree-body {
+  flex: 1;
+  overflow-y: auto;
+  background: #f8f9fa;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tree-item:active {
+  background: #f0f4f8;
+}
+
+.tree-item.level1 {
+  font-weight: 600;
+  color: #1a1a2e;
+  font-size: 15px;
+  background: linear-gradient(90deg, #e8f0f8 0%, #f8f9fa 100%);
+  border-bottom: 1px solid #dce4ec;
+  padding: 14px 16px;
+}
+
+.tree-item.level1 .expand-icon {
+  color: #216fb8;
+  margin-right: 10px;
+  font-size: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(33, 111, 184, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-item.level2 {
+  color: #2d3748;
+  padding-left: 40px;
+  font-size: 14px;
+  padding-top: 10px;
+  background: #fff;
+  padding-bottom: 10px;
+}
+
+.tree-item.level2 .expand-icon {
+  color: #4a5568;
+  margin-right: 8px;
+  font-size: 10px;
+}
+
+.tree-item.level2no3 {
+  padding-left: 52px;
+  color: #4a5568;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #fff;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tree-item.level3 {
+  padding-left: 64px;
+  color: #5a6778;
+  font-size: 13px;
+  border-bottom: 1px solid #f5f5f5;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  background: #fff;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.item-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item-bottom {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.expand-icon {
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.level-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #2d3748;
+  min-width: 0;
+}
+
+.item-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.item-progress {
+  min-width: 42px;
+  padding: 2px 8px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+  border-radius: 10px;
+  color: #216fb8;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.item-status {
+  min-width: 52px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.item-date {
+  font-size: 11px;
+  color: #f97316;
+  white-space: nowrap;
+  padding: 2px 8px;
+  background: #fff7ed;
+  border-radius: 4px;
 }
 </style>
