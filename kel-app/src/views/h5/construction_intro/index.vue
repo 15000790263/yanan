@@ -117,7 +117,7 @@
         <div class="bid-row">
           <van-icon name="manager-o" class="icon-cyan" />
           <span class="label">项目经理：</span>
-          <span class="value">王振</span>
+          <span class="value clickable" @click="showCert('王振')">王振</span>
           <span class="value ml">18240898555</span>
         </div>
         <div class="bid-row">
@@ -176,7 +176,7 @@
         <div class="bid-row">
           <van-icon name="manager-o" class="icon-cyan" />
           <span class="label">项目经理：</span>
-          <span class="value">袁帅</span>
+          <span class="value clickable" @click="showCert('袁帅')">袁帅</span>
           <span class="value ml">15706000474</span>
         </div>
         <div class="bid-row">
@@ -240,7 +240,7 @@
         <div class="bid-row">
           <van-icon name="manager-o" class="icon-cyan" />
           <span class="label">项目经理：</span>
-          <span class="value">李海清</span>
+          <span class="value clickable" @click="showCert('李海清')">李海清</span>
           <span class="value ml">13186308699</span>
         </div>
         <div class="bid-row">
@@ -289,7 +289,20 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import { showImagePreview } from 'vant';
+
+const certImage = new URL('./assets/cert.png', import.meta.url).href;
+
+const showCert = name => {
+  showImagePreview({
+    images: [certImage],
+    showIndex: false,
+    closeable: true,
+    title: name + '证件信息',
+  });
+};
+</script>
 
 <style lang="less" scoped>
 .construction-intro {
@@ -456,6 +469,13 @@
     &.green {
       color: #16a34a;
       font-weight: 600;
+    }
+
+    &.clickable {
+      color: #06b6d4;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
     }
   }
 }
