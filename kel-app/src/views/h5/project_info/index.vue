@@ -62,7 +62,7 @@
     </div>
 
     <!-- 工程基本信息 -->
-    <div class="info-card">
+    <!-- <div class="info-card">
       <div class="card-title">
         <van-icon name="info-o" />
         <span>工程基本信息</span>
@@ -93,7 +93,7 @@
           <span class="value">延安市安塞区建华寺镇</span>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- 施工单位信息 -->
     <div class="contractor-card">
