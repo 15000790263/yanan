@@ -222,21 +222,35 @@
                 <template v-for="[level2, level2Data] in l2Map" :key="level2">
                   <!-- 没有二级工序或只有叶子节点的情况（_leaf_） -->
                   <template v-if="level2 === '_leaf_'">
-                    <div v-for="item in level2Data.children" :key="item.id" class="tree-item level2no3">
+                    <div
+                      v-for="item in level2Data.children"
+                      :key="item.id"
+                      class="tree-item level2no3"
+                    >
                       <div class="item-content">
                         <div class="item-top">
                           <div class="item-name-wrap">
-                            <van-icon :name="getStatusIcon(item.status)" size="14" :color="getStatusColor(item.status)" />
+                            <van-icon
+                              :name="getStatusIcon(item.status)"
+                              size="14"
+                              :color="getStatusColor(item.status)"
+                            />
                             <span class="item-name">{{ item.displayName }}</span>
                           </div>
                           <div class="item-right">
                             <span class="item-progress">{{ item.completionRate || 0 }}%</span>
-                            <span class="item-status" :style="{ color: getStatusColor(item.status) }">
+                            <span
+                              class="item-status"
+                              :style="{ color: getStatusColor(item.status) }"
+                            >
                               {{ getStatusLabel(item.status) }}
                             </span>
                           </div>
                         </div>
-                        <div v-if="item.status === 1 || item.status === 2 || item.status === 3" class="item-bottom">
+                        <div
+                          v-if="item.status === 1 || item.status === 2 || item.status === 3"
+                          class="item-bottom"
+                        >
                           <van-icon name="clock-o" size="12" color="#f97316" />
                           <span class="item-date">预期完成：{{ item.plannedEndDate }}</span>
                         </div>
@@ -245,21 +259,35 @@
                   </template>
                   <!-- 有二级工序的情况 -->
                   <template v-else-if="!level2Data.hasLevel3">
-                    <div v-for="item in level2Data.children" :key="item.id" class="tree-item level2no3">
+                    <div
+                      v-for="item in level2Data.children"
+                      :key="item.id"
+                      class="tree-item level2no3"
+                    >
                       <div class="item-content">
                         <div class="item-top">
                           <div class="item-name-wrap">
-                            <van-icon :name="getStatusIcon(item.status)" size="14" :color="getStatusColor(item.status)" />
+                            <van-icon
+                              :name="getStatusIcon(item.status)"
+                              size="14"
+                              :color="getStatusColor(item.status)"
+                            />
                             <span class="item-name">{{ item.displayName }}</span>
                           </div>
                           <div class="item-right">
                             <span class="item-progress">{{ item.completionRate || 0 }}%</span>
-                            <span class="item-status" :style="{ color: getStatusColor(item.status) }">
+                            <span
+                              class="item-status"
+                              :style="{ color: getStatusColor(item.status) }"
+                            >
                               {{ getStatusLabel(item.status) }}
                             </span>
                           </div>
                         </div>
-                        <div v-if="item.status === 1 || item.status === 2 || item.status === 3" class="item-bottom">
+                        <div
+                          v-if="item.status === 1 || item.status === 2 || item.status === 3"
+                          class="item-bottom"
+                        >
                           <van-icon name="clock-o" size="12" color="#f97316" />
                           <span class="item-date">预期完成：{{ item.plannedEndDate }}</span>
                         </div>
@@ -268,25 +296,41 @@
                   </template>
                   <template v-else>
                     <div class="tree-item level2" @click="toggleExpand(level1 + '|' + level2)">
-                      <span class="expand-icon">{{ isExpanded(level1 + '|' + level2) ? '▼' : '▶' }}</span>
+                      <span class="expand-icon">{{
+                        isExpanded(level1 + '|' + level2) ? '▼' : '▶'
+                      }}</span>
                       <span class="level-name">{{ level2 }}</span>
                     </div>
                     <template v-if="isExpanded(level1 + '|' + level2)">
-                      <div v-for="item in level2Data.children" :key="item.id" class="tree-item level3">
+                      <div
+                        v-for="item in level2Data.children"
+                        :key="item.id"
+                        class="tree-item level3"
+                      >
                         <div class="item-content">
                           <div class="item-top">
                             <div class="item-name-wrap">
-                              <van-icon :name="getStatusIcon(item.status)" size="14" :color="getStatusColor(item.status)" />
+                              <van-icon
+                                :name="getStatusIcon(item.status)"
+                                size="14"
+                                :color="getStatusColor(item.status)"
+                              />
                               <span class="item-name">{{ item.level3Process }}</span>
                             </div>
                             <div class="item-right">
                               <span class="item-progress">{{ item.completionRate || 0 }}%</span>
-                              <span class="item-status" :style="{ color: getStatusColor(item.status) }">
+                              <span
+                                class="item-status"
+                                :style="{ color: getStatusColor(item.status) }"
+                              >
                                 {{ getStatusLabel(item.status) }}
                               </span>
                             </div>
                           </div>
-                          <div v-if="item.status === 1 || item.status === 2 || item.status === 3" class="item-bottom">
+                          <div
+                            v-if="item.status === 1 || item.status === 2 || item.status === 3"
+                            class="item-bottom"
+                          >
                             <van-icon name="clock-o" size="12" color="#f97316" />
                             <span class="item-date">预期完成：{{ item.plannedEndDate }}</span>
                           </div>
@@ -414,11 +458,14 @@ const treeData = computed(() => {
       }
       // 使用 level1Process 作为 displayName，作为叶子节点
       map.get(l1).set('_leaf_', { children: [], hasLevel3: false });
-      map.get(l1).get('_leaf_').children.push({
-        ...item,
-        isLeaf: true,
-        displayName: l1,
-      });
+      map
+        .get(l1)
+        .get('_leaf_')
+        .children.push({
+          ...item,
+          isLeaf: true,
+          displayName: l1,
+        });
       return;
     }
 
@@ -1074,12 +1121,13 @@ function initChart() {
 }
 
 .item-status {
-  min-width: 52px;
+  min-width: 74px;
   padding: 3px 10px;
   border-radius: 12px;
   font-size: 11px;
   font-weight: 700;
-  text-align: center;
+  text-align: right;
+  display: inline-block\;;
 }
 
 .item-date {
