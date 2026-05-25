@@ -90,6 +90,118 @@
       </div>
     </div> -->
 
+    <!-- 设计单位 -->
+    <div class="bid-section design-section">
+      <div class="bid-header">
+        <van-tag color="#7c3aed" size="large">设计单位</van-tag>
+        <span class="bid-name">中油（新疆）石油工程有限公司</span>
+      </div>
+
+      <div class="bid-info">
+        <div class="bid-row">
+          <van-icon name="shop-o" class="icon-cyan" />
+          <span class="label">企业名称：</span>
+          <span class="value cyan">中油（新疆）石油工程有限公司</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="certificate" class="icon-cyan" />
+          <span class="label">企业资质：</span>
+          <div class="personnel-right">
+            <span class="value">石油天然气(海洋石油)行业甲级</span>
+            <span class="cert-link" @click="showImage('shejidanweizizhi01.png')">营业执照</span>
+            <span class="cert-link" @click="showImage('shejidanweizizhi02.png')">工程设计资质证书</span>
+          </div>
+        </div>
+        <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">肖冠军</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <div class="personnel-right">
+            <span class="value">罗新占</span>
+            <span class="cert-link" @click="showImage('luoxinzhan01.png')">高级专业技术资格证</span>
+          </div>
+        </div>
+        <div class="bid-row expand-row" @click="toggleExpandDesign">
+          <van-icon name="friends-o" class="icon-cyan" />
+          <span class="label">其他人员：</span>
+          <span class="value">共11人</span>
+          <van-icon :name="isExpandedDesign ? 'arrow-up' : 'arrow-down'" class="icon-cyan" />
+        </div>
+        <div class="other-personnel" v-show="isExpandedDesign">
+          <div class="personnel-item">
+            <span class="personnel-role">项目副经理</span>
+            <div class="personnel-right">
+              <span class="personnel-name">朱鹏飞</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">工艺工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">董晨</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">电气工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">王延磊</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">仪表工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">杜雷</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">通信工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">周遵西</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">结构工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">葛民</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">建筑工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">陈敏</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">给排水工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">王芳梅</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">道路工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">刘伟林</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">岩土工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">肖普三</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">天然气工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">贺陈琴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 一标段 -->
     <div class="bid-section bid-1">
       <div class="bid-header">
@@ -583,6 +695,7 @@ import { showImagePreview } from 'vant';
 const isExpanded = ref(false);
 const isExpanded1 = ref(false);
 const isExpanded2 = ref(false);
+const isExpandedDesign = ref(false);
 
 const showImage = filename => {
   const imageUrl = new URL(`./assets/${filename}`, import.meta.url).href;
@@ -604,6 +717,10 @@ const toggleExpand1 = () => {
 
 const toggleExpand2 = () => {
   isExpanded2.value = !isExpanded2.value;
+};
+
+const toggleExpandDesign = () => {
+  isExpandedDesign.value = !isExpandedDesign.value;
 };
 </script>
 
@@ -730,6 +847,10 @@ const toggleExpand2 = () => {
 
   &.bid-3::before {
     background-color: #10b981;
+  }
+
+  &.design-section::before {
+    background-color: #7c3aed;
   }
 }
 
