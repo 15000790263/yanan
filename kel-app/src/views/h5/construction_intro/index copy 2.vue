@@ -1,0 +1,907 @@
+<template>
+  <div class="construction-intro">
+    <!-- 顶部Logo -->
+    <div class="header-logo">
+      <img src="@/views/h5/assets/head.png" alt="延长石油logo" class="logo-img" />
+    </div>
+
+    <!-- 页面标题 -->
+    <div class="page-title">
+      <h2 class="subtitle">美好的一天 从安全开始</h2>
+      <h1 class="title">郝家坪联合站迁建工程</h1>
+      <p class="desc">项目实施单位信息</p>
+    </div>
+
+    <!-- 项目总体信息 -->
+    <!-- <div class="summary-card">
+      <div class="card-title">
+        <van-icon name="info-o" />
+        <span>项目总体信息</span>
+      </div>
+      <van-row :gutter="12" class="summary-grid">
+        <van-col span="12">
+          <div class="summary-item">
+            <p class="summary-label">项目总面积</p>
+            <p class="summary-value cyan">92 <span class="unit">亩</span></p>
+          </div>
+        </van-col>
+        <van-col span="12">
+          <div class="summary-item">
+            <p class="summary-label">总投资</p>
+            <p class="summary-value green">2.25 <span class="unit">亿元</span></p>
+          </div>
+        </van-col>
+        <van-col span="12">
+          <div class="summary-item">
+            <p class="summary-label">开工日期</p>
+            <p class="summary-value cyan">2026-03-20</p>
+          </div>
+        </van-col>
+        <van-col span="12">
+          <div class="summary-item">
+            <p class="summary-label">计划竣工</p>
+            <p class="summary-value green">2026-09-30</p>
+          </div>
+        </van-col>
+      </van-row>
+
+      <div class="project-intro">
+        <div class="intro-title">
+          <van-icon name="orders-o" class="icon-cyan" />
+          项目简介
+        </div>
+        <p class="intro-text">
+          杏子川采油厂郝家坪联合站迁建工程项目，规划建设一座原油处理及集输数字化综合联合站，设计年处理原油65万吨，处理污水35万方，新建供水、集输、供气管线共计38.6km。该站来油共分三部分，分别是墩也联合站管线来油、坪桥联合站管线来油以及车辆拉油，经过加温脱水处理后输送至永坪炼油厂。
+        </p>
+      </div>
+    </div> -->
+
+    <!-- 工程基本信息 -->
+    <!-- <div class="info-card">
+      <div class="card-title">
+        <van-icon name="info-o" />
+        <span>工程基本信息</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-row">
+          <span class="label">工程名称：</span>
+          <span class="value accent">郝家坪联合站迁建工程</span>
+        </div>
+        <div class="info-row">
+          <span class="label">建设单位：</span>
+          <span class="value">延长油田股份有限公司杏子川采油厂</span>
+        </div>
+        <div class="info-row">
+          <span class="label">设计单位：</span>
+          <span class="value">中油（新疆）石油工程有限公司</span>
+        </div>
+        <div class="info-row">
+          <span class="label">地勘单位：</span>
+          <span class="value">陕西中岩工程勘察有限公司</span>
+        </div>
+        <div class="info-row">
+          <span class="label">监理单位：</span>
+          <span class="value">文信工程咨询有限公司</span>
+        </div>
+        <div class="info-row">
+          <span class="label">工程地点：</span>
+          <span class="value">延安市安塞区建华寺镇</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- 一标段 -->
+    <div class="bid-section bid-1">
+      <div class="bid-header">
+        <van-tag type="primary" size="large">一标段</van-tag>
+        <span class="bid-name">土方及生活区工程</span>
+      </div>
+
+      <div class="bid-info">
+        <div class="bid-row">
+          <van-icon name="shop-o" class="icon-cyan" />
+          <span class="label">承建单位：</span>
+          <span class="value cyan">陕西华衡城市建设有限公司</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="certificate" class="icon-cyan" />
+          <span class="label">企业资质：</span>
+          <span class="value clickable" @click="showQiZizhi">建筑工程施工总承包一级</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">周鸿</span>
+          <span class="value ml">13891120727</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <span class="value clickable" @click="showCert('袁帅')">袁帅</span>
+          <span class="value ml">15706000474</span>
+        </div>
+        <div class="bid-row expand-row" @click="toggleExpand1">
+          <van-icon name="friends-o" class="icon-cyan" />
+          <span class="label">其他人员：</span>
+          <span class="value">共8人</span>
+          <van-icon :name="isExpanded1 ? 'arrow-up' : 'arrow-down'" class="icon-cyan ml-auto" />
+        </div>
+        <div class="other-personnel" v-show="isExpanded1">
+          <div class="personnel-item">
+            <span class="personnel-role">技术负责人</span>
+            <span class="personnel-name">任规定</span>
+          </div>
+          <div class="personnel-item" @click="showCert('王建峰')">
+            <span class="personnel-role">安全负责人</span>
+            <span class="personnel-name clickable">王建峰</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">安全员</span>
+            <span class="personnel-name">刘安政</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">施工员</span>
+            <span class="personnel-name">赵晨阳</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">质量负责人</span>
+            <span class="personnel-name">卫江</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">材料员</span>
+            <span class="personnel-name">杨增奇</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">资料员</span>
+            <span class="personnel-name">刘小娜</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">造价负责人</span>
+            <span class="personnel-name">张泽</span>
+          </div>
+        </div>
+        <div class="bid-row">
+          <van-icon name="chart-trending-o" class="icon-green" />
+          <span class="label">当前进度：</span>
+          <span class="value green">19.64%</span>
+        </div>
+      </div>
+
+      <div class="scope-box">
+        <div class="scope-title">
+          <van-icon name="orders-o" class="icon-cyan" />
+          工程范围
+        </div>
+        <ul class="scope-list">
+          <li><van-icon name="passed" class="icon-success" />前期土方工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸油平台及护坡</li>
+          <li><van-icon name="clock-o" class="icon-warning" />综合办公楼</li>
+        </ul>
+      </div>
+
+      <van-progress
+        :percentage="19.64"
+        :stroke-width="8"
+        color="#10b981"
+        track-color="#e5e7eb"
+        class="progress"
+      />
+      <p class="progress-tip">预计完成日期：2026-09-30</p>
+    </div>
+
+    <!-- 二标段 -->
+    <div class="bid-section bid-2">
+      <div class="bid-header">
+        <van-tag color="#06b6d4" size="large">二标段</van-tag>
+        <span class="bid-name">数字化及生产区工程</span>
+      </div>
+
+      <div class="bid-info">
+        <div class="bid-row">
+          <van-icon name="shop-o" class="icon-cyan" />
+          <span class="label">承建单位：</span>
+          <span class="value cyan">中国化学工程第四建设有限公司</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="certificate" class="icon-cyan" />
+          <span class="label">企业资质：</span>
+          <span class="value clickable" @click="showErBiaoQiZizhi">化工石油工程施工总承包特级</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">杨国良</span>
+          <span class="value ml">15529555961</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <span class="value clickable" @click="showCert('王振')">王振</span>
+          <span class="value ml">18240898555</span>
+        </div>
+        <div class="bid-row expand-row" @click="toggleExpand">
+          <van-icon name="friends-o" class="icon-cyan" />
+          <span class="label">其他人员：</span>
+          <span class="value">共16人</span>
+          <van-icon :name="isExpanded ? 'arrow-up' : 'arrow-down'" class="icon-cyan ml-auto" />
+        </div>
+        <div class="other-personnel" v-show="isExpanded">
+          <div class="personnel-item" @click="showCert('樊智宏')">
+            <span class="personnel-role">技术负责人</span>
+            <span class="personnel-name clickable">樊智宏</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">技术员</span>
+            <span class="personnel-name">朱恪炯</span>
+          </div>
+          <div class="personnel-item" @click="showCert('陈贵珍')">
+            <span class="personnel-role">专职安全负责人</span>
+            <span class="personnel-name clickable">陈贵珍</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">质量负责人</span>
+            <span class="personnel-name">雷骏溢</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">造价负责人</span>
+            <span class="personnel-name">赵韬</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">施工员</span>
+            <span class="personnel-name">吴毅丰</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">施工员</span>
+            <span class="personnel-name">刘泽宇</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">施工员</span>
+            <span class="personnel-name">张颍</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">质量员</span>
+            <span class="personnel-name">梁熙尧</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">质量员</span>
+            <span class="personnel-name">丁晓辉</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">安全员</span>
+            <span class="personnel-name">李国斌</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">安全员</span>
+            <span class="personnel-name">于金龙</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">安全员</span>
+            <span class="personnel-name">周银鹏</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">材料员</span>
+            <span class="personnel-name">刘苏玉</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">资料员</span>
+            <span class="personnel-name">李毅娇</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">造价员</span>
+            <span class="personnel-name">陈继荣</span>
+          </div>
+        </div>
+        <div class="bid-row">
+          <van-icon name="chart-trending-o" class="icon-green" />
+          <span class="label">当前进度：</span>
+          <span class="value green">15.27%</span>
+        </div>
+      </div>
+
+      <div class="scope-box">
+        <div class="scope-title">
+          <van-icon name="orders-o" class="icon-cyan" />
+          工程范围
+        </div>
+        <ul class="scope-list">
+          <li><van-icon name="clock-o" class="icon-warning" />15具罐</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸油口</li>
+          <li><van-icon name="clock-o" class="icon-warning" />卸水口</li>
+          <li><van-icon name="clock-o" class="icon-warning" />消防泵房及配电室</li>
+          <li><van-icon name="clock-o" class="icon-warning" />水处理间</li>
+          <li><van-icon name="clock-o" class="icon-warning" />锅炉房</li>
+          <li><van-icon name="clock-o" class="icon-warning" />生产区配套</li>
+          <li><van-icon name="clock-o" class="icon-warning" />数字化</li>
+        </ul>
+      </div>
+
+      <van-progress
+        :percentage="15.27"
+        :stroke-width="8"
+        color="#2563eb"
+        track-color="#e5e7eb"
+        class="progress"
+      />
+      <p class="progress-tip">预计完成日期：2026-09-30</p>
+    </div>
+
+    <!-- 三标段 -->
+    <div class="bid-section bid-3">
+      <div class="bid-header">
+        <van-tag type="success" size="large">三标段</van-tag>
+        <span class="bid-name">站外部分</span>
+      </div>
+
+      <div class="bid-info">
+        <div class="bid-row">
+          <van-icon name="shop-o" class="icon-cyan" />
+          <span class="label">承建单位：</span>
+          <span class="value cyan">陕西建工第九建设集团有限公司</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="certificate" class="icon-cyan" />
+          <span class="label">企业资质：</span>
+          <span class="value clickable" @click="showSanBiaoQiZizhi">建筑工程施工总承包特级</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">韩建伟</span>
+          <span class="value ml"></span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">项目经理：</span>
+          <span class="value clickable" @click="showCert('李海清')">李海清</span>
+          <span class="value ml">13186308699</span>
+        </div>
+        <div class="bid-row expand-row" @click="toggleExpand2">
+          <van-icon name="friends-o" class="icon-cyan" />
+          <span class="label">其他人员：</span>
+          <span class="value">共9人</span>
+          <van-icon :name="isExpanded2 ? 'arrow-up' : 'arrow-down'" class="icon-cyan ml-auto" />
+        </div>
+        <div class="other-personnel" v-show="isExpanded2">
+          <div class="personnel-item" @click="showCert('余德强')">
+            <span class="personnel-role">项目技术负责人</span>
+            <span class="personnel-name clickable">余德强</span>
+          </div>
+          <div class="personnel-item" @click="showCert('李超')">
+            <span class="personnel-role">项目安全员</span>
+            <span class="personnel-name clickable">李超</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">项目安全员</span>
+            <span class="personnel-name">贺治州</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">施工员</span>
+            <span class="personnel-name">王磊</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">质量员</span>
+            <span class="personnel-name">郭磊</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">造价员</span>
+            <span class="personnel-name">李雄伟</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">资料员</span>
+            <span class="personnel-name">杨杰</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">材料员</span>
+            <span class="personnel-name">张阳</span>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">安全员</span>
+            <span class="personnel-name">刘延东</span>
+          </div>
+        </div>
+        <div class="bid-row">
+          <van-icon name="chart-trending-o" class="icon-green" />
+          <span class="label">当前进度：</span>
+          <span class="value green">29.0%</span>
+        </div>
+      </div>
+
+      <div class="scope-box">
+        <div class="scope-title">
+          <van-icon name="orders-o" class="icon-cyan" />
+          工程范围
+        </div>
+        <ul class="scope-list">
+          <li><van-icon name="clock-o" class="icon-warning" />2.6公里沥青道路及配套工程</li>
+          <li>
+            <van-icon name="clock-o" class="icon-warning" />DN150生活供水管线5.6公里及配套工程
+          </li>
+          <li><van-icon name="clock-o" class="icon-warning" />D219生产供水管线4.9公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />D133输油管线4.4公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />D114输油管线4.3公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />D219外输管线3.98公里及配套工程</li>
+          <li>
+            <van-icon name="clock-o" class="icon-warning" />DN150柔性复合注水管线4.9公里及配套工程
+          </li>
+          <li><van-icon name="clock-o" class="icon-warning" />D60天然气管线2.65公里及配套工程</li>
+          <li><van-icon name="clock-o" class="icon-warning" />敷设光缆14.55公里</li>
+        </ul>
+      </div>
+
+      <van-progress
+        :percentage="29.0"
+        :stroke-width="8"
+        color="#2563eb"
+        track-color="#e5e7eb"
+        class="progress"
+      />
+      <p class="progress-tip">预计完成日期：2026-09-30</p>
+    </div>
+
+    <!-- 底部图片 -->
+    <div class="footer-img">
+      <img src="@/views/h5/assets/foot.png" alt="footer" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { showImagePreview } from 'vant';
+
+const isExpanded = ref(false);
+const isExpanded1 = ref(false);
+const isExpanded2 = ref(false);
+const certMap = {
+  袁帅: ['yuanshuai01.png', 'yuanshuai02.png', 'yuanshuai03.png'].map(
+    name => new URL(`./assets/${name}`, import.meta.url).href
+  ),
+  王振: ['wangzhen01.png', 'wangzhen02.png', 'wangzhen03.png'].map(
+    name => new URL(`./assets/${name}`, import.meta.url).href
+  ),
+  王建峰: ['wangjianfeng.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
+  樊智宏: ['fanzhihong01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
+  陈贵珍: ['chenguizhen01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
+  李海清: ['lihaiqing01.png', 'lihaiqing02.png', 'lihaiqing03.png'].map(
+    name => new URL(`./assets/${name}`, import.meta.url).href
+  ),
+  李超: ['lichao01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
+  余德强: ['yudeqiang01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
+};
+const qiZizhiImage = new URL('./assets/yibiaoqiyezizhi.png', import.meta.url).href;
+const erBiaoQiZizhiImages = [
+  'erbiaoqiyezizhi01.png',
+  'erbiaoqiyezizhi02.png',
+  'erbiaoqiyezizhi03.png',
+  'erbiaoqiyezizhi04.png',
+  'erbiaoqiyezizhi05.png',
+].map(name => new URL(`./assets/${name}`, import.meta.url).href);
+const sanBiaoQiZizhiImages = [
+  'sanbiaoqiyezizhi01.png',
+  'sanbiaoqiyezizhi02.png',
+  'sanbiaoqiyezizhi03.png',
+  'sanbiaoqiyezizhi04.png',
+].map(name => new URL(`./assets/${name}`, import.meta.url).href);
+
+const showCert = name => {
+  const images = certMap[name];
+  if (images) {
+    showImagePreview({
+      images,
+      showIndex: false,
+      closeable: true,
+      title: name + '证件信息',
+    });
+  }
+};
+
+const showQiZizhi = () => {
+  showImagePreview({
+    images: [qiZizhiImage],
+    showIndex: false,
+    closeable: true,
+    title: '企业资质',
+  });
+};
+
+const showErBiaoQiZizhi = () => {
+  showImagePreview({
+    images: erBiaoQiZizhiImages,
+    showIndex: false,
+    closeable: true,
+    title: '企业资质',
+  });
+};
+
+const showSanBiaoQiZizhi = () => {
+  showImagePreview({
+    images: sanBiaoQiZizhiImages,
+    showIndex: false,
+    closeable: true,
+    title: '企业资质',
+  });
+};
+
+const toggleExpand = () => {
+  isExpanded.value = !isExpanded.value;
+};
+
+const toggleExpand1 = () => {
+  isExpanded1.value = !isExpanded1.value;
+};
+
+const toggleExpand2 = () => {
+  isExpanded2.value = !isExpanded2.value;
+};
+</script>
+
+<style lang="less" scoped>
+.construction-intro {
+  background-color: #fff;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.header-logo {
+  width: 100%;
+  padding: 0;
+
+  .logo-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.page-title {
+  text-align: center;
+  padding: 16px;
+
+  .subtitle {
+    font-size: 16px;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  .desc {
+    font-size: 16px;
+    color: #374151;
+  }
+}
+
+.info-card {
+  margin: 0 12px 12px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.info-grid {
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .label {
+    color: #6b7280;
+    min-width: 70px;
+  }
+
+  .value {
+    color: #374151;
+    text-align: right;
+    flex: 1;
+
+    &.accent {
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    &.success {
+      color: #16a34a;
+      font-weight: 500;
+    }
+  }
+
+  .ml {
+    margin-left: 16px;
+  }
+}
+
+.bid-section {
+  margin: 0 12px 12px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+
+  &.bid-1::before {
+    background-color: #2563eb;
+  }
+
+  &.bid-2::before {
+    background-color: #06b6d4;
+  }
+
+  &.bid-3::before {
+    background-color: #10b981;
+  }
+}
+
+.bid-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+
+  .bid-name {
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+  }
+}
+
+.bid-info {
+  margin-bottom: 12px;
+
+  .bid-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    flex-wrap: wrap;
+
+    &.expand-row {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ml-auto {
+      margin-left: auto;
+    }
+  }
+
+  .label {
+    color: #6b7280;
+  }
+
+  .value {
+    color: #374151;
+
+    &.cyan {
+      color: #06b6d4;
+      font-weight: 600;
+    }
+
+    &.green {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    &.clickable {
+      color: #06b6d4;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  }
+}
+
+.icon-cyan {
+  color: #06b6d4;
+  margin-right: 4px;
+}
+
+.icon-green {
+  color: #10b981;
+  margin-right: 4px;
+}
+
+.icon-success {
+  color: #16a34a;
+  margin-right: 4px;
+}
+
+.icon-warning {
+  color: #f97316;
+  margin-right: 4px;
+}
+
+.scope-box {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+
+  .scope-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .scope-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 6px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.other-personnel {
+  background: #f0f9ff;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+
+  .personnel-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #e0f2fe;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .personnel-role {
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  .personnel-name {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 500;
+
+    &.clickable {
+      color: #06b6d4;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  }
+}
+
+.progress {
+  margin-bottom: 6px;
+}
+
+.progress-tip {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: right;
+  margin: 0;
+}
+
+.summary-card {
+  margin: 0 12px 12px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.summary-grid {
+  margin-bottom: 12px;
+}
+
+.summary-item {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  text-align: center;
+
+  .summary-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+
+  .summary-value {
+    font-size: 20px;
+    font-weight: bold;
+
+    .unit {
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    &.cyan {
+      color: #06b6d4;
+    }
+
+    &.green {
+      color: #16a34a;
+    }
+  }
+}
+
+.project-intro {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 12px;
+
+  .intro-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .intro-text {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.footer-img {
+  margin-top: 12px;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>

@@ -106,58 +106,93 @@
         <div class="bid-row">
           <van-icon name="certificate" class="icon-cyan" />
           <span class="label">企业资质：</span>
-          <span class="value clickable" @click="showQiZizhi">建筑工程施工总承包一级</span>
+          <div class="personnel-right">
+            <span class="value">建筑工程施工总承包一级</span>
+            <span class="cert-link" @click="showImage('yibiaoqiyezizhi.png')"
+              >建筑业企业资质证书（副本）</span
+            >
+          </div>
         </div>
         <div class="bid-row">
           <van-icon name="user-o" class="icon-cyan" />
           <span class="label">单位法人：</span>
-          <span class="value">周鸿</span>
-          <span class="value ml">13891120727</span>
+          <span class="value">杨国良</span>
+          <span class="value">15529555961</span>
         </div>
         <div class="bid-row">
           <van-icon name="manager-o" class="icon-cyan" />
           <span class="label">项目经理：</span>
-          <span class="value clickable" @click="showCert('袁帅')">袁帅</span>
-          <span class="value ml">15706000474</span>
+          <div class="personnel-right">
+            <div>
+              <span class="value">袁帅</span>
+              <span class="value">15706000474</span>
+            </div>
+            <span class="cert-link" @click="showImage('yuanshuai01.png')">二级建造师注册证书</span>
+            <span class="cert-link" @click="showImage('yuanshuai02.png')"
+              >建筑施工企业项目负责人安全生产考核合格证书</span
+            >
+            <span class="cert-link" @click="showImage('yuanshuai03.png')"
+              >陕西省二级建造师执业资格证书</span
+            >
+          </div>
         </div>
         <div class="bid-row expand-row" @click="toggleExpand1">
           <van-icon name="friends-o" class="icon-cyan" />
           <span class="label">其他人员：</span>
           <span class="value">共8人</span>
-          <van-icon :name="isExpanded1 ? 'arrow-up' : 'arrow-down'" class="icon-cyan ml-auto" />
+          <van-icon :name="isExpanded1 ? 'arrow-up' : 'arrow-down'" class="icon-cyan" />
         </div>
         <div class="other-personnel" v-show="isExpanded1">
           <div class="personnel-item">
             <span class="personnel-role">技术负责人</span>
-            <span class="personnel-name">任规定</span>
+            <div class="personnel-right">
+              <span class="personnel-name">任规定</span>
+            </div>
           </div>
-          <div class="personnel-item" @click="showCert('王建峰')">
+          <div class="personnel-item">
             <span class="personnel-role">安全负责人</span>
-            <span class="personnel-name clickable">王建峰</span>
+            <div class="personnel-right">
+              <span class="personnel-name">王建峰</span>
+              <span class="cert-link" @click="showImage('wangjianfeng.png')"
+                >建筑施工企业综合类专职安全生产管理人员安全生产考核合格证书</span
+              >
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">安全员</span>
-            <span class="personnel-name">刘安政</span>
+            <div class="personnel-right">
+              <span class="personnel-name">刘安政</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">施工员</span>
-            <span class="personnel-name">赵晨阳</span>
+            <div class="personnel-right">
+              <span class="personnel-name">赵晨阳</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">质量负责人</span>
-            <span class="personnel-name">卫江</span>
+            <div class="personnel-right">
+              <span class="personnel-name">卫江</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">材料员</span>
-            <span class="personnel-name">杨增奇</span>
+            <div class="personnel-right">
+              <span class="personnel-name">杨增奇</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">资料员</span>
-            <span class="personnel-name">刘小娜</span>
+            <div class="personnel-right">
+              <span class="personnel-name">刘小娜</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">造价负责人</span>
-            <span class="personnel-name">张泽</span>
+            <div class="personnel-right">
+              <span class="personnel-name">张泽</span>
+            </div>
           </div>
         </div>
         <div class="bid-row">
@@ -205,50 +240,98 @@
         <div class="bid-row">
           <van-icon name="certificate" class="icon-cyan" />
           <span class="label">企业资质：</span>
-          <span class="value clickable" @click="showErBiaoQiZizhi">化工石油工程施工总承包特级</span>
+          <div class="personnel-right">
+            <span class="value">化工石油工程施工总承包特级</span>
+            <span class="cert-link" @click="showImage('erbiaoqiyezizhi01.png')"
+              >营业执照（副本）</span
+            >
+            <span class="cert-link" @click="showImage('erbiaoqiyezizhi02.png')"
+              >安全生产许可证</span
+            >
+            <span class="cert-link" @click="showImage('erbiaoqiyezizhi03.png')"
+              >特种设备生产许可证（压力容器制造）</span
+            >
+            <span class="cert-link" @click="showImage('erbiaoqiyezizhi04.png')"
+              >特种设备生产许可证（锅炉安装）</span
+            >
+            <span class="cert-link" @click="showImage('erbiaoqiyezizhi05.png')"
+              >化工装置拆除施工企业安全服务能力等级证书（甲级）</span
+            >
+          </div>
         </div>
         <div class="bid-row">
           <van-icon name="user-o" class="icon-cyan" />
           <span class="label">单位法人：</span>
-          <span class="value">杨国良</span>
-          <span class="value ml">15529555961</span>
+          <span class="value">周鸿</span>
+          <span class="value">13891120727</span>
         </div>
         <div class="bid-row">
           <van-icon name="manager-o" class="icon-cyan" />
           <span class="label">项目经理：</span>
-          <span class="value clickable" @click="showCert('王振')">王振</span>
-          <span class="value ml">18240898555</span>
+          <div class="personnel-right">
+            <div>
+              <span class="value">王振</span>
+              <span class="value">18240898555</span>
+            </div>
+            <span class="cert-link" @click="showImage('wangzhen01.png')"
+              >中华人民共和国一级建造师注册证书</span
+            >
+            <span class="cert-link" @click="showImage('wangzhen02.png')"
+              >建筑施工企业项目负责人安全生产考核合格证书</span
+            >
+            <span class="cert-link" @click="showImage('wangzhen03.png')"
+              >陕西省专业技术职称资格证书 - 副高级工程师</span
+            >
+          </div>
         </div>
         <div class="bid-row expand-row" @click="toggleExpand">
           <van-icon name="friends-o" class="icon-cyan" />
           <span class="label">其他人员：</span>
           <span class="value">共16人</span>
-          <van-icon :name="isExpanded ? 'arrow-up' : 'arrow-down'" class="icon-cyan ml-auto" />
+          <van-icon :name="isExpanded ? 'arrow-up' : 'arrow-down'" class="icon-cyan" />
         </div>
         <div class="other-personnel" v-show="isExpanded">
-          <div class="personnel-item" @click="showCert('樊智宏')">
+          <div class="personnel-item">
             <span class="personnel-role">技术负责人</span>
-            <span class="personnel-name clickable">樊智宏</span>
+            <div class="personnel-right">
+              <span class="personnel-name">樊智宏</span>
+              <span class="cert-link" @click="showImage('fanzhihong01.png')"
+                >专业技术资格证书 - 高级工程师</span
+              >
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">技术员</span>
-            <span class="personnel-name">朱恪炯</span>
+            <div class="personnel-right">
+              <span class="personnel-name">朱恪炯</span>
+            </div>
           </div>
-          <div class="personnel-item" @click="showCert('陈贵珍')">
+          <div class="personnel-item">
             <span class="personnel-role">专职安全负责人</span>
-            <span class="personnel-name clickable">陈贵珍</span>
+            <div class="personnel-right">
+              <span class="personnel-name">陈贵珍</span>
+              <span class="cert-link" @click="showImage('chenguizhen01.png')"
+                >建筑施工企业土建类专职安全生产管理人员安全生产考核合格证书</span
+              >
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">质量负责人</span>
-            <span class="personnel-name">雷骏溢</span>
+            <div class="personnel-right">
+              <span class="personnel-name">雷骏溢</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">造价负责人</span>
-            <span class="personnel-name">赵韬</span>
+            <div class="personnel-right">
+              <span class="personnel-name">赵韬</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">施工员</span>
-            <span class="personnel-name">吴毅丰</span>
+            <div class="personnel-right">
+              <span class="personnel-name">吴毅丰</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">施工员</span>
@@ -341,7 +424,21 @@
         <div class="bid-row">
           <van-icon name="certificate" class="icon-cyan" />
           <span class="label">企业资质：</span>
-          <span class="value clickable" @click="showSanBiaoQiZizhi">建筑工程施工总承包特级</span>
+          <div class="personnel-right">
+            <span class="value">建筑工程施工总承包特级</span>
+            <span class="cert-link" @click="showImage('sanbiaoqiyezizhi01.png')"
+              >营业执照（副本）</span
+            >
+            <span class="cert-link" @click="showImage('sanbiaoqiyezizhi02.png')"
+              >建筑业企业资质证书（副本）</span
+            >
+            <span class="cert-link" @click="showImage('sanbiaoqiyezizhi03.png')"
+              >特种设备生产许可证</span
+            >
+            <span class="cert-link" @click="showImage('sanbiaoqiyezizhi04.png')"
+              >安全生产许可证</span
+            >
+          </div>
         </div>
         <div class="bid-row">
           <van-icon name="user-o" class="icon-cyan" />
@@ -352,51 +449,85 @@
         <div class="bid-row">
           <van-icon name="manager-o" class="icon-cyan" />
           <span class="label">项目经理：</span>
-          <span class="value clickable" @click="showCert('李海清')">李海清</span>
-          <span class="value ml">13186308699</span>
+          <div class="personnel-right">
+            <span class="value">李海清13186308699</span>
+            <span class="cert-link" @click="showImage('lihaiqing01.png')"
+              >一级建造师执业资格证书</span
+            >
+            <span class="cert-link" @click="showImage('lihaiqing02.png')"
+              >中华人民共和国一级建造师注册证书</span
+            >
+            <span class="cert-link" @click="showImage('lihaiqing03.png')"
+              >建筑施工企业项目负责人安全生产考核合格证书</span
+            >
+          </div>
         </div>
         <div class="bid-row expand-row" @click="toggleExpand2">
           <van-icon name="friends-o" class="icon-cyan" />
           <span class="label">其他人员：</span>
           <span class="value">共9人</span>
-          <van-icon :name="isExpanded2 ? 'arrow-up' : 'arrow-down'" class="icon-cyan ml-auto" />
+          <van-icon :name="isExpanded2 ? 'arrow-up' : 'arrow-down'" class="icon-cyan" />
         </div>
         <div class="other-personnel" v-show="isExpanded2">
-          <div class="personnel-item" @click="showCert('余德强')">
+          <div class="personnel-item">
             <span class="personnel-role">项目技术负责人</span>
-            <span class="personnel-name clickable">余德强</span>
-          </div>
-          <div class="personnel-item" @click="showCert('李超')">
-            <span class="personnel-role">项目安全员</span>
-            <span class="personnel-name clickable">李超</span>
+            <div class="personnel-right">
+              <span class="personnel-name">余德强</span>
+              <span class="cert-link" @click="showImage('yudeqiang01.png')"
+                >陕西省专业技术职称资格证书 - 中级工程师</span
+              >
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">项目安全员</span>
-            <span class="personnel-name">贺治州</span>
+            <div class="personnel-right">
+              <span class="personnel-name">李超</span>
+              <span class="cert-link" @click="showImage('lichao01.png')"
+                >建筑施工企业"安管人员"安全生产考核合格证书</span
+              >
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">项目安全员</span>
+            <div class="personnel-right">
+              <span class="personnel-name">贺治州</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">施工员</span>
-            <span class="personnel-name">王磊</span>
+            <div class="personnel-right">
+              <span class="personnel-name">王磊</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">质量员</span>
-            <span class="personnel-name">郭磊</span>
+            <div class="personnel-right">
+              <span class="personnel-name">郭磊</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">造价员</span>
-            <span class="personnel-name">李雄伟</span>
+            <div class="personnel-right">
+              <span class="personnel-name">李雄伟</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">资料员</span>
-            <span class="personnel-name">杨杰</span>
+            <div class="personnel-right">
+              <span class="personnel-name">杨杰</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">材料员</span>
-            <span class="personnel-name">张阳</span>
+            <div class="personnel-right">
+              <span class="personnel-name">张阳</span>
+            </div>
           </div>
           <div class="personnel-item">
             <span class="personnel-role">安全员</span>
-            <span class="personnel-name">刘延东</span>
+            <div class="personnel-right">
+              <span class="personnel-name">刘延东</span>
+            </div>
           </div>
         </div>
         <div class="bid-row">
@@ -452,73 +583,14 @@ import { showImagePreview } from 'vant';
 const isExpanded = ref(false);
 const isExpanded1 = ref(false);
 const isExpanded2 = ref(false);
-const certMap = {
-  袁帅: ['yuanshuai01.png', 'yuanshuai02.png', 'yuanshuai03.png'].map(
-    name => new URL(`./assets/${name}`, import.meta.url).href
-  ),
-  王振: ['wangzhen01.png', 'wangzhen02.png', 'wangzhen03.png'].map(
-    name => new URL(`./assets/${name}`, import.meta.url).href
-  ),
-  王建峰: ['wangjianfeng.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
-  樊智宏: ['fanzhihong01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
-  陈贵珍: ['chenguizhen01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
-  李海清: ['lihaiqing01.png', 'lihaiqing02.png', 'lihaiqing03.png'].map(
-    name => new URL(`./assets/${name}`, import.meta.url).href
-  ),
-  李超: ['lichao01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
-  余德强: ['yudeqiang01.png'].map(name => new URL(`./assets/${name}`, import.meta.url).href),
-};
-const qiZizhiImage = new URL('./assets/yibiaoqiyezizhi.png', import.meta.url).href;
-const erBiaoQiZizhiImages = [
-  'erbiaoqiyezizhi01.png',
-  'erbiaoqiyezizhi02.png',
-  'erbiaoqiyezizhi03.png',
-  'erbiaoqiyezizhi04.png',
-  'erbiaoqiyezizhi05.png',
-].map(name => new URL(`./assets/${name}`, import.meta.url).href);
-const sanBiaoQiZizhiImages = [
-  'sanbiaoqiyezizhi01.png',
-  'sanbiaoqiyezizhi02.png',
-  'sanbiaoqiyezizhi03.png',
-  'sanbiaoqiyezizhi04.png',
-].map(name => new URL(`./assets/${name}`, import.meta.url).href);
 
-const showCert = name => {
-  const images = certMap[name];
-  if (images) {
-    showImagePreview({
-      images,
-      showIndex: false,
-      closeable: true,
-      title: name + '证件信息',
-    });
-  }
-};
-
-const showQiZizhi = () => {
+const showImage = filename => {
+  const imageUrl = new URL(`./assets/${filename}`, import.meta.url).href;
   showImagePreview({
-    images: [qiZizhiImage],
+    images: [imageUrl],
     showIndex: false,
     closeable: true,
-    title: '企业资质',
-  });
-};
-
-const showErBiaoQiZizhi = () => {
-  showImagePreview({
-    images: erBiaoQiZizhiImages,
-    showIndex: false,
-    closeable: true,
-    title: '企业资质',
-  });
-};
-
-const showSanBiaoQiZizhi = () => {
-  showImagePreview({
-    images: sanBiaoQiZizhiImages,
-    showIndex: false,
-    closeable: true,
-    title: '企业资质',
+    title: filename,
   });
 };
 
@@ -679,18 +751,38 @@ const toggleExpand2 = () => {
 
   .bid-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 8px;
     font-size: 13px;
     flex-wrap: wrap;
 
+    .personnel-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex: 1;
+      min-width: 0;
+
+      .cert-link {
+        display: block;
+        margin-top: 6px;
+        padding: 4px 8px;
+        background: #e0f2fe;
+        border-radius: 4px;
+        color: #0369a1;
+        font-weight: 500;
+        font-size: 12px;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        box-sizing: border-box;
+      }
+    }
+
     &.expand-row {
       cursor: pointer;
       user-select: none;
-    }
-
-    .ml-auto {
-      margin-left: auto;
     }
   }
 
@@ -700,10 +792,16 @@ const toggleExpand2 = () => {
 
   .value {
     color: #374151;
+    margin-left: auto;
+
+    & + .value {
+      margin-left: unset !important;
+    }
 
     &.cyan {
       color: #06b6d4;
       font-weight: 600;
+      margin-left: auto;
     }
 
     &.green {
@@ -723,6 +821,7 @@ const toggleExpand2 = () => {
 .icon-cyan {
   color: #06b6d4;
   margin-right: 4px;
+  margin-top: 3px;
 }
 
 .icon-green {
@@ -783,6 +882,7 @@ const toggleExpand2 = () => {
   .personnel-item {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     padding: 6px 0;
     border-bottom: 1px solid #e0f2fe;
 
@@ -794,6 +894,30 @@ const toggleExpand2 = () => {
   .personnel-role {
     color: #64748b;
     font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .personnel-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: 1;
+    min-width: 0;
+
+    .cert-link {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 8px;
+      background: #e0f2fe;
+      border-radius: 4px;
+      color: #0369a1;
+      font-weight: 500;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
   }
 
   .personnel-name {
@@ -806,6 +930,46 @@ const toggleExpand2 = () => {
       cursor: pointer;
       text-decoration: underline;
     }
+  }
+}
+
+.cert-link {
+  display: inline-block;
+  padding: 4px 8px;
+  margin: 4px 2px 0 2px;
+  background: #e0f2fe;
+  border-radius: 4px;
+  color: #0369a1;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.personnel-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+
+  .cert-link {
+    display: block;
+    margin-top: 6px;
+    padding: 4px 8px;
+    background: #e0f2fe;
+    border-radius: 4px;
+    color: #0369a1;
+    font-weight: 500;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-sizing: border-box;
   }
 }
 
