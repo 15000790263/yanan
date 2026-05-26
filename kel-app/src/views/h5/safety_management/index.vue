@@ -22,25 +22,25 @@
         </h3>
         <div class="stats-row">
           <div class="stat-item">
-            <div class="stat-value text-accent-cyan">8</div>
+            <div class="stat-value text-accent-cyan">{{ personStats.manager }}</div>
             <div class="stat-label">管理人员</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value text-accent-green">95</div>
+            <div class="stat-value text-accent-green">{{ personStats.worker }}</div>
             <div class="stat-label">施工人员</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value text-accent-orange">13</div>
+            <div class="stat-value text-accent-orange">{{ personStats.special }}</div>
             <div class="stat-label">特殊作业人员</div>
           </div>
         </div>
         <div class="stats-row mt-3">
           <div class="stat-item">
-            <div class="stat-value text-accent-blue">116</div>
+            <div class="stat-value text-accent-blue">{{ personStats.total }}</div>
             <div class="stat-label">当前在场总人数</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value text-accent-green">100%</div>
+            <div class="stat-value text-accent-green">{{ personStats.attendanceRate }}</div>
             <div class="stat-label">人员到岗率</div>
           </div>
         </div>
@@ -195,12 +195,72 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import * as echarts from 'echarts';
+import { getPersonTypeGroupByPersonType, getPersonTypeGroupByPersonTypeBySection } from '@/api/safety';
 
 const sectionPersonnel = ref([
-  { name: '一标段 - 土方及生活区', total: 30, manager: 0, worker: 26, special: 4 },
-  { name: '二标段 - 数字化及生产区', total: 27, manager: 0, worker: 27, special: 0 },
-  { name: '三标段 - 站外工程', total: 50, manager: 8, worker: 42, special: 0 },
+  { name: '一标段 - 土方及生活区', total: 0, manager: 0, worker: 0, special: 0 },
+  { name: '二标段 - 数字化及生产区', total: 0, manager: 0, worker: 0, special: 0 },
+  { name: '三标段 - 站外工程', total: 0, manager: 0, worker: 0, special: 0 },
 ]);
+
+// 人员统计概览（从接口获取）
+const personStats = ref({
+  manager: 0,      // 管理人员
+  worker: 0,       // 施工人员
+  special: 0,      // 特殊作业人员
+  total: 0,        // 当前在场总人数
+  attendanceRate: '0%', // 人员到岗率
+});
+
+const fetchPersonTypeStats = async () => {
+  try {
+    const res = await getPersonTypeGroupByPersonType();
+    if (res.data.code === 200) {
+      const list = res.data.data || [];
+      const stats = { manager: 0, worker: 0, special: 0, total: 0, attendanceRate: '0%' };
+      list.forEach(item => {
+        const count = item.count || 0;
+        stats.total += count;
+        if (item.personType === '1') stats.manager = count;
+        else if (item.personType === '2') stats.worker = count;
+        else if (item.personType === '3') stats.special = count;
+      });
+      stats.attendanceRate = stats.total > 0 ? '100%' : '0%';
+      personStats.value = stats;
+    }
+  } catch (e) {
+    console.error('获取人员统计失败', e);
+  }
+};
+
+const fetchSectionPersonnel = async () => {
+  try {
+    const sections = ['一标段', '二标段', '三标段'];
+    const results = await Promise.all(
+      sections.map(section => getPersonTypeGroupByPersonTypeBySection(section))
+    );
+    results.forEach((res, index) => {
+      if (res.data.code === 200) {
+        const list = res.data.data || [];
+        let manager = 0, worker = 0, special = 0;
+        list.forEach(item => {
+          if (item.personType === '1') manager = item.count || 0;
+          else if (item.personType === '2') worker = item.count || 0;
+          else if (item.personType === '3') special = item.count || 0;
+        });
+        sectionPersonnel.value[index] = {
+          ...sectionPersonnel.value[index],
+          manager,
+          worker,
+          special,
+          total: manager + worker + special,
+        };
+      }
+    });
+  } catch (e) {
+    console.error('获取各标段人员配置失败', e);
+  }
+};
 
 const trainingList = ref([
   { name: '三级安全教育', count: '412人/412次', percent: '100%', color: 'green' },
@@ -234,11 +294,13 @@ const checkRecords = ref([
   { title: '月度安全大检查', date: '2025-06-01', desc: '发现隐患5处，已完成整改5处' },
 ]);
 
-onMounted(() => {
-  initCharts();
+onMounted(async () => {
+  await fetchPersonTypeStats();
+  await fetchSectionPersonnel();
+  initCharts(personStats.value);
 });
 
-function initCharts() {
+function initCharts(stats) {
   // 人员类型分布饼图
   const personTypeChart = echarts.init(document.getElementById('personTypeChart'));
   personTypeChart.setOption({
@@ -267,9 +329,9 @@ function initCharts() {
         },
         emphasis: { label: { show: true, fontSize: 14, fontWeight: 'bold' } },
         data: [
-          { value: 8, name: '管理人员', itemStyle: { color: '#2563eb' } },
-          { value: 95, name: '施工人员', itemStyle: { color: '#16a34a' } },
-          { value: 13, name: '特殊作业', itemStyle: { color: '#f97316' } },
+          { value: stats.manager, name: '管理人员', itemStyle: { color: '#2563eb' } },
+          { value: stats.worker, name: '施工人员', itemStyle: { color: '#16a34a' } },
+          { value: stats.special, name: '特殊作业', itemStyle: { color: '#f97316' } },
         ],
       },
     ],
