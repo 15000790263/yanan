@@ -42,6 +42,6 @@ const config = {
   updateFileUrl: 'http://111.21.190.118:10038',
 
   // h5
-  username: 'admin',
-  password: 'Hjplhz@2026',
+  username: 'H5USER',
+  password: '123456',
 };

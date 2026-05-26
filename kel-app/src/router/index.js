@@ -790,7 +790,7 @@ const router = createRouter({
       path: '/h5',
       name: 'h5',
       meta: { title: 'H5页面', isBack: false },
-      // component: () => import('../views/h5/index.vue'),
+      component: () => import('../views/h5/index.js'),
       children: [
         {
           path: 'project_approval',
