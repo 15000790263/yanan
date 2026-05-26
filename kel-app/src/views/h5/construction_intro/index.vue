@@ -202,6 +202,80 @@
       </div>
     </div>
 
+    <!-- 监理单位 -->
+    <div class="bid-section supervision-section">
+      <div class="bid-header">
+        <van-tag color="#f59e0b" size="large">监理单位</van-tag>
+        <span class="bid-name">文信工程咨询有限公司</span>
+      </div>
+
+      <div class="bid-info">
+        <div class="bid-row">
+          <van-icon name="shop-o" class="icon-cyan" />
+          <span class="label">企业名称：</span>
+          <span class="value cyan">文信工程咨询有限公司</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="certificate" class="icon-cyan" />
+          <span class="label">企业资质：</span>
+          <div class="personnel-right">
+            <span class="value">工程监理综合资质</span>
+            <span class="cert-link" @click="showImage('jianlidanweizizhi01.png')">营业执照（副本）</span>
+            <span class="cert-link" @click="showImage('jianlidanweizizhi02.png')">工程监理资质证书</span>
+          </div>
+        </div>
+        <div class="bid-row">
+          <van-icon name="user-o" class="icon-cyan" />
+          <span class="label">单位法人：</span>
+          <span class="value">李逸春</span>
+        </div>
+        <div class="bid-row">
+          <van-icon name="manager-o" class="icon-cyan" />
+          <span class="label">总监理工程师：</span>
+          <div class="personnel-right">
+            <span class="value">呼玉晶</span>
+            <span class="cert-link" @click="showImage('huyujing01.png')">注册监理工程师注册执业证书</span>
+            <span class="cert-link" @click="showImage('huyujing02.png')">执业印章</span>
+          </div>
+        </div>
+        <div class="bid-row expand-row" @click="toggleExpandSupervision">
+          <van-icon name="friends-o" class="icon-cyan" />
+          <span class="label">其他人员：</span>
+          <span class="value">共4人</span>
+          <van-icon :name="isExpandedSupervision ? 'arrow-up' : 'arrow-down'" class="icon-cyan" />
+        </div>
+        <div class="other-personnel" v-show="isExpandedSupervision">
+          <div class="personnel-item">
+            <span class="personnel-role">技术负责人</span>
+            <div class="personnel-right">
+              <span class="personnel-name">肖家平</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">监理工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">冯海涛</span>
+              <span class="cert-link" @click="showImage('fenghaitao01.png')">监理工程师执业证书</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">监理工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">折正喜</span>
+              <span class="cert-link" @click="showImage('zhezhengxi01.png')">监理工程师执业证书</span>
+            </div>
+          </div>
+          <div class="personnel-item">
+            <span class="personnel-role">监理工程师</span>
+            <div class="personnel-right">
+              <span class="personnel-name">李建刚</span>
+              <span class="cert-link" @click="showImage('lijiangang01.png')">监理工程师执业证书</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 一标段 -->
     <div class="bid-section bid-1">
       <div class="bid-header">
@@ -696,6 +770,7 @@ const isExpanded = ref(false);
 const isExpanded1 = ref(false);
 const isExpanded2 = ref(false);
 const isExpandedDesign = ref(false);
+const isExpandedSupervision = ref(false);
 
 const showImage = filename => {
   const imageUrl = new URL(`./assets/${filename}`, import.meta.url).href;
@@ -721,6 +796,10 @@ const toggleExpand2 = () => {
 
 const toggleExpandDesign = () => {
   isExpandedDesign.value = !isExpandedDesign.value;
+};
+
+const toggleExpandSupervision = () => {
+  isExpandedSupervision.value = !isExpandedSupervision.value;
 };
 </script>
 
@@ -851,6 +930,10 @@ const toggleExpandDesign = () => {
 
   &.design-section::before {
     background-color: #7c3aed;
+  }
+
+  &.supervision-section::before {
+    background-color: #f59e0b;
   }
 }
 
