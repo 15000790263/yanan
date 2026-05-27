@@ -102,7 +102,9 @@
 import { ref } from 'vue';
 import * as pdfjsLib from 'pdfjs-dist';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
+import pdfWorker from 'pdfjs-dist/build/pdf.worker?url';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 const pdfFiles = {
   0: '../assets/pdf/关于油田公司杏子川采油厂郝家坪联合站搬迁立项的批复(3).pdf',
@@ -120,7 +122,7 @@ window.openPdf = async index => {
   const path = pdfFiles[index];
   if (!path) return;
 
-    const basePath = window.location.pathname.replace(/[^/]*$/, '') + 'assets/pdf/';
+  const basePath = window.location.pathname.replace(/[^/]*$/, '') + 'assets/pdf/';
   const filename = path.split('/').pop();
   const url = basePath + filename;
 
