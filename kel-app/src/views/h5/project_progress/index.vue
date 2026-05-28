@@ -42,17 +42,17 @@
           <van-col span="12">
             <div class="stat-item">
               <p class="stat-label">已施工天数</p>
-              <p class="stat-value blue">45</p>
+              <p class="stat-value blue">{{ dayjs().diff('2026-03-20', 'day') }}</p>
             </div>
           </van-col>
         </van-row>
         <div class="progress-section">
           <div class="progress-header">
             <span class="progress-label">整体完成率</span>
-            <span class="progress-value cyan"> 22.35%</span>
+            <span class="progress-value cyan"> {{ progressData.overallProgress }}%</span>
           </div>
           <van-progress
-            :percentage="22.35"
+            :percentage="progressData.overallProgress"
             :stroke-width="8"
             color="#06b6d4"
             track-color="#e5e7eb"
@@ -86,10 +86,10 @@
           <div class="bid-progress">
             <div class="progress-header">
               <span class="progress-label">完成进度</span>
-              <span class="progress-value cyan">19.64%</span>
+              <span class="progress-value cyan">{{ progressData.section1Progress }}%</span>
             </div>
             <van-progress
-              :percentage="19.64"
+              :percentage="progressData.section1Progress"
               :stroke-width="6"
               color="#2563eb"
               track-color="#e5e7eb"
@@ -116,10 +116,10 @@
           <div class="bid-progress">
             <div class="progress-header">
               <span class="progress-label">完成进度</span>
-              <span class="progress-value cyan">15.27%</span>
+              <span class="progress-value cyan">{{ progressData.section2Progress }}%</span>
             </div>
             <van-progress
-              :percentage="15.27"
+              :percentage="progressData.section2Progress"
               :stroke-width="6"
               color="#06b6d4"
               track-color="#e5e7eb"
@@ -146,10 +146,10 @@
           <div class="bid-progress">
             <div class="progress-header">
               <span class="progress-label">完成进度</span>
-              <span class="progress-value green">29%</span>
+              <span class="progress-value green">{{ progressData.section3Progress }}%</span>
             </div>
             <van-progress
-              :percentage="29.0"
+              :percentage="progressData.section3Progress"
               :stroke-width="6"
               color="#16a34a"
               track-color="#e5e7eb"
@@ -351,7 +351,9 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import * as echarts from 'echarts';
+import dayjs from 'dayjs';
 import { yibiaoduan, erbiaoduan, sanbiaoduan } from './data';
+import { getScheduleProgress } from '@/api/schedule';
 
 const phaseList = ref([
   {
@@ -396,6 +398,26 @@ const phaseList = ref([
 const showGanttPopup = ref(false);
 const currentSection = ref('');
 const currentSectionData = ref([]);
+
+// 进度数据
+const progressData = ref({
+  overallProgress: 0,
+  section1Progress: 0,
+  section2Progress: 0,
+  section3Progress: 0
+});
+
+// 获取进度数据
+const fetchProgress = async () => {
+  try {
+    const res = await getScheduleProgress();
+    if (res.data.code === 200) {
+      progressData.value = res.data.data || {};
+    }
+  } catch (error) {
+    console.error('获取进度数据失败:', error);
+  }
+};
 
 // 状态图标映射
 const statusIconMap = {
@@ -539,7 +561,8 @@ const closePopup = () => {
   showGanttPopup.value = false;
 };
 
-onMounted(() => {
+onMounted(async () => {
+  await fetchProgress();
   initChart();
 });
 
@@ -599,7 +622,7 @@ function initChart() {
       {
         name: '完成率',
         type: 'bar',
-        data: [19.64, 15.27, 29.0],
+        data: [progressData.value.section1Progress, progressData.value.section2Progress, progressData.value.section3Progress],
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
             { offset: 0, color: '#2563eb' },
