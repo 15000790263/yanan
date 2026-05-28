@@ -71,3 +71,20 @@ export const exportMaterial = (query) => {
     params: query
   });
 };
+
+/**
+ * 获取物资进场统计（重量）
+ * @returns {Promise}
+ */
+export const getMaterialEntryWeightStatistics = () => {
+  return service.get(`${config.url}/business/materialEntry/weight/statistics`);
+};
+
+/**
+ * 获取月度进场趋势
+ * @param {Object} query - 查询参数 { deptId }
+ * @returns {Promise}
+ */
+export const getMaterialEntryMonthlyTrend = (query) => {
+  return service.get(`${config.url}/business/materialEntry/monthly/trend`, { params: query });
+};

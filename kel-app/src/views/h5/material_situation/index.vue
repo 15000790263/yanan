@@ -79,7 +79,7 @@
           />
           <div class="stat-card-footer">
             <span>计划: {{ currentData.jia.plan.toLocaleString() }} 吨</span>
-            <span>已进场: {{ currentData.jia.arrived.toLocaleString() }} 吨</span>
+            <span>已进场: {{ Number(currentData.jia.arrived).toFixed(2) }} 吨</span>
           </div>
         </div>
         <div class="stat-card">
@@ -100,7 +100,7 @@
           />
           <div class="stat-card-footer">
             <span>计划: {{ currentData.yi.plan.toLocaleString() }} 吨</span>
-            <span>已进场: {{ currentData.yi.arrived.toLocaleString() }} 吨</span>
+            <span>已进场: {{ Number(currentData.yi.arrived).toFixed(2) }} 吨</span>
           </div>
         </div>
       </div>
@@ -482,6 +482,7 @@
 <script setup>
 import { ref, computed, onMounted, nextTick, watch } from 'vue';
 import * as echarts from 'echarts';
+import { getMaterialEntryWeightStatistics, getMaterialEntryMonthlyTrend } from '@/api/material';
 
 const sectionTabs = [
   { id: 'all', name: '全部标段' },
@@ -492,12 +493,30 @@ const sectionTabs = [
 
 const activeSection = ref('all');
 
-// 各标段数据
-const sectionData = {
+// deptId 映射
+const deptIdMap = {
+  all: 'ALL',
+  '1': '200',
+  '2': '202',
+  '3': '203'
+};
+
+// 物资进场统计数据（从接口获取，一次获取所有标段数据）
+const statisticsData = ref([]);
+
+// 月度进场趋势数据（按标段缓存）
+const trendDataCache = {
+  all: [],
+  '1': [],
+  '2': [],
+  '3': []
+};
+
+// 各标段静态计划数据（保持不变）
+const sectionPlanData = {
   all: {
-    jia: { percentage: 86, plan: 12800, arrived: 11008, categories: 18, subCategories: 18 },
-    yi: { percentage: 72, plan: 45600, arrived: 32832, categories: 12, subCategories: 12 },
-    trend: { jia: [1200, 2800, 2400, 1800, 1608, 1200], yi: [3200, 5800, 7200, 6800, 5600, 4232] },
+    jia: { plan: 12800, categories: 18, subCategories: 18 },
+    yi: { plan: 45600, categories: 12, subCategories: 12 },
     inspection: { total: 186, pass: 178, rate: '95.7%' },
     impact: { level: '轻度影响', items: [
       { name: '工艺管道DN300', delay: '预计延误 3 天', type: 'warning' },
@@ -505,31 +524,119 @@ const sectionData = {
     ]}
   },
   '1': {
-    jia: { percentage: 92, plan: 5600, arrived: 5152, categories: 8, subCategories: 10 },
-    yi: { percentage: 85, plan: 18000, arrived: 15300, categories: 6, subCategories: 8 },
-    trend: { jia: [800, 1600, 1400, 1200, 808, 344], yi: [1800, 3200, 4000, 3600, 2800, 1900] },
+    jia: { plan: 5600, categories: 8, subCategories: 10 },
+    yi: { plan: 18000, categories: 6, subCategories: 8 },
     inspection: { total: 86, pass: 82, rate: '95.3%' },
     impact: { level: '无影响', items: []}
   },
   '2': {
-    jia: { percentage: 78, plan: 4200, arrived: 3276, categories: 6, subCategories: 5 },
-    yi: { percentage: 65, plan: 15600, arrived: 10140, categories: 4, subCategories: 3 },
-    trend: { jia: [200, 600, 500, 400, 400, 176], yi: [800, 1400, 1800, 1800, 1600, 740] },
+    jia: { plan: 4200, categories: 6, subCategories: 5 },
+    yi: { plan: 15600, categories: 4, subCategories: 3 },
     inspection: { total: 62, pass: 58, rate: '93.5%' },
     impact: { level: '轻度影响', items: [
       { name: '钢筋Φ16', delay: '预计延误 2 天', type: 'warning' }
     ]}
   },
   '3': {
-    jia: { percentage: 88, plan: 3000, arrived: 2640, categories: 4, subCategories: 3 },
-    yi: { percentage: 70, plan: 12000, arrived: 8400, categories: 2, subCategories: 1 },
-    trend: { jia: [200, 600, 500, 200, 400, 680], yi: [600, 1200, 1400, 1400, 1200, 1600] },
+    jia: { plan: 3000, categories: 4, subCategories: 3 },
+    yi: { plan: 12000, categories: 2, subCategories: 1 },
     inspection: { total: 38, pass: 38, rate: '100%' },
     impact: { level: '无影响', items: []}
   }
 };
 
-const currentData = computed(() => sectionData[activeSection.value] || sectionData.all);
+// 获取当前标段的进场数据（从接口返回数据中过滤）
+const getArrivedData = (sectionId) => {
+  const deptId = deptIdMap[sectionId];
+  const item = statisticsData.value.find(s => s.deptId === deptId);
+  if (!item) {
+    return { jia: 0, yi: 0 };
+  }
+  return {
+    jia: parseFloat(item.supplyType1) || 0,
+    yi: parseFloat(item.supplyType2) || 0
+  };
+};
+
+// 计算当前标段的完整数据
+const currentData = computed(() => {
+  const planData = sectionPlanData[activeSection.value] || sectionPlanData.all;
+  const arrived = getArrivedData(activeSection.value);
+
+  const jiaArrived = arrived.jia;
+  const yiArrived = arrived.yi;
+  const jiaPlan = planData.jia.plan;
+  const yiPlan = planData.yi.plan;
+
+  const jiaPercentage = jiaPlan > 0 ? Math.min(Math.round(jiaArrived / jiaPlan * 100), 100) : 0;
+  const yiPercentage = yiPlan > 0 ? Math.min(Math.round(yiArrived / yiPlan * 100), 100) : 0;
+
+  return {
+    jia: {
+      percentage: jiaPercentage,
+      plan: jiaPlan,
+      arrived: jiaArrived,
+      categories: planData.jia.categories,
+      subCategories: planData.jia.subCategories
+    },
+    yi: {
+      percentage: yiPercentage,
+      plan: yiPlan,
+      arrived: yiArrived,
+      categories: planData.yi.categories,
+      subCategories: planData.yi.subCategories
+    },
+    trend: { jia: [], yi: [] },
+    inspection: planData.inspection,
+    impact: planData.impact
+  };
+});
+
+// 当前趋势数据
+const currentTrendData = computed(() => {
+  const data = trendDataCache[activeSection.value] || [];
+  const months = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08'];
+  const jiaData = [];
+  const yiData = [];
+
+  months.forEach(month => {
+    const jiaItem = data.find(d => d.month === month && d.supplyType === '1');
+    const yiItem = data.find(d => d.month === month && d.supplyType === '2');
+    const jiaVal = jiaItem ? parseFloat(jiaItem.weight) : 0;
+    const yiVal = yiItem ? parseFloat(yiItem.weight) : 0;
+    jiaData.push(parseFloat(jiaVal.toFixed(2)) || 0);
+    yiData.push(parseFloat(yiVal.toFixed(2)) || 0);
+  });
+
+  return { jia: jiaData, yi: yiData };
+});
+
+// 获取物资进场统计数据
+const fetchStatistics = async () => {
+  try {
+    const res = await getMaterialEntryWeightStatistics();
+    if (res.data.code === 200) {
+      statisticsData.value = res.data.data || [];
+    }
+  } catch (error) {
+    console.error('获取物资进场统计失败:', error);
+  }
+};
+
+// 获取月度进场趋势数据
+const fetchTrendData = async (sectionId) => {
+  try {
+    const deptId = deptIdMap[sectionId];
+    const params = deptId !== 'ALL' ? { deptId } : {};
+    const res = await getMaterialEntryMonthlyTrend(params);
+    if (res.data.code === 200) {
+      trendDataCache[sectionId] = res.data.data || [];
+    }
+  } catch (error) {
+    console.error('获取月度进场趋势失败:', error);
+  }
+};
+
 const jiaExpanded = ref(false);
 const yiExpanded = ref(false);
 const isAllExpanded = ref(false);
@@ -687,21 +794,30 @@ const initInspectionChart = (inspectionData) => {
 
 const updateCharts = () => {
   if (trendChartRef.value) {
-    initTrendChart(currentData.value.trend);
+    initTrendChart(currentTrendData.value);
   }
   if (inspectionChartRef.value) {
     initInspectionChart(currentData.value.inspection);
   }
 };
 
-onMounted(() => {
+// 初始化数据
+const initData = async () => {
+  await fetchStatistics();
+  await fetchTrendData('all');
+  await fetchTrendData(activeSection.value);
   nextTick(() => {
-    initTrendChart(currentData.value.trend);
+    updateCharts();
     initInspectionChart(currentData.value.inspection);
   });
+};
+
+onMounted(() => {
+  initData();
 });
 
-watch(activeSection, () => {
+watch(activeSection, async () => {
+  await fetchTrendData(activeSection.value);
   updateCharts();
 });
 </script>
@@ -909,10 +1025,15 @@ watch(activeSection, () => {
 
   .stat-card-footer {
     display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    font-size: 12px;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 13px;
     color: #9ca3af;
+
+    span {
+      line-height: 1.4;
+    }
   }
 }
 
