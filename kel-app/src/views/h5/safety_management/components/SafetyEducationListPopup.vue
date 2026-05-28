@@ -1,0 +1,300 @@
+<template>
+  <van-popup
+    :show="show"
+    @update:show="$emit('update:show', $event)"
+    position="right"
+    :style="{ width: '100%', height: '100%', background: '#f0f2f5' }"
+  >
+    <div class="education-list-popup">
+      <div class="coloros-popup-header">
+        <span class="coloros-back-btn" @click="$emit('update:show', false)"
+          ><van-icon name="arrow-left" size="20"
+        /></span>
+        <span class="coloros-popup-title">{{ title }}</span>
+        <div style="width: 52px" />
+      </div>
+      <van-list
+        ref="listRef"
+        :finished="finished"
+        finished-text="没有更多了"
+        :loading="loading"
+        @load="onLoad"
+        class="person-van-list"
+      >
+        <div
+          v-for="item in list"
+          :key="item.id"
+          class="coloros-card"
+          @click="$emit('detail-open', item)"
+        >
+          <div class="coloros-card-body">
+            <div class="coloros-card-avatar education-avatar">
+              {{ (item.personName || '-').charAt(0) }}
+            </div>
+            <div class="coloros-card-left">
+              <div class="coloros-card-name">{{ item.personName || '-' }}</div>
+              <div class="coloros-card-info">
+                <span class="coloros-tag coloros-tag-record">{{
+                  item.trainingRecordNo || '-'
+                }}</span>
+              </div>
+              <div class="coloros-card-meta">
+                <span class="coloros-meta-item">{{
+                  getDictLabel(person_type, item.personType)
+                }}</span>
+                <span class="coloros-sep">|</span>
+                <span class="coloros-work">{{ item.trainingType || '-' }}</span>
+              </div>
+              <div class="coloros-card-time">
+                <van-icon name="clock-o" size="11" />{{ item.trainingTime || '-' }}
+              </div>
+            </div>
+            <div class="coloros-card-arrow"><van-icon name="arrow" size="14" /></div>
+          </div>
+        </div>
+      </van-list>
+    </div>
+  </van-popup>
+</template>
+
+<script setup>
+import { ref, watch, nextTick } from 'vue';
+import { useDict } from '@/utils/dict';
+import { listConstructionPerson } from '@/api/safety';
+
+const props = defineProps({
+  show: Boolean,
+  title: { type: String, default: '三级安全教育' },
+});
+
+const emit = defineEmits(['update:show', 'detail-open']);
+
+watch(
+  () => props.show,
+  async val => {
+    if (val) {
+      reset();
+      await nextTick();
+      loadList();
+    }
+  }
+);
+
+const { person_type } = useDict('person_type');
+
+const list = ref([]);
+const loading = ref(false);
+const finished = ref(false);
+const pageNum = ref(1);
+const pageSize = ref(10);
+const listRef = ref(null);
+const total = ref(0);
+
+const getDictLabel = (dictList, value) => {
+  return dictList?.find(d => d.value === value)?.label || '-';
+};
+
+const loadList = async () => {
+  if (finished.value) return;
+  loading.value = true;
+  try {
+    const query = { pageNum: pageNum.value, pageSize: pageSize.value };
+    const res = await listConstructionPerson(query);
+    if (res.data.code === 200) {
+      const rows = res.data.rows || [];
+      if (pageNum.value === 1) {
+        list.value = rows;
+      } else {
+        list.value.push(...rows);
+      }
+      total.value = res.data.total || 0;
+      if (list.value.length >= total.value) {
+        finished.value = true;
+      } else {
+        pageNum.value++;
+      }
+    }
+  } catch (e) {
+    console.error('获取三级安全教育列表失败', e);
+  } finally {
+    loading.value = false;
+  }
+};
+
+const onLoad = () => {
+  if (loading.value || finished.value) return;
+  loadList();
+};
+
+const reset = () => {
+  list.value = [];
+  pageNum.value = 1;
+  finished.value = false;
+  total.value = 0;
+  loading.value = false;
+};
+
+defineExpose({ total, reset });
+</script>
+
+<style scoped>
+.education-list-popup {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f0f2f5;
+  overflow-y: auto;
+}
+
+.coloros-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  height: 48px;
+  background: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.coloros-popup-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  flex: 1;
+  text-align: center;
+}
+
+.coloros-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.person-van-list {
+  flex: 1;
+  padding: 10px 0;
+}
+
+.coloros-card {
+  position: relative;
+  background: #fff;
+  margin: 0 12px 10px 12px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.coloros-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+.coloros-card-avatar {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.education-avatar {
+  background: linear-gradient(135deg, #00b07c, #00d4a1);
+}
+
+.coloros-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 14px 14px 68px;
+  padding-right: 36px;
+}
+
+.coloros-card-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.coloros-card-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coloros-card-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.coloros-tag-record {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 400;
+  background: #e6f0ff;
+  color: #3c9cff;
+}
+
+.coloros-sep {
+  color: #d0d0d0;
+  font-size: 11px;
+}
+
+.coloros-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.coloros-meta-item {
+  font-size: 12px;
+  color: #00b07c;
+}
+
+.coloros-work {
+  font-size: 12px;
+  color: #909090;
+}
+
+.coloros-card-time {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #c0c0c0;
+}
+
+.coloros-card-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c0c0c0;
+}
+</style>

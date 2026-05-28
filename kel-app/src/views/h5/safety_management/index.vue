@@ -157,7 +157,7 @@
             :key="index"
             class="function-item"
             :class="{ 'func-clickable': index === 0 }"
-            @click="index === 0 ? openPersonList() : index === 2 ? openExitPersonList() : func.click?.()"
+            @click="index === 0 ? openPersonList() : index === 1 ? openSafetyEducationList() : index === 2 ? openExitPersonList() : index === 3 ? openPersonQualificationList() : func.click?.()"
           >
             <van-icon
               :name="func.icon"
@@ -206,6 +206,15 @@
 
     <!-- 人员详情弹窗 -->
     <PersonDetailPopup ref="personDetailRef" v-model:show="personDetailVisible" :person-id="currentPersonId" />
+
+    <!-- 三级安全教育列表弹窗 -->
+    <SafetyEducationListPopup v-model:show="safetyEducationVisible" @detail-open="openSafetyEducationDetail" />
+
+    <!-- 三级安全教育详情弹窗 -->
+    <SafetyEducationDetailPopup ref="safetyEducationDetailRef" v-model:show="safetyEducationDetailVisible" />
+
+    <!-- 人员资质管理列表弹窗 -->
+    <PersonQualificationListPopup v-model:show="personQualificationVisible" @detail-open="openPersonDetail" />
   </div>
 </template>
 
@@ -214,6 +223,9 @@ import { ref, onMounted, computed } from 'vue';
 import * as echarts from 'echarts';
 import PersonListPopup from './components/PersonListPopup.vue';
 import PersonDetailPopup from './components/PersonDetailPopup.vue';
+import SafetyEducationListPopup from './components/SafetyEducationListPopup.vue';
+import SafetyEducationDetailPopup from './components/SafetyEducationDetailPopup.vue';
+import PersonQualificationListPopup from './components/PersonQualificationListPopup.vue';
 import {
   getPersonTypeGroupByPersonType,
   getPersonTypeGroupByPersonTypeBySection,
@@ -227,6 +239,10 @@ const exitPersonListVisible = ref(false);
 const personDetailVisible = ref(false);
 const currentPersonId = ref(null);
 const personDetailRef = ref(null);
+const safetyEducationVisible = ref(false);
+const safetyEducationDetailVisible = ref(false);
+const safetyEducationDetailRef = ref(null);
+const personQualificationVisible = ref(false);
 
 const openPersonList = () => {
   personListVisible.value = true;
@@ -240,6 +256,19 @@ const openPersonDetail = row => {
   currentPersonId.value = row.id;
   personDetailVisible.value = true;
   personDetailRef.value?.fetchDetail(row.id);
+};
+
+const openSafetyEducationList = () => {
+  safetyEducationVisible.value = true;
+};
+
+const openSafetyEducationDetail = row => {
+  safetyEducationDetailVisible.value = true;
+  safetyEducationDetailRef.value?.fetchDetail(row);
+};
+
+const openPersonQualificationList = () => {
+  personQualificationVisible.value = true;
 };
 
 const fetchPersonTotal = async () => {

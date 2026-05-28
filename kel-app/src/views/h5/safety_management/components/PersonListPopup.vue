@@ -1,19 +1,42 @@
 <template>
-  <van-popup :show="show" @update:show="$emit('update:show', $event)" position="right" :style="{ width: '100%', height: '100%', background: '#f0f2f5' }">
+  <van-popup
+    :show="show"
+    @update:show="$emit('update:show', $event)"
+    position="right"
+    :style="{ width: '100%', height: '100%', background: '#f0f2f5' }"
+  >
     <div class="person-list-popup">
       <div class="coloros-popup-header">
-        <span class="coloros-back-btn" @click="$emit('update:show', false)"><van-icon name="arrow-left" size="20" /></span>
+        <span class="coloros-back-btn" @click="$emit('update:show', false)"
+          ><van-icon name="arrow-left" size="20"
+        /></span>
         <span class="coloros-popup-title">{{ title }}</span>
         <div style="width: 52px" />
       </div>
-      <van-list ref="listRef" :finished="finished" finished-text="没有更多了" :loading="loading" @load="onLoad" class="person-van-list">
-        <div v-for="item in list" :key="item.id" class="coloros-card" @click="$emit('detail-open', item)">
+      <van-list
+        ref="listRef"
+        :finished="finished"
+        finished-text="没有更多了"
+        :loading="loading"
+        @load="onLoad"
+        class="person-van-list"
+      >
+        <div
+          v-for="item in list"
+          :key="item.id"
+          class="coloros-card"
+          @click="$emit('detail-open', item)"
+        >
           <div class="coloros-card-body">
-            <div class="coloros-card-avatar" :class="'avatar-type-' + item.personType">{{ (item.personName || '-').charAt(0) }}</div>
+            <div class="coloros-card-avatar" :class="'avatar-type-' + item.personType">
+              {{ (item.personName || '-').charAt(0) }}
+            </div>
             <div class="coloros-card-left">
               <div class="coloros-card-name">{{ item.personName || '-' }}</div>
               <div class="coloros-card-info">
-                <span class="coloros-tag" :class="'coloros-tag-type-' + item.personType">{{ getDictLabel(person_type, item.personType) }}</span>
+                <span class="coloros-tag" :class="'coloros-tag-type-' + item.personType">{{
+                  getDictLabel(person_type, item.personType)
+                }}</span>
                 <span class="coloros-sep">|</span>
                 <span class="coloros-work">{{ item.workType || '-' }}</span>
               </div>
@@ -22,8 +45,14 @@
               </div>
             </div>
             <div class="coloros-card-right">
-              <span v-if="showEntryStatus" class="coloros-status-badge" :class="item.entryStatus === '0' ? 'coloros-status-leaved' : 'coloros-status-active'">{{ item.entryStatus === '0' ? '离场' : '进场' }}</span>
-              <span class="coloros-status-badge" :class="getColorosTrainingStatusClass(item.trainingStatus)">{{ getIosTrainingBadgeText(item.trainingStatus) }}</span>
+              <span
+                v-if="showEntryStatus"
+                class="coloros-status-badge"
+                :class="
+                  item.entryStatus === '0' ? 'coloros-status-leaved' : 'coloros-status-active'
+                "
+                >{{ item.entryStatus === '0' ? '离场' : '进场' }}</span
+              >
             </div>
           </div>
           <div class="coloros-card-arrow"><van-icon name="arrow" size="14" /></div>
@@ -34,7 +63,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch, nextTick } from 'vue';
 import { useDict } from '@/utils/dict';
 import { listConstructionPerson } from '@/api/safety';
 
@@ -46,6 +75,17 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update:show', 'detail-open']);
+
+watch(
+  () => props.show,
+  async val => {
+    if (val) {
+      reset();
+      await nextTick();
+      loadList();
+    }
+  }
+);
 
 const { person_type } = useDict('person_type');
 
@@ -59,18 +99,6 @@ const total = ref(0);
 
 const getDictLabel = (dictList, value) => {
   return dictList?.find(d => d.value === value)?.label || '-';
-};
-
-const getIosTrainingBadgeText = status => {
-  if (['1', '3'].includes(status)) return '已培训';
-  if (status === '2') return '不合格';
-  return '未培训';
-};
-
-const getColorosTrainingStatusClass = status => {
-  if (['1', '3'].includes(status)) return 'coloros-status-pass';
-  if (status === '2') return 'coloros-status-fail';
-  return 'coloros-status-none';
 };
 
 const loadList = async () => {
@@ -88,7 +116,7 @@ const loadList = async () => {
         list.value.push(...rows);
       }
       total.value = res.data.total || 0;
-      if (rows.length < pageSize.value) {
+      if (list.value.length >= total.value) {
         finished.value = true;
       } else {
         pageNum.value++;
@@ -102,6 +130,7 @@ const loadList = async () => {
 };
 
 const onLoad = () => {
+  if (loading.value || finished.value) return;
   loadList();
 };
 
@@ -170,7 +199,9 @@ defineExpose({ total, reset });
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 
 .coloros-card:active {
