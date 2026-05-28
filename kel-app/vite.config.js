@@ -8,6 +8,7 @@ import { VantResolver } from '@vant/auto-import-resolver';
 import legacy from '@vitejs/plugin-legacy'; // 兼容性设置
 import vueJsx from '@vitejs/plugin-vue-jsx';
 import AutoImport from 'unplugin-auto-import/vite';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -78,6 +79,9 @@ export default defineConfig({
       // ],
       // apply: 'build',
     }),
+    visualizer({
+      open: true,
+    }),
   ],
   resolve: {
     alias: {
@@ -109,7 +113,8 @@ export default defineConfig({
         // target: 'http://192.168.31.34:8080',
         // target: 'http://111.21.190.118:10039',
         // target: 'https://192.168.0.150:30443/',
-        target: 'http://192.168.31.35:8080',
+        // target: 'http://192.168.31.33:8080',
+        target: 'http://192.168.31.17:10039',
         changeOrigin: true,
         // secure: false,
         rewrite: p => p.replace(/^\/prod-api/, ''),
