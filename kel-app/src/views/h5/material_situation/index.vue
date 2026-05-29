@@ -121,15 +121,15 @@
         <div class="inspection-summary">
           <div class="summary-item">
             <div class="summary-value primary">{{ currentData.inspection.total }}</div>
-            <div class="summary-label">报验批次</div>
+            <div class="summary-label">进场批次</div>
           </div>
           <div class="summary-item border-x">
             <div class="summary-value success">{{ currentData.inspection.pass }}</div>
-            <div class="summary-label">合格批次</div>
+            <div class="summary-label">报验批次</div>
           </div>
           <div class="summary-item">
             <div class="summary-value accent">{{ currentData.inspection.rate }}</div>
-            <div class="summary-label">合格率</div>
+            <div class="summary-label">报验率</div>
           </div>
         </div>
         <div ref="inspectionChartRef" class="chart-container"></div>
@@ -137,7 +137,7 @@
     </div>
 
     <!-- 物资影响进度分析 -->
-    <div class="section">
+    <!-- <div class="section">
       <h3 class="section-title">物资影响进度分析</h3>
       <div class="impact-card">
         <div class="impact-header">
@@ -151,15 +151,48 @@
             <span>重度影响</span>
           </div>
           <div class="impact-bar">
-            <div class="bar-segment green" :style="{ width: currentData.impact.level === '无影响' ? '100%' : currentData.impact.level === '轻度影响' ? '65%' : '30%' }"></div>
-            <div class="bar-segment orange" :style="{ width: currentData.impact.level === '无影响' ? '0%' : currentData.impact.level === '轻度影响' ? '25%' : '40%' }"></div>
-            <div class="bar-segment red" :style="{ width: currentData.impact.level === '无影响' ? '0%' : currentData.impact.level === '轻度影响' ? '10%' : '30%' }"></div>
+            <div
+              class="bar-segment green"
+              :style="{
+                width:
+                  currentData.impact.level === '无影响'
+                    ? '100%'
+                    : currentData.impact.level === '轻度影响'
+                      ? '65%'
+                      : '30%',
+              }"
+            ></div>
+            <div
+              class="bar-segment orange"
+              :style="{
+                width:
+                  currentData.impact.level === '无影响'
+                    ? '0%'
+                    : currentData.impact.level === '轻度影响'
+                      ? '25%'
+                      : '40%',
+              }"
+            ></div>
+            <div
+              class="bar-segment red"
+              :style="{
+                width:
+                  currentData.impact.level === '无影响'
+                    ? '0%'
+                    : currentData.impact.level === '轻度影响'
+                      ? '10%'
+                      : '30%',
+              }"
+            ></div>
           </div>
         </div>
         <div v-if="currentData.impact.items.length > 0" class="impact-list">
           <div v-for="(item, index) in currentData.impact.items" :key="index" class="impact-item">
             <div class="impact-item-left">
-              <van-icon :name="item.type === 'danger' ? 'warning' : 'warning'" :class="item.type === 'danger' ? 'icon-danger' : 'icon-warning'" />
+              <van-icon
+                :name="item.type === 'danger' ? 'warning' : 'warning'"
+                :class="item.type === 'danger' ? 'icon-danger' : 'icon-warning'"
+              />
               <span class="impact-name">{{ item.name }}</span>
             </div>
             <span class="impact-delay">{{ item.delay }}</span>
@@ -174,7 +207,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- 物资清单明细 -->
     <div class="section">
@@ -482,7 +515,11 @@
 <script setup>
 import { ref, computed, onMounted, nextTick, watch } from 'vue';
 import * as echarts from 'echarts';
-import { getMaterialEntryWeightStatistics, getMaterialEntryMonthlyTrend } from '@/api/material';
+import {
+  getMaterialEntryWeightStatistics,
+  getMaterialEntryMonthlyTrend,
+  getMaterialStatistics,
+} from '@/api/material';
 
 const sectionTabs = [
   { id: 'all', name: '全部标段' },
@@ -496,20 +533,31 @@ const activeSection = ref('all');
 // deptId 映射
 const deptIdMap = {
   all: 'ALL',
-  '1': '200',
-  '2': '202',
-  '3': '203'
+  1: '200',
+  2: '202',
+  3: '203',
+};
+
+// section 标段名称映射（用于报验统计接口）
+const sectionNameMap = {
+  all: 'ALL',
+  1: '一标段',
+  2: '二标段',
+  3: '三标段',
 };
 
 // 物资进场统计数据（从接口获取，一次获取所有标段数据）
 const statisticsData = ref([]);
 
+// 物资报验统计数据（从接口获取）
+const inspectionStatistics = ref([]);
+
 // 月度进场趋势数据（按标段缓存）
 const trendDataCache = {
   all: [],
-  '1': [],
-  '2': [],
-  '3': []
+  1: [],
+  2: [],
+  3: [],
 };
 
 // 各标段静态计划数据（保持不变）
@@ -517,36 +565,36 @@ const sectionPlanData = {
   all: {
     jia: { plan: 12800, categories: 18, subCategories: 18 },
     yi: { plan: 45600, categories: 12, subCategories: 12 },
-    inspection: { total: 186, pass: 178, rate: '95.7%' },
-    impact: { level: '轻度影响', items: [
-      { name: '工艺管道DN300', delay: '预计延误 3 天', type: 'warning' },
-      { name: '罐体质板材', delay: '预计延误 7 天', type: 'danger' }
-    ]}
+    impact: {
+      level: '轻度影响',
+      items: [
+        { name: '工艺管道DN300', delay: '预计延误 3 天', type: 'warning' },
+        { name: '罐体质板材', delay: '预计延误 7 天', type: 'danger' },
+      ],
+    },
   },
-  '1': {
+  1: {
     jia: { plan: 5600, categories: 8, subCategories: 10 },
     yi: { plan: 18000, categories: 6, subCategories: 8 },
-    inspection: { total: 86, pass: 82, rate: '95.3%' },
-    impact: { level: '无影响', items: []}
+    impact: { level: '无影响', items: [] },
   },
-  '2': {
+  2: {
     jia: { plan: 4200, categories: 6, subCategories: 5 },
     yi: { plan: 15600, categories: 4, subCategories: 3 },
-    inspection: { total: 62, pass: 58, rate: '93.5%' },
-    impact: { level: '轻度影响', items: [
-      { name: '钢筋Φ16', delay: '预计延误 2 天', type: 'warning' }
-    ]}
+    impact: {
+      level: '轻度影响',
+      items: [{ name: '钢筋Φ16', delay: '预计延误 2 天', type: 'warning' }],
+    },
   },
-  '3': {
+  3: {
     jia: { plan: 3000, categories: 4, subCategories: 3 },
     yi: { plan: 12000, categories: 2, subCategories: 1 },
-    inspection: { total: 38, pass: 38, rate: '100%' },
-    impact: { level: '无影响', items: []}
-  }
+    impact: { level: '无影响', items: [] },
+  },
 };
 
 // 获取当前标段的进场数据（从接口返回数据中过滤）
-const getArrivedData = (sectionId) => {
+const getArrivedData = sectionId => {
   const deptId = deptIdMap[sectionId];
   const item = statisticsData.value.find(s => s.deptId === deptId);
   if (!item) {
@@ -554,7 +602,21 @@ const getArrivedData = (sectionId) => {
   }
   return {
     jia: parseFloat(item.supplyType1) || 0,
-    yi: parseFloat(item.supplyType2) || 0
+    yi: parseFloat(item.supplyType2) || 0,
+  };
+};
+
+// 获取当前标段的报验数据（从报验统计接口获取）
+const getInspectionData = sectionId => {
+  const sectionName = sectionNameMap[sectionId];
+  const item = inspectionStatistics.value.find(s => s.section === sectionName);
+  if (!item) {
+    return { total: 0, pass: 0, rate: '0%' };
+  }
+  return {
+    total: item.entryCount || 0,
+    pass: item.inspectedCount || 0,
+    rate: item.inspectionRate ? item.inspectionRate.toFixed(2) + '%' : '0%',
   };
 };
 
@@ -562,14 +624,15 @@ const getArrivedData = (sectionId) => {
 const currentData = computed(() => {
   const planData = sectionPlanData[activeSection.value] || sectionPlanData.all;
   const arrived = getArrivedData(activeSection.value);
+  const inspection = getInspectionData(activeSection.value);
 
   const jiaArrived = arrived.jia;
   const yiArrived = arrived.yi;
   const jiaPlan = planData.jia.plan;
   const yiPlan = planData.yi.plan;
 
-  const jiaPercentage = jiaPlan > 0 ? Math.min(Math.round(jiaArrived / jiaPlan * 100), 100) : 0;
-  const yiPercentage = yiPlan > 0 ? Math.min(Math.round(yiArrived / yiPlan * 100), 100) : 0;
+  const jiaPercentage = jiaPlan > 0 ? Math.min(Math.round((jiaArrived / jiaPlan) * 100), 100) : 0;
+  const yiPercentage = yiPlan > 0 ? Math.min(Math.round((yiArrived / yiPlan) * 100), 100) : 0;
 
   return {
     jia: {
@@ -577,18 +640,18 @@ const currentData = computed(() => {
       plan: jiaPlan,
       arrived: jiaArrived,
       categories: planData.jia.categories,
-      subCategories: planData.jia.subCategories
+      subCategories: planData.jia.subCategories,
     },
     yi: {
       percentage: yiPercentage,
       plan: yiPlan,
       arrived: yiArrived,
       categories: planData.yi.categories,
-      subCategories: planData.yi.subCategories
+      subCategories: planData.yi.subCategories,
     },
     trend: { jia: [], yi: [] },
-    inspection: planData.inspection,
-    impact: planData.impact
+    inspection: inspection,
+    impact: planData.impact,
   };
 });
 
@@ -624,7 +687,7 @@ const fetchStatistics = async () => {
 };
 
 // 获取月度进场趋势数据
-const fetchTrendData = async (sectionId) => {
+const fetchTrendData = async sectionId => {
   try {
     const deptId = deptIdMap[sectionId];
     const params = deptId !== 'ALL' ? { deptId } : {};
@@ -634,6 +697,18 @@ const fetchTrendData = async (sectionId) => {
     }
   } catch (error) {
     console.error('获取月度进场趋势失败:', error);
+  }
+};
+
+// 获取物资报验统计数据
+const fetchInspectionStatistics = async () => {
+  try {
+    const res = await getMaterialStatistics();
+    if (res.data.code === 200) {
+      inspectionStatistics.value = res.data.data || [];
+    }
+  } catch (error) {
+    console.error('获取物资报验统计失败:', error);
   }
 };
 
@@ -654,7 +729,7 @@ const toggleYiExpand = () => {
   yiExpanded.value = !yiExpanded.value;
 };
 
-const openDetail = (type) => {
+const openDetail = type => {
   modalTitle.value = type + '清单详情';
   detailVisible.value = true;
 };
@@ -665,8 +740,7 @@ const toggleExpandAll = () => {
   yiExpanded.value = isAllExpanded.value;
 };
 
-
-const initTrendChart = (data) => {
+const initTrendChart = data => {
   if (!trendChartRef.value) return;
 
   const chart = echarts.init(trendChartRef.value);
@@ -719,12 +793,10 @@ const initTrendChart = (data) => {
   resizeObserver.observe(trendChartRef.value);
 };
 
-const initInspectionChart = (inspectionData) => {
+const initInspectionChart = inspectionData => {
   if (!inspectionChartRef.value) return;
 
   const chart = echarts.init(inspectionChartRef.value);
-  const fail = inspectionData.total - inspectionData.pass;
-  const pending = Math.round(inspectionData.total * 0.1);
   chart.setOption({
     tooltip: {
       trigger: 'item',
@@ -762,23 +834,16 @@ const initInspectionChart = (inspectionData) => {
         data: [
           {
             value: inspectionData.pass,
-            name: '合格',
+            name: '报验批次',
             itemStyle: {
               color: '#22c55e',
             },
           },
           {
-            value: fail,
-            name: '不合格',
+            value: inspectionData.total - inspectionData.pass,
+            name: '进场批次',
             itemStyle: {
-              color: '#ef4444',
-            },
-          },
-          {
-            value: pending,
-            name: '待报验',
-            itemStyle: {
-              color: '#FF9F1C',
+              color: '#165DFF',
             },
           },
         ],
@@ -804,6 +869,7 @@ const updateCharts = () => {
 // 初始化数据
 const initData = async () => {
   await fetchStatistics();
+  await fetchInspectionStatistics();
   await fetchTrendData('all');
   await fetchTrendData(activeSection.value);
   nextTick(() => {

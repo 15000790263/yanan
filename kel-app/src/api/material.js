@@ -88,3 +88,11 @@ export const getMaterialEntryWeightStatistics = () => {
 export const getMaterialEntryMonthlyTrend = (query) => {
   return service.get(`${config.url}/business/materialEntry/monthly/trend`, { params: query });
 };
+
+/**
+ * 获取物资报验统计数据
+ * @returns {Promise}
+ */
+export const getMaterialStatistics = () => {
+  return service.get(`${config.url}/business/material/statistics`);
+};
