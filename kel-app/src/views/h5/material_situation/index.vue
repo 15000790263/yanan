@@ -1160,7 +1160,7 @@ const initInspectionChart = inspectionData => {
         name: '报验情况',
         type: 'pie',
         radius: ['40%', '70%'],
-        center: ['40%', '50%'],
+        // center: ['40%', '50%'],
         avoidLabelOverlap: true,
         itemStyle: {
           borderRadius: 10,
@@ -1178,14 +1178,14 @@ const initInspectionChart = inspectionData => {
         data: [
           {
             value: inspectionData.pass,
-            name: '报验批次',
+            name: '已报验',
             itemStyle: {
               color: '#22c55e',
             },
           },
           {
             value: inspectionData.total - inspectionData.pass,
-            name: '进场批次',
+            name: '未报验',
             itemStyle: {
               color: '#165DFF',
             },
