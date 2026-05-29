@@ -13,6 +13,15 @@
         <span class="coloros-popup-title">{{ title }}</span>
         <div style="width: 52px" />
       </div>
+      <div class="section-filter">
+        <span
+          v-for="sec in sectionList"
+          :key="sec"
+          class="section-btn"
+          :class="{ active: selectedSection === sec }"
+          @click="toggleSection(sec)"
+        >{{ sec }}</span>
+      </div>
       <van-list
         ref="listRef"
         :finished="finished"
@@ -45,11 +54,16 @@
                 <span class="coloros-sep">|</span>
                 <span class="coloros-work">{{ item.trainingType || '-' }}</span>
               </div>
-              <div class="coloros-card-time">
-                <van-icon name="clock-o" size="11" />{{ item.trainingTime || '-' }}
+              <div class="coloros-card-section">
+                <van-icon name="location-o" size="11" />{{ item.section || '-' }}
               </div>
             </div>
-            <div class="coloros-card-arrow"><van-icon name="arrow" size="14" /></div>
+            <div class="coloros-card-right">
+              <span class="coloros-card-time">
+                <van-icon name="clock-o" size="11" />{{ item.trainingTime || '-' }}
+              </span>
+              <van-icon name="arrow" size="14" class="coloros-card-arrow" />
+            </div>
           </div>
         </div>
       </van-list>
@@ -82,6 +96,8 @@ watch(
 
 const { person_type } = useDict('person_type');
 
+const sectionList = ['一标段', '二标段', '三标段'];
+const selectedSection = ref('');
 const list = ref([]);
 const loading = ref(false);
 const finished = ref(false);
@@ -94,11 +110,22 @@ const getDictLabel = (dictList, value) => {
   return dictList?.find(d => d.value === value)?.label || '-';
 };
 
+const toggleSection = sec => {
+  if (selectedSection.value === sec) {
+    selectedSection.value = '';
+  } else {
+    selectedSection.value = sec;
+  }
+  reset();
+  loadList();
+};
+
 const loadList = async () => {
   if (finished.value) return;
   loading.value = true;
   try {
     const query = { pageNum: pageNum.value, pageSize: pageSize.value };
+    if (selectedSection.value) query.section = selectedSection.value;
     const res = await listConstructionPerson(query);
     if (res.data.code === 200) {
       const rows = res.data.rows || [];
@@ -144,6 +171,35 @@ defineExpose({ total, reset });
   flex-direction: column;
   background: #f0f2f5;
   overflow-y: auto;
+}
+
+.section-filter {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  flex-shrink: 0;
+  position: sticky;
+  top: 48px;
+  z-index: 9;
+}
+
+.section-btn {
+  flex: 1;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  background: #f5f5f5;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.section-btn.active {
+  color: #fff;
+  background: #00b07c;
 }
 
 .coloros-popup-header {
@@ -234,6 +290,13 @@ defineExpose({ total, reset });
   min-width: 0;
 }
 
+.coloros-card-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .coloros-card-name {
   font-size: 16px;
   font-weight: 600;
@@ -290,11 +353,15 @@ defineExpose({ total, reset });
   color: #c0c0c0;
 }
 
+.coloros-card-section {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #909090;
+}
+
 .coloros-card-arrow {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
   color: #c0c0c0;
 }
 </style>

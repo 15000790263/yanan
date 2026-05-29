@@ -13,6 +13,15 @@
         <span class="coloros-popup-title">{{ title }}</span>
         <div style="width: 52px" />
       </div>
+      <div class="section-filter">
+        <span
+          v-for="sec in sectionList"
+          :key="sec"
+          class="section-btn"
+          :class="{ active: selectedSection === sec }"
+          @click="toggleSection(sec)"
+        >{{ sec }}</span>
+      </div>
       <van-list
         ref="listRef"
         :finished="finished"
@@ -86,9 +95,21 @@ const pageNum = ref(1);
 const pageSize = ref(10);
 const listRef = ref(null);
 const total = ref(0);
+const sectionList = ['一标段', '二标段', '三标段'];
+const selectedSection = ref('');
 
 const getDictLabel = (dictList, value) => {
   return dictList?.find(d => d.value === value)?.label || '-';
+};
+
+const toggleSection = sec => {
+  if (selectedSection.value === sec) {
+    selectedSection.value = '';
+  } else {
+    selectedSection.value = sec;
+  }
+  reset();
+  loadList();
 };
 
 const loadList = async () => {
@@ -96,6 +117,7 @@ const loadList = async () => {
   loading.value = true;
   try {
     const query = { pageNum: pageNum.value, pageSize: pageSize.value, personType: '3' };
+    if (selectedSection.value) query.section = selectedSection.value;
     const res = await listConstructionPerson(query);
     if (res.data.code === 200) {
       const rows = res.data.rows || [];
@@ -141,6 +163,35 @@ defineExpose({ total, reset });
   flex-direction: column;
   background: #f0f2f5;
   overflow-y: auto;
+}
+
+.section-filter {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  flex-shrink: 0;
+  position: sticky;
+  top: 48px;
+  z-index: 9;
+}
+
+.section-btn {
+  flex: 1;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  background: #f5f5f5;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.section-btn.active {
+  color: #fff;
+  background: #00b07c;
 }
 
 .coloros-popup-header {
