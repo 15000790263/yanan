@@ -96,3 +96,47 @@ export const getMaterialEntryMonthlyTrend = (query) => {
 export const getMaterialStatistics = () => {
   return service.get(`${config.url}/business/material/statistics`);
 };
+
+/**
+ * 获取物资分类树
+ * @returns {Promise}
+ */
+export const getMaterialCategoryTree = () => {
+  return service.get(`${config.url}/business/material/category/tree`);
+};
+
+/**
+ * 获取管材物资进场列表
+ * @param {Object} query - 查询参数
+ * @returns {Promise}
+ */
+export const getMaterialPipeList = (query) => {
+  return service.get(`${config.url}/business/materialPipe/list`, { params: query });
+};
+
+/**
+ * 获取物资进场列表（土建类）
+ * @param {Object} query - 查询参数
+ * @returns {Promise}
+ */
+export const getMaterialEntryList = (query) => {
+  return service.get(`${config.url}/business/materialEntry/list`, { params: query });
+};
+
+/**
+ * 获取板材物资进场列表
+ * @param {Object} query - 查询参数
+ * @returns {Promise}
+ */
+export const getMaterialPlateList = (query) => {
+  return service.get(`${config.url}/business/materialPlate/list`, { params: query });
+};
+
+/**
+ * 获取三级物资类型列表
+ * @param {Object} query - 查询参数 { level1, level2 }
+ * @returns {Promise}
+ */
+export const getMaterialLevel3List = (query) => {
+  return service.get(`${config.url}/business/material/level3/list`, { params: query });
+};

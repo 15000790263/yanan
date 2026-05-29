@@ -211,134 +211,24 @@
 
     <!-- 物资清单明细 -->
     <div class="section">
-      <div class="section-header">
-        <h3 class="section-title">物资清单明细</h3>
-        <div class="expand-btn" @click="toggleExpandAll">
-          <span>{{ isAllExpanded ? '全部收起' : '全部展开' }}</span>
-          <van-icon :name="isAllExpanded ? 'arrow-up' : 'arrow-down'" />
-        </div>
-      </div>
+      <h3 class="section-title">物资清单明细</h3>
 
       <!-- 甲供物资 -->
-      <div class="material-card">
-        <div class="material-header" @click="toggleJiaExpand">
-          <div class="material-header-left">
-            <van-icon name="cluster-o" class="material-icon" />
-            <span class="material-name">甲供物资</span>
-            <span class="material-count">(2 大类, 18 子类)</span>
-          </div>
-          <van-icon :name="jiaExpanded ? 'arrow-up' : 'arrow-down'" class="material-arrow" />
+      <div class="material-list-item" @click="openDetail('甲供物资')">
+        <div class="item-left">
+          <van-icon name="cluster-o" class="item-icon" />
+          <span class="item-name">甲供物资</span>
         </div>
-        <div v-show="jiaExpanded" class="material-content">
-          <div class="table-wrapper">
-            <table class="material-table">
-              <thead>
-                <tr>
-                  <th>物资名称</th>
-                  <th class="text-right">规格</th>
-                  <th class="text-right">计划量</th>
-                  <th class="text-right">已进场</th>
-                  <th class="text-right">状态</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>输油管道</td>
-                  <td class="text-right">DN300</td>
-                  <td class="text-right">12.8km</td>
-                  <td class="text-right">10.2km</td>
-                  <td class="text-right"><van-tag type="warning" size="small">待进场</van-tag></td>
-                </tr>
-                <tr>
-                  <td>供水管道</td>
-                  <td class="text-right">DN150</td>
-                  <td class="text-right">8.6km</td>
-                  <td class="text-right">8.6km</td>
-                  <td class="text-right"><van-tag type="success" size="small">已完成</van-tag></td>
-                </tr>
-                <tr>
-                  <td>供气管道</td>
-                  <td class="text-right">DN200</td>
-                  <td class="text-right">17.2km</td>
-                  <td class="text-right">15.8km</td>
-                  <td class="text-right"><van-tag type="success" size="small">进行中</van-tag></td>
-                </tr>
-                <tr>
-                  <td>罐体钢板</td>
-                  <td class="text-right">15种规格</td>
-                  <td class="text-right">1860吨</td>
-                  <td class="text-right">1240吨</td>
-                  <td class="text-right"><van-tag type="danger" size="small">延误中</van-tag></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="view-detail-btn" @click="openDetail('甲供物资')">
-            <span>查看完整清单</span>
-            <van-icon name="arrow" />
-          </div>
-        </div>
+        <van-icon name="arrow" class="item-arrow" />
       </div>
 
       <!-- 乙供物资 -->
-      <div class="material-card">
-        <div class="material-header" @click="toggleYiExpand">
-          <div class="material-header-left">
-            <van-icon name="description" class="material-icon secondary" />
-            <span class="material-name">乙供物资</span>
-            <span class="material-count">(2 大类, 12 子类)</span>
-          </div>
-          <van-icon :name="yiExpanded ? 'arrow-up' : 'arrow-down'" class="material-arrow" />
+      <div class="material-list-item" @click="openDetail('乙供物资')">
+        <div class="item-left">
+          <van-icon name="description" class="item-icon secondary" />
+          <span class="item-name">乙供物资</span>
         </div>
-        <div v-show="yiExpanded" class="material-content">
-          <div class="table-wrapper">
-            <table class="material-table">
-              <thead>
-                <tr>
-                  <th>物资名称</th>
-                  <th class="text-right">规格</th>
-                  <th class="text-right">计划量</th>
-                  <th class="text-right">已进场</th>
-                  <th class="text-right">状态</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>商品混凝土</td>
-                  <td class="text-right">C30</td>
-                  <td class="text-right">12600m³</td>
-                  <td class="text-right">9800m³</td>
-                  <td class="text-right"><van-tag type="success" size="small">进行中</van-tag></td>
-                </tr>
-                <tr>
-                  <td>石子</td>
-                  <td class="text-right">2-4cm</td>
-                  <td class="text-right">8500吨</td>
-                  <td class="text-right">6200吨</td>
-                  <td class="text-right"><van-tag type="success" size="small">进行中</van-tag></td>
-                </tr>
-                <tr>
-                  <td>沙子</td>
-                  <td class="text-right">中粗</td>
-                  <td class="text-right">6200吨</td>
-                  <td class="text-right">5100吨</td>
-                  <td class="text-right"><van-tag type="success" size="small">进行中</van-tag></td>
-                </tr>
-                <tr>
-                  <td>钢筋</td>
-                  <td class="text-right">Φ16-Φ25</td>
-                  <td class="text-right">860吨</td>
-                  <td class="text-right">420吨</td>
-                  <td class="text-right"><van-tag type="warning" size="small">待进场</van-tag></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="view-detail-btn" @click="openDetail('乙供物资')">
-            <span>查看完整清单</span>
-            <van-icon name="arrow" />
-          </div>
-        </div>
+        <van-icon name="arrow" class="item-arrow" />
       </div>
     </div>
 
@@ -348,164 +238,306 @@
     </div>
 
     <!-- 详情弹窗 -->
-    <van-popup v-model:show="detailVisible" position="bottom" round :style="{ height: '80%' }">
+    <van-popup
+      v-model:show="detailVisible"
+      position="right"
+      :style="{ height: '100%', width: '100%' }"
+    >
       <div class="detail-popup">
         <div class="popup-header">
           <h3 class="popup-title">{{ modalTitle }}</h3>
           <van-icon name="cross" class="popup-close" @click="detailVisible = false" />
         </div>
         <div class="popup-content">
-          <div v-if="modalTitle.includes('甲供')" class="modal-summary">
-            <div class="summary-grid">
-              <div class="summary-box">
-                <div class="box-label">总种类</div>
-                <div class="box-value primary">18</div>
+          <!-- 级联选择器 - 表单风格 -->
+          <div class="cascade-field" @click="showCascaderPopup = true">
+            <span class="cascade-label">物资类型</span>
+            <span class="cascade-value">{{ selectedCategoryText || '请选择' }}</span>
+            <van-icon name="arrow" class="cascade-arrow" />
+          </div>
+          <!-- 三级物资类型选择 -->
+          <div class="cascade-field" @click="onLevel3Click">
+            <span class="cascade-label">三级类型</span>
+            <span class="cascade-value">{{ level3Text }}</span>
+            <van-icon name="close" class="cascade-clear" @click.stop="clearLevel3" />
+            <van-icon name="arrow" class="cascade-arrow" />
+          </div>
+          <!-- 列表数据 - ColorOS 14风格卡片 -->
+          <div class="list-wrapper">
+            <van-list
+              v-model="listLoading"
+              :finished="listFinished"
+              finished-text="没有更多了"
+              :error="listError"
+              error-text="加载失败，点击重新加载"
+              :immediate-check="false"
+              @load="loadMoreList"
+            >
+              <div class="card-list">
+                <div
+                  v-for="(item, index) in listData"
+                  :key="index"
+                  class="material-card"
+                  @click="openItemDetail(item)"
+                >
+                  <div class="card-icon" :class="getIconClass(index)">
+                    <van-icon :name="getIconName(index)" size="18" />
+                  </div>
+                  <div class="card-content">
+                    <div class="card-top">
+                      <span class="material-name">{{ item.materialName || '-' }}</span>
+                      <van-tag :type="getAuditStatusType(item.auditStatus)" size="small" plain>
+                        {{ getAuditStatusText(item.auditStatus) }}
+                      </van-tag>
+                    </div>
+                    <div class="card-info">
+                      <div class="info-item">
+                        <span class="info-label">规格</span>
+                        <span class="info-value">{{ item.specModel || '-' }}</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">单位</span>
+                        <span class="info-value">{{ item.unit || '-' }}</span>
+                      </div>
+                      <div class="info-item highlight">
+                        <span class="info-label">数量</span>
+                        <span class="info-value">{{ getQuantity(item) }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="summary-box">
-                <div class="box-label">总计划量</div>
-                <div class="box-value primary">12800 吨</div>
+            </van-list>
+            <div v-if="listData.length === 0 && !listLoading" class="empty-tip">
+              <van-empty description="暂无数据" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </van-popup>
+
+    <!-- 级联选择弹窗 -->
+    <van-popup v-model:show="showCascaderPopup" position="bottom">
+      <van-cascader
+        v-model="cascaderVisible"
+        :options="categoryOptions"
+        :field-names="{ text: 'label', value: 'value', children: 'children' }"
+        placeholder="请选择物资分类"
+        @close="showCascaderPopup = false"
+        @finish="onCascaderFinish"
+      />
+    </van-popup>
+
+    <!-- 三级物资类型选择弹窗 -->
+    <van-popup v-model:show="showLevel3Picker" position="bottom">
+      <van-picker
+        title="三级物资类型"
+        :columns="level3Columns"
+        @confirm="onLevel3Confirm"
+        @cancel="showLevel3Picker = false"
+      />
+    </van-popup>
+
+    <!-- 物资详情弹窗 -->
+    <van-popup
+      v-model:show="itemDetailVisible"
+      position="right"
+      :style="{ height: '100%', width: '100%' }"
+    >
+      <div class="item-detail-popup">
+        <div class="popup-header">
+          <h3 class="popup-title">物资详情</h3>
+          <van-icon name="cross" class="popup-close" @click="itemDetailVisible = false" />
+        </div>
+        <div class="popup-content" v-if="currentItemDetail">
+          <!-- iOS 18 风格分类卡片 -->
+          <div class="ios18-container">
+            <!-- 基本信息卡片 -->
+            <div class="ios18-card" v-if="getFieldsByCategory('basic').length > 0">
+              <div class="card-header">
+                <van-icon name="info-o" class="card-icon" />
+                <span class="card-title">基本信息</span>
+              </div>
+              <div class="card-body">
+                <div v-for="item in getFieldsByCategory('basic')" :key="item.key" class="field-row">
+                  <span class="field-label">{{ item.label }}</span>
+                  <span class="field-value" :class="{ primary: isNumberKey(item.key) }">{{
+                    formatFieldValue(item.value, item.key)
+                  }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 规格信息卡片 -->
+            <div class="ios18-card" v-if="getFieldsByCategory('spec').length > 0">
+              <div class="card-header">
+                <van-icon name="setting-o" class="card-icon" />
+                <span class="card-title">规格信息</span>
+              </div>
+              <div class="card-body">
+                <div v-for="item in getFieldsByCategory('spec')" :key="item.key" class="field-row">
+                  <span class="field-label">{{ item.label }}</span>
+                  <span class="field-value" :class="{ primary: isNumberKey(item.key) }">{{
+                    formatFieldValue(item.value, item.key)
+                  }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 进场信息卡片 -->
+            <div class="ios18-card" v-if="getFieldsByCategory('entry').length > 0">
+              <div class="card-header">
+                <van-icon name="logistics" class="card-icon" />
+                <span class="card-title">进场信息</span>
+              </div>
+              <div class="card-body">
+                <template v-for="item in getFieldsByCategory('entry')" :key="item.key">
+                  <div v-if="!isFileField(item.key)" class="field-row">
+                    <span class="field-label">{{ item.label }}</span>
+                    <span class="field-value" :class="{ primary: isNumberKey(item.key) }">{{
+                      formatFieldValue(item.value, item.key)
+                    }}</span>
+                  </div>
+                  <div v-else class="field-row file-field-row">
+                    <span class="field-label">{{ item.label }}</span>
+                    <div class="file-list">
+                      <span
+                        v-for="(file, idx) in getFileListByField(item.key)"
+                        :key="idx"
+                        class="file-link"
+                        :class="{ 'file-img': file.isImage }"
+                        @click="previewFile(file, item.key)"
+                      >
+                        <van-icon :name="file.isImage ? 'photo-o' : 'description'" />
+                        {{ file.fileName }}
+                      </span>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <!-- 供货信息卡片 -->
+            <div class="ios18-card" v-if="getFieldsByCategory('supply').length > 0">
+              <div class="card-header">
+                <van-icon name="shop-o" class="card-icon" />
+                <span class="card-title">供货信息</span>
+              </div>
+              <div class="card-body">
+                <template v-for="item in getFieldsByCategory('supply')" :key="item.key">
+                  <div v-if="!isFileField(item.key)" class="field-row">
+                    <span class="field-label">{{ item.label }}</span>
+                    <span class="field-value" :class="{ primary: isNumberKey(item.key) }">{{
+                      formatFieldValue(item.value, item.key)
+                    }}</span>
+                  </div>
+                  <div v-else class="field-row file-field-row">
+                    <span class="field-label">{{ item.label }}</span>
+                    <div class="file-list">
+                      <span
+                        v-for="(file, idx) in getFileListByField(item.key)"
+                        :key="idx"
+                        class="file-link"
+                        :class="{ 'file-img': file.isImage }"
+                        @click="previewFile(file, item.key)"
+                      >
+                        <van-icon :name="file.isImage ? 'photo-o' : 'description'" />
+                        {{ file.fileName }}
+                      </span>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <!-- 项目信息卡片 -->
+            <div class="ios18-card" v-if="getFieldsByCategory('project').length > 0">
+              <div class="card-header">
+                <van-icon name="orders-o" class="card-icon" />
+                <span class="card-title">项目信息</span>
+              </div>
+              <div class="card-body">
+                <div
+                  v-for="item in getFieldsByCategory('project')"
+                  :key="item.key"
+                  class="field-row"
+                >
+                  <span class="field-label">{{ item.label }}</span>
+                  <span class="field-value" :class="{ primary: isNumberKey(item.key) }">{{
+                    formatFieldValue(item.value, item.key)
+                  }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 其他信息卡片 -->
+            <div class="ios18-card" v-if="getFieldsByCategory('other').length > 0">
+              <div class="card-header">
+                <van-icon name="more-o" class="card-icon" />
+                <span class="card-title">其他信息</span>
+              </div>
+              <div class="card-body">
+                <template v-for="item in getFieldsByCategory('other')" :key="item.key">
+                  <div v-if="!isFileField(item.key)" class="field-row">
+                    <span class="field-label">{{ item.label }}</span>
+                    <span class="field-value" :class="getAuditStatusClass(item.key, item.value)">{{
+                      formatFieldValue(item.value, item.key)
+                    }}</span>
+                  </div>
+                  <div v-else class="field-row file-field-row">
+                    <span class="field-label">{{ item.label }}</span>
+                    <div class="file-list">
+                      <span
+                        v-for="(file, idx) in getFileListByField(item.key)"
+                        :key="idx"
+                        class="file-link"
+                        :class="{ 'file-img': file.isImage }"
+                        @click="previewFile(file, item.key)"
+                      >
+                        <van-icon :name="file.isImage ? 'photo-o' : 'description'" />
+                        {{ file.fileName }}
+                      </span>
+                    </div>
+                  </div>
+                </template>
               </div>
             </div>
           </div>
-          <div v-else class="modal-summary">
-            <div class="summary-grid">
-              <div class="summary-box">
-                <div class="box-label">总种类</div>
-                <div class="box-value primary">12</div>
-              </div>
-              <div class="summary-box">
-                <div class="box-label">总计划量</div>
-                <div class="box-value primary">45600 吨</div>
-              </div>
-            </div>
-          </div>
-          <div class="table-wrapper">
-            <table class="detail-table">
-              <thead>
-                <tr>
-                  <th>物资分类</th>
-                  <th>物资名称</th>
-                  <th class="text-right">规格型号</th>
-                  <th class="text-right">单位</th>
-                  <th class="text-right">计划数量</th>
-                  <th class="text-right">已进场</th>
-                  <th class="text-right">报验状态</th>
-                </tr>
-              </thead>
-              <tbody v-if="modalTitle.includes('甲供')">
-                <tr>
-                  <td>工艺管道</td>
-                  <td>输油管道</td>
-                  <td class="text-right">DN300</td>
-                  <td class="text-right">km</td>
-                  <td class="text-right">12.8</td>
-                  <td class="text-right">10.2</td>
-                  <td class="text-right"><van-tag type="warning" size="small">待报验</van-tag></td>
-                </tr>
-                <tr>
-                  <td>工艺管道</td>
-                  <td>输油管道</td>
-                  <td class="text-right">DN200</td>
-                  <td class="text-right">km</td>
-                  <td class="text-right">8.6</td>
-                  <td class="text-right">8.6</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>工艺管道</td>
-                  <td>供水管道</td>
-                  <td class="text-right">DN150</td>
-                  <td class="text-right">km</td>
-                  <td class="text-right">8.6</td>
-                  <td class="text-right">8.6</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>工艺管道</td>
-                  <td>供气管道</td>
-                  <td class="text-right">DN200</td>
-                  <td class="text-right">km</td>
-                  <td class="text-right">17.2</td>
-                  <td class="text-right">15.8</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>罐体材料</td>
-                  <td>罐体钢板</td>
-                  <td class="text-right">δ12</td>
-                  <td class="text-right">吨</td>
-                  <td class="text-right">620</td>
-                  <td class="text-right">480</td>
-                  <td class="text-right"><van-tag type="warning" size="small">待报验</van-tag></td>
-                </tr>
-                <tr>
-                  <td>罐体材料</td>
-                  <td>罐体钢板</td>
-                  <td class="text-right">δ16</td>
-                  <td class="text-right">吨</td>
-                  <td class="text-right">820</td>
-                  <td class="text-right">520</td>
-                  <td class="text-right"><van-tag type="danger" size="small">未进场</van-tag></td>
-                </tr>
-              </tbody>
-              <tbody v-else>
-                <tr>
-                  <td>土建材料</td>
-                  <td>商品混凝土</td>
-                  <td class="text-right">C30</td>
-                  <td class="text-right">m³</td>
-                  <td class="text-right">12600</td>
-                  <td class="text-right">9800</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>土建材料</td>
-                  <td>商品混凝土</td>
-                  <td class="text-right">C25</td>
-                  <td class="text-right">m³</td>
-                  <td class="text-right">8200</td>
-                  <td class="text-right">6400</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>土建材料</td>
-                  <td>石子</td>
-                  <td class="text-right">2-4cm</td>
-                  <td class="text-right">吨</td>
-                  <td class="text-right">8500</td>
-                  <td class="text-right">6200</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>土建材料</td>
-                  <td>沙子</td>
-                  <td class="text-right">中粗砂</td>
-                  <td class="text-right">吨</td>
-                  <td class="text-right">6200</td>
-                  <td class="text-right">5100</td>
-                  <td class="text-right"><van-tag type="success" size="small">合格</van-tag></td>
-                </tr>
-                <tr>
-                  <td>结构材料</td>
-                  <td>钢筋</td>
-                  <td class="text-right">Φ16</td>
-                  <td class="text-right">吨</td>
-                  <td class="text-right">320</td>
-                  <td class="text-right">180</td>
-                  <td class="text-right"><van-tag type="warning" size="small">待报验</van-tag></td>
-                </tr>
-                <tr>
-                  <td>结构材料</td>
-                  <td>钢筋</td>
-                  <td class="text-right">Φ25</td>
-                  <td class="text-right">吨</td>
-                  <td class="text-right">540</td>
-                  <td class="text-right">240</td>
-                  <td class="text-right"><van-tag type="warning" size="small">待报验</van-tag></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        </div>
+      </div>
+    </van-popup>
+
+    <!-- PDF预览浮层 -->
+    <van-popup
+      :show="showPdfPreview"
+      @update:show="closePdfPreview"
+      position="right"
+      :style="{ width: '100%', height: '100%', background: '#1a1a1a' }"
+    >
+      <div class="pdf-preview-page">
+        <div class="pdf-preview-header">
+          <span class="pdf-preview-title">PDF预览</span>
+          <span class="pdf-preview-pageinfo">{{ pdfCurrentPage }}/{{ pdfPageCount }}</span>
+          <span class="pdf-preview-close" @click="closePdfPreview"
+            ><van-icon name="cross" size="18" color="#fff"
+          /></span>
+        </div>
+        <div class="pdf-preview-body" ref="pdfContainerRef">
+          <van-loading v-if="pdfLoading" color="#fff" size="32px" />
+        </div>
+        <div class="pdf-preview-footer">
+          <span
+            class="pdf-preview-btn"
+            :class="{ disabled: pdfCurrentPage <= 1 }"
+            @click="prevPdfPage"
+            >上一页</span
+          >
+          <span
+            class="pdf-preview-btn"
+            :class="{ disabled: pdfCurrentPage >= pdfPageCount }"
+            @click="nextPdfPage"
+            >下一页</span
+          >
         </div>
       </div>
     </van-popup>
@@ -515,11 +547,164 @@
 <script setup>
 import { ref, computed, onMounted, nextTick, watch } from 'vue';
 import * as echarts from 'echarts';
+import { showImagePreview } from 'vant';
+import * as pdfjsLib from 'pdfjs-dist';
+import pdfWorker from 'pdfjs-dist/build/pdf.worker?url';
 import {
   getMaterialEntryWeightStatistics,
   getMaterialEntryMonthlyTrend,
   getMaterialStatistics,
+  getMaterialCategoryTree,
+  getMaterialPipeList,
+  getMaterialEntryList,
+  getMaterialPlateList,
+  getMaterialLevel3List,
 } from '@/api/material';
+import { getFileInfo } from '@/api/system';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
+
+// 文件字段
+const fileFields = ['storagePhotos', 'qualFiles', 'auditFiles'];
+
+// 文件缓存
+const fileCache = ref({});
+
+// PDF预览相关
+const pdfContainerRef = ref(null);
+const showPdfPreview = ref(false);
+const pdfPageCount = ref(0);
+const pdfCurrentPage = ref(1);
+const pdfLoading = ref(false);
+let pdfDoc = null;
+
+// 判断是否是文件字段
+const isFileField = key => fileFields.includes(key);
+
+// 获取文件列表
+const getFileListByField = fieldKey => {
+  const value = currentItemDetail.value?.[fieldKey];
+  if (!value) return [];
+  return fileCache.value[fieldKey] || [];
+};
+
+// 预览文件
+const previewFile = async (file, fieldKey) => {
+  if (file.isImage) {
+    const images = getFileListByField(fieldKey)
+      .filter(f => f.isImage)
+      .map(f => f.url);
+    const index = images.indexOf(file.url);
+    showImagePreview({ images, startPosition: index });
+  } else {
+    previewPdf(file.url);
+  }
+};
+
+// PDF预览
+const previewPdf = async url => {
+  showPdfPreview.value = true;
+  pdfCurrentPage.value = 1;
+  pdfLoading.value = true;
+  try {
+    const loadingTask = pdfjsLib.getDocument({
+      url,
+      cMapUrl: `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/cmaps/`,
+    });
+    pdfDoc = await loadingTask.promise;
+    pdfPageCount.value = pdfDoc.numPages;
+    await nextTick();
+    await renderPdfPage(1);
+  } catch (e) {
+    console.error('PDF加载失败', e);
+    showPdfPreview.value = false;
+  } finally {
+    pdfLoading.value = false;
+  }
+};
+
+const renderPdfPage = async pageNum => {
+  if (!pdfDoc || !pdfContainerRef.value) return;
+  try {
+    const page = await pdfDoc.getPage(pageNum);
+    const baseViewport = page.getViewport({ scale: 1 });
+    const screenWidth = window.innerWidth - 32;
+    const scale = screenWidth / baseViewport.width;
+    const viewport = page.getViewport({ scale });
+    pdfContainerRef.value.innerHTML = '';
+    const canvas = document.createElement('canvas');
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(viewport.width * dpr);
+    canvas.height = Math.floor(viewport.height * dpr);
+    canvas.style.width = viewport.width + 'px';
+    canvas.style.height = viewport.height + 'px';
+    pdfContainerRef.value.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+  } catch (err) {
+    // 渲染失败
+  }
+};
+
+const closePdfPreview = () => {
+  showPdfPreview.value = false;
+  if (pdfContainerRef.value) pdfContainerRef.value.innerHTML = '';
+  pdfDoc = null;
+};
+
+const prevPdfPage = () => {
+  if (pdfCurrentPage.value > 1) {
+    pdfCurrentPage.value--;
+    renderPdfPage(pdfCurrentPage.value);
+  }
+};
+
+const nextPdfPage = () => {
+  if (pdfCurrentPage.value < pdfPageCount.value) {
+    pdfCurrentPage.value++;
+    renderPdfPage(pdfCurrentPage.value);
+  }
+};
+
+// 加载文件信息
+const loadFileInfo = async fieldKey => {
+  const value = currentItemDetail.value?.[fieldKey];
+  if (!value) return;
+
+  const ids = value.split(',').filter(Boolean);
+  if (!ids.length) return;
+
+  try {
+    const results = await Promise.all(ids.map(id => getFileInfo(id)));
+    const files = results
+      .filter(r => r.data?.code === 200 && r.data.data)
+      .map(r => {
+        const url = r.data.data.url || '';
+        const fileName = r.data.data.originalFilename || r.data.data.fileName || '附件';
+        const ext = fileName.split('.').pop()?.toLowerCase();
+        const isImage = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(ext);
+        return {
+          id: r.data.data.id,
+          url,
+          fileName,
+          isImage,
+        };
+      });
+    fileCache.value[fieldKey] = files;
+  } catch (e) {
+    console.error('获取文件信息失败', e);
+  }
+};
+
+// 加载所有文件
+const loadAllFiles = () => {
+  fileFields.forEach(field => {
+    if (currentItemDetail.value?.[field]) {
+      loadFileInfo(field);
+    }
+  });
+};
 
 const sectionTabs = [
   { id: 'all', name: '全部标段' },
@@ -712,32 +897,191 @@ const fetchInspectionStatistics = async () => {
   }
 };
 
-const jiaExpanded = ref(false);
-const yiExpanded = ref(false);
-const isAllExpanded = ref(false);
 const detailVisible = ref(false);
 const modalTitle = ref('');
 
 const trendChartRef = ref(null);
 const inspectionChartRef = ref(null);
 
-const toggleJiaExpand = () => {
-  jiaExpanded.value = !jiaExpanded.value;
-};
-
-const toggleYiExpand = () => {
-  yiExpanded.value = !yiExpanded.value;
-};
-
 const openDetail = type => {
   modalTitle.value = type + '清单详情';
+  // 设置供应类型：甲供=1，乙供=2
+  currentSupplyType.value = type.includes('甲供') ? '1' : '2';
+  // 重置列表
+  resetList();
+  // 设置默认选中分类
+  let defaultLevel1;
+  let defaultLevel2;
+  if (type.includes('甲供')) {
+    // 甲供：默认选中第一条数据
+    defaultLevel1 = categoryOptions.value[0]?.value;
+    defaultLevel2 = categoryOptions.value[0]?.children?.[0]?.value;
+  } else {
+    // 乙供：默认选中第二条数据的第一条children
+    defaultLevel1 = categoryOptions.value[1]?.value;
+    defaultLevel2 = categoryOptions.value[1]?.children?.[0]?.value;
+  }
+  if (defaultLevel1 && defaultLevel2) {
+    selectedCategory.value = {
+      level1: defaultLevel1,
+      level2: defaultLevel2,
+    };
+    // 设置级联组件的选中值
+    cascaderVisible.value = defaultLevel2;
+    resetList();
+    fetchListData();
+  } else if (defaultLevel1) {
+    selectedCategory.value = { level1: defaultLevel1, level2: '' };
+    cascaderVisible.value = defaultLevel1;
+    resetList();
+    fetchListData();
+  } else {
+    selectedCategory.value = { level1: '', level2: '' };
+    cascaderVisible.value = '';
+  }
   detailVisible.value = true;
 };
 
-const toggleExpandAll = () => {
-  isAllExpanded.value = !isAllExpanded.value;
-  jiaExpanded.value = isAllExpanded.value;
-  yiExpanded.value = isAllExpanded.value;
+// 打开物资详情
+const currentItemDetail = ref(null);
+const itemDetailVisible = ref(false);
+
+// 字段中文名映射
+const fieldLabels = {
+  materialName: '物资名称',
+  specModel: '规格型号',
+  unit: '单位',
+  quantity: '数量',
+  receivedQuantity: '实收数量',
+  shipQuantity: '发货数量',
+  auditStatus: '审核状态',
+  entryTime: '进场时间',
+  storageLocation: '存放位置',
+  useLocation: '使用位置',
+  manufacturer: '生产厂家',
+  supplyUnit: '供货单位',
+  projectName: '工程名称',
+  materialType: '物资类别',
+  materialTypeLevel1: '一级分类',
+  materialTypeLevel2: '二级分类',
+  materialTypeLevel3: '三级分类',
+  section: '标段',
+  supplyType: '供应类型',
+  entryNo: '进场编号',
+  batchNo: '批次号',
+  remark: '备注',
+  storagePhotos: '存放照片',
+  qualFiles: '资质附件',
+  auditFiles: '审核附件',
+};
+
+// 需要排除的字段
+const excludeFields = [
+  'createBy',
+  'createTime',
+  'deptId',
+  'id',
+  'updateBy',
+  'updateTime',
+  'params',
+];
+
+const getFieldLabel = key => {
+  return fieldLabels[key] || key;
+};
+
+const isNumberKey = key => {
+  return ['quantity', 'receivedQuantity', 'shipQuantity'].includes(key);
+};
+
+const shouldShowField = key => {
+  return !excludeFields.includes(key);
+};
+
+// 字段分类映射
+const fieldCategories = {
+  basic: [
+    'materialName',
+    'materialType',
+    'materialTypeLevel1',
+    'materialTypeLevel2',
+    'materialTypeLevel3',
+    'section',
+  ],
+  spec: ['specModel', 'unit', 'quantity', 'receivedQuantity', 'shipQuantity'],
+  entry: ['entryTime', 'entryNo', 'batchNo', 'storageLocation', 'useLocation', 'storagePhotos'],
+  supply: ['supplyUnit', 'manufacturer', 'supplyType', 'qualFiles'],
+  project: ['projectName'],
+  other: ['auditStatus', 'remark', 'auditFiles'],
+};
+
+// 获取指定分类的字段
+const getFieldsByCategory = category => {
+  if (!currentItemDetail.value) return [];
+  const fields = fieldCategories[category] || [];
+  const result = [];
+  Object.keys(currentItemDetail.value).forEach(key => {
+    if (shouldShowField(key) && fields.includes(key)) {
+      const value = currentItemDetail.value[key];
+      if (value !== null && value !== undefined && value !== '' && fieldLabels[key]) {
+        result.push({
+          key,
+          label: getFieldLabel(key),
+          value,
+        });
+      }
+    }
+  });
+  // 处理不在预定义分类中的其他字段
+  if (category === 'other') {
+    Object.keys(currentItemDetail.value).forEach(key => {
+      if (shouldShowField(key) && !Object.values(fieldCategories).flat().includes(key)) {
+        const value = currentItemDetail.value[key];
+        if (value !== null && value !== undefined && value !== '' && fieldLabels[key]) {
+          result.push({
+            key,
+            label: getFieldLabel(key),
+            value,
+          });
+        }
+      }
+    });
+  }
+  return result;
+};
+
+const formatFieldValue = (value, key) => {
+  if (key === 'auditStatus') {
+    return getAuditStatusText(value);
+  }
+  if (key === 'supplyType') {
+    return value === '1' ? '甲供' : '乙供';
+  }
+  return String(value);
+};
+
+// 获取审核状态颜色类
+const getAuditStatusClass = (key, value) => {
+  if (key === 'auditStatus') {
+    const classMap = {
+      0: 'status-default',
+      1: 'status-warning',
+      2: 'status-success',
+      4: 'status-danger',
+    };
+    return classMap[value] || 'status-default';
+  }
+  if (isNumberKey(key)) {
+    return 'primary';
+  }
+  return '';
+};
+
+const openItemDetail = item => {
+  currentItemDetail.value = item;
+  fileCache.value = {};
+  itemDetailVisible.value = true;
+  loadAllFiles();
 };
 
 const initTrendChart = data => {
@@ -745,9 +1089,6 @@ const initTrendChart = data => {
 
   const chart = echarts.init(trendChartRef.value);
   chart.setOption({
-    tooltip: {
-      trigger: 'axis',
-    },
     legend: {
       data: ['甲供物资', '乙供物资'],
       bottom: 0,
@@ -775,12 +1116,28 @@ const initTrendChart = data => {
         itemStyle: {
           color: '#0F3460',
         },
+        label: {
+          show: true,
+          position: 'top',
+          formatter: function (params) {
+            return params.value === 0 ? '' : params.value;
+          },
+          color: '#0F3460',
+        },
       },
       {
         name: '乙供物资',
         type: 'line',
         data: data.yi,
         itemStyle: {
+          color: '#165DFF',
+        },
+        label: {
+          show: true,
+          position: 'top',
+          formatter: function (params) {
+            return params.value === 0 ? '' : params.value;
+          },
           color: '#165DFF',
         },
       },
@@ -798,38 +1155,25 @@ const initInspectionChart = inspectionData => {
 
   const chart = echarts.init(inspectionChartRef.value);
   chart.setOption({
-    tooltip: {
-      trigger: 'item',
-    },
-    legend: {
-      orient: 'vertical',
-      right: '5%',
-    },
     series: [
       {
         name: '报验情况',
         type: 'pie',
         radius: ['40%', '70%'],
         center: ['40%', '50%'],
-        avoidLabelOverlap: false,
+        avoidLabelOverlap: true,
         itemStyle: {
           borderRadius: 10,
           borderColor: '#fff',
           borderWidth: 2,
         },
         label: {
-          show: false,
-          position: 'center',
-        },
-        emphasis: {
-          label: {
-            show: true,
-            fontSize: 16,
-            fontWeight: 'bold',
-          },
+          show: true,
+          position: 'outside',
+          formatter: '{b}: {c}',
         },
         labelLine: {
-          show: false,
+          show: true,
         },
         data: [
           {
@@ -878,13 +1222,273 @@ const initData = async () => {
   });
 };
 
+// 级联选择相关
+const cascaderVisible = ref(false);
+const showCascaderPopup = ref(false);
+const categoryOptions = ref([]);
+const selectedCategory = ref({ level1: '', level2: '' });
+
+// 选中分类的显示文本
+const selectedCategoryText = computed(() => {
+  if (!selectedCategory.value.level1) return '';
+  if (selectedCategory.value.level2) {
+    return `${selectedCategory.value.level1} / ${selectedCategory.value.level2}`;
+  }
+  return selectedCategory.value.level1;
+});
+
+// 三级物资类型相关
+const level3Options = ref([]);
+const showLevel3Picker = ref(false);
+const selectedLevel3 = ref('');
+const level3Text = computed(() => selectedLevel3.value || '全部');
+const level3Columns = computed(() => {
+  return level3Options.value;
+});
+
+// 三级类型点击
+const onLevel3Click = async () => {
+  // 清空三级选项
+  level3Options.value = [];
+  selectedLevel3.value = '';
+  // 获取三级数据
+  await fetchLevel3Options();
+  showLevel3Picker.value = true;
+};
+
+// 获取三级物资类型数据
+const fetchLevel3Options = async () => {
+  try {
+    const res = await getMaterialLevel3List({
+      level1: selectedCategory.value.level1,
+      level2: selectedCategory.value.level2,
+    });
+    if (res.data.code === 200) {
+      // 直接使用数据数组，Vant Picker 需要 { text, value } 格式
+      level3Options.value = (res.data.data || []).map(item => {
+        if (typeof item === 'string') {
+          return { text: item, value: item };
+        }
+        return { text: item.label || item, value: item.value || item };
+      });
+    }
+  } catch (error) {
+    console.error('获取三级物资类型失败:', error);
+  }
+};
+
+// 三级类型确认
+const onLevel3Confirm = ({ selectedOptions }) => {
+  selectedLevel3.value = selectedOptions[0]?.value || '';
+  showLevel3Picker.value = false;
+  resetList();
+  fetchListData();
+};
+
+// 清空三级类型
+const clearLevel3 = () => {
+  selectedLevel3.value = '';
+  resetList();
+  fetchListData();
+};
+
+// 列表相关
+const listData = ref([]);
+const listLoading = ref(false);
+const listFinished = ref(false);
+const listError = ref(false);
+const currentSupplyType = ref('1'); // 当前供应类型：1=甲供，2=乙供
+const listQuery = ref({
+  pageNum: 1,
+  pageSize: 10,
+});
+
+// 获取物资分类树
+const fetchCategoryTree = async () => {
+  try {
+    const res = await getMaterialCategoryTree();
+    if (res.data.code === 200) {
+      categoryOptions.value = res.data.data || [];
+      // 自动选中第一个分类
+      const firstCategory = res.data.data?.[0];
+      if (firstCategory) {
+        selectedCategory.value.level1 = firstCategory.value;
+        selectedCategory.value.level2 = firstCategory.children?.[0]?.value || '';
+        // 选中后获取列表数据
+        resetList();
+        fetchListData();
+      }
+    }
+  } catch (error) {
+    console.error('获取物资分类树失败:', error);
+  }
+};
+
+// 级联选择完成
+const onCascaderFinish = result => {
+  console.log('级联选择结果:', result);
+  // Vant Cascader 的 finish 事件返回 { selectedOptions, value }，selectedOptions 是选中选项的完整对象数组
+  const selectedOptions = result.selectedOptions || [];
+  selectedCategory.value.level1 = selectedOptions[0]?.value || '';
+  selectedCategory.value.level2 = selectedOptions[1]?.value || '';
+  showCascaderPopup.value = false;
+  // 清空三级类型
+  selectedLevel3.value = '';
+  // 重置列表并重新查询
+  resetList();
+  fetchListData();
+};
+
+// 获取列表数据
+const fetchListData = async () => {
+  if (!selectedCategory.value.level1) {
+    listData.value = [];
+    listFinished.value = true;
+    return;
+  }
+
+  try {
+    listLoading.value = true;
+    listError.value = false;
+
+    const params = {
+      pageNum: listQuery.value.pageNum,
+      pageSize: listQuery.value.pageSize,
+      materialTypeLevel1: selectedCategory.value.level1,
+      materialTypeLevel2: selectedCategory.value.level2 || undefined,
+      supplyType: currentSupplyType.value,
+    };
+
+    // 添加标段参数（全部标段时不传）
+    if (activeSection.value !== 'all') {
+      params.section = sectionNameMap[activeSection.value];
+    }
+
+    // 添加三级物资类型参数
+    if (selectedLevel3.value) {
+      if (
+        selectedCategory.value.level1 === '结构及土建材料' &&
+        selectedCategory.value.level2 === '钢材'
+      ) {
+        params.materialTypeLevel3 = selectedLevel3.value;
+      } else {
+        params.materialType = selectedLevel3.value;
+      }
+    }
+
+    // 根据一级分类选择接口
+    let res;
+    if (selectedCategory.value.level1 === '工艺管道及主材') {
+      res = await getMaterialPipeList(params);
+    } else if (selectedCategory.value.level1 === '结构及土建材料') {
+      if (selectedCategory.value.level2 === '土建') {
+        res = await getMaterialEntryList(params);
+      } else if (selectedCategory.value.level2 === '钢材') {
+        res = await getMaterialPlateList(params);
+      } else {
+        res = await getMaterialEntryList(params);
+      }
+    } else {
+      res = await getMaterialEntryList(params);
+    }
+
+    if (res.data.code === 200) {
+      const rows = res.data.rows || [];
+      if (listQuery.value.pageNum === 1) {
+        listData.value = rows;
+      } else {
+        listData.value.push(...rows);
+      }
+
+      const total = res.data.total || 0;
+      listFinished.value = listData.value.length >= total;
+    } else {
+      listError.value = true;
+    }
+  } catch (error) {
+    console.error('获取列表数据失败:', error);
+    listError.value = true;
+  } finally {
+    listLoading.value = false;
+  }
+};
+
+// 加载更多列表数据
+const loadMoreList = () => {
+  if (listLoading.value) return;
+  listQuery.value.pageNum++;
+  fetchListData();
+};
+
+// 重置列表
+const resetList = () => {
+  listData.value = [];
+  listQuery.value.pageNum = 1;
+  listFinished.value = false;
+  listError.value = false;
+};
+
+// 获取数量字段（不同接口字段名不同）
+const getQuantity = item => {
+  if (item.receivedQuantity !== undefined) {
+    return item.receivedQuantity || '-';
+  }
+  if (item.quantity !== undefined) {
+    return item.quantity || '-';
+  }
+  if (item.shipQuantity !== undefined) {
+    return item.shipQuantity || '-';
+  }
+  return '-';
+};
+
+// 获取审核状态文本
+const getAuditStatusText = status => {
+  const statusMap = {
+    0: '未提交',
+    1: '已提交',
+    2: '已报验',
+    4: '已归档',
+  };
+  return statusMap[status] || '-';
+};
+
+// 获取审核状态标签类型
+const getAuditStatusType = status => {
+  const typeMap = {
+    0: 'default',
+    1: 'warning',
+    2: 'success',
+    4: 'danger',
+  };
+  return typeMap[status] || 'default';
+};
+
+// 获取图标颜色类
+const getIconClass = index => {
+  const classes = ['icon-blue', 'icon-purple', 'icon-green', 'icon-orange'];
+  return classes[index % classes.length];
+};
+
+// 获取图标名称
+const getIconName = index => {
+  const icons = ['orders-o', 'cluster-o', 'gift-o', 'bag-o', 'shop-o', 'todo-list-o'];
+  return icons[index % icons.length];
+};
+
 onMounted(() => {
   initData();
+  fetchCategoryTree();
 });
 
 watch(activeSection, async () => {
   await fetchTrendData(activeSection.value);
   updateCharts();
+  // 如果弹窗打开且已有选中分类，重新查询列表
+  if (detailVisible.value && selectedCategory.value.level1) {
+    resetList();
+    fetchListData();
+  }
 });
 </script>
 
@@ -1395,6 +1999,183 @@ watch(activeSection, async () => {
     overflow-y: auto;
     padding: 16px;
   }
+
+  .cascade-field {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+
+    .cascade-label {
+      font-size: 14px;
+      color: #333;
+      margin-right: 12px;
+    }
+
+    .cascade-value {
+      flex: 1;
+      font-size: 14px;
+      color: #999;
+      text-align: right;
+    }
+
+    .cascade-arrow {
+      margin-left: 8px;
+      color: #999;
+    }
+
+    .cascade-clear {
+      margin-left: 8px;
+      color: #ccc;
+    }
+  }
+
+  .list-wrapper {
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .material-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+
+      .card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        flex-shrink: 0;
+
+        &.icon-blue {
+          background: linear-gradient(135deg, #e6f0ff 0%, #cce0ff 100%);
+          color: #0059ff;
+        }
+
+        &.icon-purple {
+          background: linear-gradient(135deg, #f3e8ff 0%, #e4d4ff 100%);
+          color: #8b5cf6;
+        }
+
+        &.icon-green {
+          background: linear-gradient(135deg, #e6f9f0 0%, #ccf5e2 100%);
+          color: #22c55e;
+        }
+
+        &.icon-orange {
+          background: linear-gradient(135deg, #fff4e6 0%, #ffe4c4 100%);
+          color: #f97316;
+        }
+      }
+
+      .card-content {
+        flex: 1;
+        min-width: 0;
+
+        .card-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 10px;
+
+          .material-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a1a1a;
+          }
+        }
+
+        .card-info {
+          display: flex;
+          gap: 12px;
+
+          .info-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            min-width: 0;
+
+            &:first-child {
+              flex: 1;
+            }
+
+            .info-label {
+              color: #999;
+              flex-shrink: 0;
+            }
+
+            .info-value {
+              color: #555;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+
+            &.highlight {
+              .info-label {
+                color: #0059ff;
+              }
+              .info-value {
+                color: #0059ff;
+                font-weight: 500;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .empty-tip {
+      padding: 40px 0;
+    }
+  }
+}
+
+.material-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+
+  .item-left {
+    display: flex;
+    align-items: center;
+
+    .item-icon {
+      font-size: 20px;
+      color: #0f3460;
+      margin-right: 10px;
+
+      &.secondary {
+        color: #165dff;
+      }
+    }
+
+    .item-name {
+      font-size: 15px;
+      color: #333;
+    }
+  }
+
+  .item-arrow {
+    font-size: 14px;
+    color: #999;
+  }
 }
 
 .modal-summary {
@@ -1456,6 +2237,250 @@ watch(activeSection, async () => {
 
   .text-right {
     text-align: right;
+  }
+}
+
+.item-detail-popup {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f0f4f8;
+
+  .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+
+    .popup-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .popup-close {
+      font-size: 22px;
+      color: #999;
+      cursor: pointer;
+    }
+  }
+
+  .popup-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  .ios18-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ios18-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(248, 249, 251, 0.8);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+
+      .card-icon {
+        font-size: 16px;
+        color: #0059ff;
+      }
+
+      .card-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+    }
+
+    .card-body {
+      .field-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 13px 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .field-label {
+          font-size: 14px;
+          color: #666;
+          flex-shrink: 0;
+        }
+
+        .field-value {
+          font-size: 14px;
+          color: #1a1a1a;
+          text-align: right;
+          max-width: 55%;
+          word-break: break-all;
+
+          &.primary {
+            color: #0059ff;
+            font-weight: 500;
+          }
+
+          &.status-default {
+            color: #999;
+          }
+
+          &.status-warning {
+            color: #ff9f1c;
+          }
+
+          &.status-success {
+            color: #22c55e;
+          }
+
+          &.status-danger {
+            color: #f87171;
+          }
+        }
+      }
+    }
+  }
+}
+
+.file-field-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 13px 16px;
+  width: 100%;
+  box-sizing: border-box;
+
+  > .field-label {
+    align-self: flex-start;
+    margin-bottom: 8px;
+    width: auto;
+    max-width: none;
+  }
+
+  > .file-list {
+    align-self: flex-start;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .file-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .file-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #3c9cff;
+    font-size: 13px;
+    padding: 4px 8px;
+    background: #f0f5ff;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &.file-img {
+      color: #00b07c;
+      background: #e6faf4;
+    }
+  }
+}
+
+/* PDF预览样式 */
+.pdf-preview-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+}
+
+.pdf-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+  background: #2a2a2a;
+  flex-shrink: 0;
+
+  .pdf-preview-title {
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .pdf-preview-pageinfo {
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .pdf-preview-close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #ee4444;
+    border-radius: 50%;
+  }
+}
+
+.pdf-preview-body {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.pdf-preview-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #2a2a2a;
+  flex-shrink: 0;
+
+  .pdf-preview-btn {
+    font-size: 15px;
+    color: #3c9cff;
+    padding: 10px 24px;
+    cursor: pointer;
+    background: #3c9cff22;
+    border-radius: 8px;
+    min-width: 100px;
+    text-align: center;
+
+    &.disabled {
+      color: #666;
+      background: #333;
+      cursor: not-allowed;
+    }
   }
 }
 </style>
