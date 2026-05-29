@@ -1159,7 +1159,7 @@ const initInspectionChart = inspectionData => {
       {
         name: '报验情况',
         type: 'pie',
-        radius: ['40%', '70%'],
+        radius: ['30%', '60%'],
         // center: ['40%', '50%'],
         avoidLabelOverlap: true,
         itemStyle: {
